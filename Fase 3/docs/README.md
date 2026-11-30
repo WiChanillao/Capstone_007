@@ -16,6 +16,7 @@ es el índice canónico de la documentación; la guía de ejecución está en
 | [`jira/`](jira/) | Contraste issue por issue, inventario, mapa de claves y backlog **aplicado en Jira el 20-11-2026** (30 cambios verificados). |
 | [`DECISIONES.md`](DECISIONES.md), [`ENTREGA.md`](ENTREGA.md) | Decisiones técnicas y guía de entrega; complementan la documentación general. |
 | [`entregables/`](entregables/) | **Respuesta ordenada a la retroalimentación docente**: visión, backlogs, DoD, retrospectivas, SRS, UML, RNF, Docker, pruebas, manual técnico, modelo de datos e innovación, cada uno con ruta de evidencia real. |
+| [`../entregables/`](../entregables/) | **Nombres literales de los 17 ítems** en `.md`/`.docx` para verificación por batch, con `verificar_entregables.bat`. |
 
 | Carpeta | Contenido |
 |---|---|

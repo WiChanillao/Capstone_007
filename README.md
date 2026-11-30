@@ -51,6 +51,7 @@ código real del proyecto.
 - Presentación final: [`Fase 3/docs/presentacion/EcoLearn_Presentacion_Final_Fase3.pptx`](Fase%203/docs/presentacion/EcoLearn_Presentacion_Final_Fase3.pptx)
 - Repo: <https://github.com/WiChanillao/Capstone_007>
 - **Atención a la retroalimentación docente:** [`Fase 3/docs/entregables/README.md`](Fase%203/docs/entregables/README.md)
+- **Archivos por nombre literal para verificación por batch:** [`Fase 3/entregables/`](Fase%203/entregables/) (`.md` y `.docx`)
 - **Alcance MVP explicado:** [`PRODUCT_VISION.md`](Fase%203/docs/entregables/PRODUCT_VISION.md#alcance-mvp)
 
 ## Descripción y tecnologías
