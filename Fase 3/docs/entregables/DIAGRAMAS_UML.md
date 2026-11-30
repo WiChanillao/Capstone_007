@@ -6,15 +6,15 @@ y está en [`bpmn/v3/`](../bpmn/v3/README.md).
 ## 1. Casos de uso
 
 ```mermaid
-usecaseDiagram
-    actor Visitante as Visitante anónimo
-    rectangle "EcoLearn PWA" {
-        usecase UC1 as Escanear residuo
-        usecase UC2 as Consultar puntos limpios
-        usecase UC3 as Ver impacto de 30 días
-        usecase UC4 as Jugar Desafío Verde
-        usecase UC5 as Guardar id_sesion anónimo
-    }
+flowchart LR
+    Visitante["Visitante anónimo"]
+    subgraph Sistema["EcoLearn PWA"]
+        UC1(["Escanear residuo"])
+        UC2(["Consultar puntos limpios"])
+        UC3(["Ver impacto de 30 días"])
+        UC4(["Jugar Desafío Verde"])
+        UC5(["Guardar id_sesion anónimo"])
+    end
     Visitante --> UC1
     Visitante --> UC2
     Visitante --> UC3
@@ -23,6 +23,9 @@ usecaseDiagram
     UC3 --> UC5
     UC4 --> UC5
 ```
+
+> Nota: se usa `flowchart` de Mermaid porque `usecaseDiagram` no es compatible con el
+> renderizador de GitHub. La semántica sigue siendo de casos de uso.
 
 Fuente: [`DOCUMENTACION_GENERAL.md`](../DOCUMENTACION_GENERAL.md) §§1 y 4. No hay login,
 roles ni cuentas: el visitante es anónimo y `id_sesion` se guarda en `localStorage`.
