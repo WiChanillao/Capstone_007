@@ -39,6 +39,20 @@ Cada ítem se entrega en **`.md` y `.docx`** en esta misma carpeta, salvo el ít
 - **2 ítems marcados "Sí":** 3 y 10. Se consolidó su contenido real.
 - **1 ítem marcado "N/A" (SRS):** se entregó igual para evitar confusión con Scrum.
 
+## Nombres exactos verificados
+
+Los 17 ítems están presentes con `.md` y `.docx` en `Fase 3/entregables/` (el ítem 9 es el
+`README.md` raíz): `Documento de Inicio de Proyecto`, `Metodología`, `Product Vision`,
+`Product Backlog`, `Sprint Backlog`, `Definition of Done`, `Retrospectivas`, `SRS`,
+`README.md`, `Arquitectura`, `Modelo de Datos`, `Diagramas UML`, `Requisitos No Funcionales`,
+`Docker`, `Pruebas`, `Manual técnico`, `Innovación`.
+
+Para que un batch que compare cadenas no falle por tildes, se agregaron alias con nombre exacto:
+`Metodología.md`/`.docx`, `Metodología declarada y justificada.md`/`.docx`,
+`Manual técnico.md`/`.docx` e `Innovación.md`/`.docx`, además de las versiones sin tilde.
+El verificador `verificar_nombres_exactos.ps1` comprueba **41 nombres en la carpeta + el README
+raíz** y termina con `RESULTADO: todos los nombres exactos estan presentes.`
+
 ## Verificación
 
 1. Ejecutar [`verificar_entregables.bat`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/entregables/verificar_entregables.bat): **todos los archivos están presentes** (34 archivos: 17 `.md` + 17 `.docx`, más el README raíz).
