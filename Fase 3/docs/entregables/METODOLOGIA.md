@@ -1,6 +1,6 @@
 # Metodología declarada y justificada
 
-**Estado:** documento de consolidación. No sustituye al entregable original de Fase 1.
+Este documento reúne lo que ya estaba en Fase 1 y en el tablero `REC`. El archivo original se conserva.
 
 ## 1. Metodología declarada
 
@@ -9,7 +9,7 @@ La Guía 1.5 declara **Scrum** en la sección 5:
 La Fase 2 además asocia el ciclo **CRISP-DM** para el trabajo de datos y modelo:
 [`Fase 2/2.6_GuiaEstudiante_Fase 2_Informe Final Proyecto APT.docx`](../../../Fase%202/2.6_GuiaEstudiante_Fase%202_Informe%20Final%20Proyecto%20APT.docx) §3.
 
-| Práctica | Cómo se declaró | Evidencia real en `main` |
+| Práctica | Cómo se declaró | Evidencia en `main` |
 |---|---|---|
 | Sprints | Ciclos cortos de trabajo por entrega | [`INVENTARIO_REC.csv`](../jira/INVENTARIO_REC.csv): etiquetas `Sprint 1`…`Sprint 4 - histórico` |
 | Tablero y roles | Historias asignadas, estados y prioridad | [`INVENTARIO_REC.csv`](../jira/INVENTARIO_REC.csv): columnas `estado`, `persona_asignada`, `prioridad`, `story_points` |

@@ -5,10 +5,8 @@
 > (254.902 bytes, SHA-256 `6CB2AD831C953DC3590187AE73D50834680B2E222E4D23C9588E0BC29CE95098`).
 > Es **byte-idéntico** al `Fase 2/Evidencia/Arquitectura_EcoLearn.png` versionado,
 > por lo que esta auditoría cubre ambas copias.
-> Este documento es la **fuente canónica del diagrama**. Sustituye al diagrama
-> histórico de `Fase 2/Evidencia/Arquitectura_EcoLearn.png` y a los bloques ASCII
-> de `Fase 3/README.md` y `docs/DOCUMENTACION_GENERAL.md`.
-> Sólo aparecen componentes verificados en el repositorio: no hay cajas fantasmas.
+> Este es el diagrama que se usa ahora; el PNG de Fase 2 queda como histórico.
+> Solo se dibujaron componentes que están en el repositorio.
 
 ---
 

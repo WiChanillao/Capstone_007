@@ -2,7 +2,7 @@
 
 Documentación vigente y entregables de las fases 1, 2 y 3, incorporados al
 repositorio para que todo quede disponible desde un solo clone. Esta carpeta
-es el índice canónico de la documentación; la guía de ejecución está en
+ordena la documentación del proyecto; la guía de ejecución está en
 [`../README.md`](../README.md).
 
 ## Documentación vigente (20-11-2026)
@@ -10,12 +10,12 @@ es el índice canónico de la documentación; la guía de ejecución está en
 | Archivo | Contenido |
 |---|---|
 | [`RESUMEN_AUDITORIA_2026-11-20.md`](RESUMEN_AUDITORIA_2026-11-20.md) | Resumen ordenado de lo revisado, creado y corregido. |
-| [`DOCUMENTACION_GENERAL.md`](DOCUMENTACION_GENERAL.md) | **Fuente única** de alcance real, nombres de módulos, flujos, API, datos y deuda conocida. |
-| [`ARQUITECTURA.md`](ARQUITECTURA.md) | Diagrama Mermaid canónico auditado contra el código, flujo de inferencia y brechas del diagrama histórico. |
+| [`DOCUMENTACION_GENERAL.md`](DOCUMENTACION_GENERAL.md) | Alcance real, nombres de módulos, flujos, API, datos y deuda conocida. |
+| [`ARQUITECTURA.md`](ARQUITECTURA.md) | Diagrama Mermaid actualizado y revisado contra el código, flujo de inferencia y brechas del diagrama histórico. |
 | [`AUDITORIA_JIRA.md`](AUDITORIA_JIRA.md) | Contraste del tablero REC (161 issues) contra `main @ af7d14d`. |
-| [`jira/`](jira/) | Contraste issue por issue, inventario, mapa de claves y backlog **aplicado en Jira el 20-11-2026** (30 cambios verificados). |
+| [`jira/`](jira/) | Contraste issue por issue, inventario, mapa de claves y backlog aplicado en Jira el 20-11-2026 (30 cambios). |
 | [`DECISIONES.md`](DECISIONES.md), [`ENTREGA.md`](ENTREGA.md) | Decisiones técnicas y guía de entrega; complementan la documentación general. |
-| [`entregables/`](entregables/) | **Respuesta ordenada a la retroalimentación docente**: visión, backlogs, DoD, retrospectivas, SRS, UML, RNF, Docker, pruebas, manual técnico, modelo de datos e innovación, cada uno con ruta de evidencia real. |
+| [`entregables/`](entregables/) | Respuesta a la retroalimentación: visión, backlogs, DoD, retrospectivas, SRS, UML, RNF, Docker, pruebas, manual técnico, modelo de datos e innovación. |
 | [`../entregables/`](../entregables/) | **Nombres literales de los 17 ítems** en `.md`/`.docx` para verificación por batch, con `verificar_entregables.bat`. |
 
 | Carpeta | Contenido |

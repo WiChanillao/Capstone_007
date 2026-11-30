@@ -1,7 +1,7 @@
 # Requisitos no funcionales — RNF-01…RNF-40
 
-**Estado:** índice de la evidencia RNF ya existente. La retroalimentación decía que solo
-estaban "mencionados o comprometidos en Fase 1"; la fuente vigente es el XLSX de Fase 3.
+Los RNF ya estaban en el XLSX de Fase 3; esta página solo los ordena y los vincula con
+las pruebas.
 
 ## Fuente
 

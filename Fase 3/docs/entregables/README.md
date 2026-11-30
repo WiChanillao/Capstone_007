@@ -1,14 +1,14 @@
 # Respuesta a la retroalimentación docente — EcoLearn / EcoScan
 
 **Fecha:** 30-11-2026
-**Fuente de la retroalimentación:** imagen `retroalimentacion.png` revisada tras la presentación.
-**Regla aplicada:** no se inventan servicios ni funcionalidades. Cuando el docente pidió un
-archivo que no existía con ese nombre, se crea un **documento de organización/consolidación**
-que apunta a evidencia real ya versionada. La evidencia histórica se conserva.
 
-La tabla siguiente es el índice canónico de respuesta. Los dictámenes de la columna
-"Retroalimentación recibida" son los que aparecen en la imagen; la columna "Evidencia en
-GitHub" describe lo que efectivamente está rastreado en `main`.
+**Retroalimentación:** imagen `retroalimentacion.png`, revisada después de la presentación.
+
+Revisé los 17 puntos en el repositorio. Donde no había un archivo con el nombre pedido, junté
+la evidencia que ya existía en `main` y dejé el documento con ese nombre. No se agregaron
+funciones ni resultados nuevos; el material histórico se conservó.
+
+En la tabla, la retroalimentación va textual y la evidencia es lo que efectivamente está en `main`.
 
 | # | Ítem revisado | Retroalimentación recibida | Evidencia en GitHub | Documento de respuesta |
 |---:|---|---|---|---|
@@ -32,19 +32,15 @@ GitHub" describe lo que efectivamente está rastreado en `main`.
 
 ## Cómo leer este paquete
 
-1. [`PRODUCT_VISION.md`](PRODUCT_VISION.md), [`PRODUCT_BACKLOG.md`](PRODUCT_BACKLOG.md) y
-   [`SPRINT_BACKLOG.md`](SPRINT_BACKLOG.md) ordenan la gestión declarada en Fase 1 con el
-   tablero REAL auditado en Fase 3.
-2. [`SRS.md`](SRS.md), [`REQUISITOS_NO_FUNCIONALES.md`](REQUISITOS_NO_FUNCIONALES.md),
-   [`MODELO_DE_DATOS.md`](MODELO_DE_DATOS.md) y [`DIAGRAMAS_UML.md`](DIAGRAMAS_UML.md)
-   consolidan la documentación técnica sin duplicar la fuente de verdad.
-3. [`DOCKER.md`](DOCKER.md), [`PRUEBAS.md`](PRUEBAS.md) y
-   [`MANUAL_TECNICO.md`](MANUAL_TECNICO.md) responden la observación de que "solo estaba
-   comprometido en Fase 1".
-4. [`DEFINITION_OF_DONE.md`](DEFINITION_OF_DONE.md),
-   [`RETROSPECTIVAS.md`](RETROSPECTIVAS.md) e [`INNOVACION.md`](INNOVACION.md) cierran los
-   artefactos de metodología que no tenían archivo propio.
+1. Gestión: [`PRODUCT_VISION.md`](PRODUCT_VISION.md), [`PRODUCT_BACKLOG.md`](PRODUCT_BACKLOG.md),
+   [`SPRINT_BACKLOG.md`](SPRINT_BACKLOG.md).
+2. Documentación técnica: [`SRS.md`](SRS.md), [`REQUISITOS_NO_FUNCIONALES.md`](REQUISITOS_NO_FUNCIONALES.md),
+   [`MODELO_DE_DATOS.md`](MODELO_DE_DATOS.md), [`DIAGRAMAS_UML.md`](DIAGRAMAS_UML.md).
+3. Operación y pruebas: [`DOCKER.md`](DOCKER.md), [`PRUEBAS.md`](PRUEBAS.md),
+   [`MANUAL_TECNICO.md`](MANUAL_TECNICO.md).
+4. Metodología: [`DEFINITION_OF_DONE.md`](DEFINITION_OF_DONE.md),
+   [`RETROSPECTIVAS.md`](RETROSPECTIVAS.md), [`INNOVACION.md`](INNOVACION.md).
 
-> **Fuente única de alcance:** [`../DOCUMENTACION_GENERAL.md`](../DOCUMENTACION_GENERAL.md).
-> Si este paquete y un documento histórico difieren, prevalece la documentación general y
-> la diferencia queda registrada en [`../AUDITORIA_JIRA.md`](../AUDITORIA_JIRA.md).
+> Para el alcance, mira [`../DOCUMENTACION_GENERAL.md`](../DOCUMENTACION_GENERAL.md).
+> Si algo difiere de un documento histórico, la diferencia está registrada en
+> [`../AUDITORIA_JIRA.md`](../AUDITORIA_JIRA.md).

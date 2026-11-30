@@ -1,7 +1,6 @@
 # Diagramas UML — EcoLearn / EcoScan
 
-**Estado:** diagramas derivados del código y del esquema reales. BPMN 2.0 es otra notación
-y está en [`bpmn/v3/`](../bpmn/v3/README.md).
+Los diagramas salen del código y del esquema reales. BPMN 2.0 está en [`bpmn/v3/`](../bpmn/v3/README.md).
 
 ## 1. Casos de uso
 

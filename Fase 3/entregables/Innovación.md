@@ -1,7 +1,6 @@
 # Innovación — EcoLearn / EcoScan
 
-**Estado:** documento propio de innovación. La retroalimentación indicaba que el tema solo
-aparecía dentro del diario de Fase 1 y del PPT; aquí se organiza con evidencia verificable.
+El tema aparecía en el diario de Fase 1 y en el PPT; aquí queda en un documento propio.
 
 ## 1. Innovación declarada en Fase 1
 

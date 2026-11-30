@@ -11,8 +11,8 @@ desafío verde.
 - **Despliegue:** Docker Compose (MySQL + backend + frontend Nginx).
 - **Calidad:** pytest, Vitest, Cypress, oxlint, GitHub Actions.
 
-> **Documentación vigente (20-11-2026):** el alcance canónico, los nombres de
-> módulos y la deuda conocida están en
+> Antes de leer: el alcance actualizado, los nombres de los módulos y la deuda
+> pendiente están en
 > [`docs/DOCUMENTACION_GENERAL.md`](docs/DOCUMENTACION_GENERAL.md). El contraste
 > de los 161 issues de Jira contra este código está en
 > [`docs/AUDITORIA_JIRA.md`](docs/AUDITORIA_JIRA.md). La ruta completa de los
@@ -21,9 +21,8 @@ desafío verde.
 
 ## Arquitectura
 
-> Auditoría completa, diagrama de secuencia y evidencia por archivo:
-> [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md). Este bloque sustituye al
-> diagrama ASCII anterior y al PNG histórico `Fase 2/Evidencia/Arquitectura_EcoLearn.png`.
+> Diagrama y detalle por archivo: [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md).
+> El PNG de Fase 2 se conserva como histórico.
 
 ```mermaid
 flowchart TB
@@ -75,13 +74,13 @@ cuentas ni login: la sesión es un UUID anónimo en `localStorage`.
 
 ## Estructura de la carpeta `Fase 3`
 
-Todo el proyecto está agrupado aquí. Todos los comandos de esta guía se ejecutan
-**desde `Fase 3/`**. En VS Code abre esa carpeta para que `.vscode/` aplique.
+Todo está dentro de esta carpeta y los comandos se ejecutan desde `Fase 3/`. En VS Code
+conviene abrir esta carpeta para que `.vscode/` aplique.
 
 | Ruta | Contenido |
 |---|---|
 | `ecoscan-backend/` | API FastAPI (`main.py`), rutas de datos (`rutas_db.py`), `best.pt`, `Dockerfile`, pruebas (`tests/`) |
-| `ecoscan-frontend/` | App React + Vite + Tailwind (Menú Principal + 4 módulos: Escáner IA, Puntos Limpios RM —mapa Leaflet/OpenStreetMap, 35 registros, 10 propios y 25 externos sin validar, procedencia y coordenada aproximada visibles—, Eco-Simulador RM —galería de consejos y videos, impacto automático, sin sliders ni escenarios— y Desafío Verde RM), `Dockerfile`, Cypress y Vitest |
+| `ecoscan-frontend/` | App React + Vite + Tailwind (PWA, Menú Principal + 4 módulos: Escáner IA, Puntos Limpios RM con 35 registros —10 propios y 25 externos sin validar—, Eco-Simulador RM y Desafío Verde RM), `Dockerfile`, Cypress y Vitest |
 | `docker/mysql/init/` | `01_schema.sql` (esquema `ecoscan`) y `02_seed.sql` (datos iniciales) |
 | `docker-compose.yml` | Stack completo: MySQL 8.0 (host 3307), backend (8000), frontend Nginx (5173) con *healthchecks* |
 | `scripts/` | `run.ps1` / `run.sh` / `run.bat` (arranque reproducible), `verificar_docker.ps1`, `instalar_docker.ps1`, `init_local_db.py` |
@@ -92,7 +91,7 @@ Todo el proyecto está agrupado aquí. Todos los comandos de esta guía se ejecu
 
 ## Puesta en marcha
 
-### Opción A — Docker (recomendada)
+### Opción A — Docker
 
 Requisitos: Docker Desktop con WSL2 (en Windows, `scripts/instalar_docker.ps1`
 lo instala si falta).
@@ -104,9 +103,8 @@ docker compose up --build -d     # MySQL 3307, backend 8000, frontend 5173
 docker compose ps                # los 3 servicios deben verse "healthy"
 ```
 
-> El compose no usa valores por defecto para la contraseña: si
-> `MYSQL_ROOT_PASSWORD` no está definida en `.env`, `docker compose up` falla
-> con el mensaje `Definir MYSQL_ROOT_PASSWORD en .env`.
+> Si `MYSQL_ROOT_PASSWORD` no está en `.env`, `docker compose up` falla con el mensaje
+> `Definir MYSQL_ROOT_PASSWORD en .env`.
 
 - App: http://localhost:5173/
 - API: http://127.0.0.1:8000/ · Docs: http://127.0.0.1:8000/docs
@@ -166,7 +164,7 @@ Notebook completo: [`docs/crisp-dm/`](docs/crisp-dm/) (fases 1 a 6 y cierre).
 | 2. Entendimiento de los datos (EDA) | Hecho |
 | 3. Preparación (485 etiquetas corregidas, +252 imágenes de aluminio por *oversampling*) | Hecho |
 | 4. Modelado (YOLO11n, 50 épocas, transfer learning) | Hecho |
-| 5. Evaluación | Hecho; criterio **mAP@50 = 0.65 no alcanzado** |
+| 5. Evaluación | Hecho; meta `mAP@50 ≥ 0,65` no alcanzada |
 | 6. Despliegue | Backend + MySQL + frontend en Docker funcionando |
 
 ### Resultados (validación: 61 imágenes, 109 instancias)
@@ -197,10 +195,9 @@ cd ecoscan-frontend && npm run test:e2e
 cd ecoscan-backend && venv\Scripts\python.exe pruebas\probar_modelo.py
 ```
 
-El pipeline de CI (`../.github/workflows/ci.yml`, en la raíz del repo) ejecuta
-pytest con cobertura y `pip-audit` en el backend. En el frontend ejecuta
-`npm run build`, luego `npm run test:unit` y después `npm audit`; ese orden fue
-corregido en PR 1 (`092fc88`).
+La CI (`../.github/workflows/ci.yml`, en la raíz) corre pytest con cobertura y
+`pip-audit` en backend; en frontend corre `build`, `test:unit` y `npm audit`, en ese
+orden (PR 1, `092fc88`).
 
 ## Seguridad
 
@@ -210,19 +207,17 @@ se inyecta por variable de entorno o en los Secretos de Colab. Ver `.env.example
 
 Cuaderno de entrenamiento (Google Colab):
 <https://colab.research.google.com/drive/1lK_ocnGYREm0CQUcNi4YHa4032lnwtAo>.
-Revisado el 19-11-2026: se retiró una clave literal que aparecía en la celda de
-entrenamiento y se corrigió la conclusión automática para exigir también
-`mAP@50 ≥ 0.65` en `test`. La clave debe rotarse (REC-64 / REC-122); las salidas
-guardadas del cuaderno difieren de la iteración final documentada (0.562) y no
-deben usarse para afirmar que el objetivo se alcanzó. El detalle está en el
+El 19-11-2026 retiré una clave literal que aparecía en la celda de entrenamiento y
+ajusté la conclusión para exigir también `mAP@50 ≥ 0,65` en `test`. La clave debe
+rotarse (REC-64 / REC-122). Las salidas guardadas del cuaderno no coinciden con la
+iteración final (0.562), así que no se usan para afirmar que se alcanzó la meta. El detalle está en el
 cuaderno de Colab y en `docs/crisp-dm/`; las salidas guardadas de la carpeta
 `EVIDENCIA_ECOLEARN_ACTUALIZADA_2026-11-19/` no están versionadas en el repo.
 
-Segunda iteración ejecutada el 19-11-2026 en la misma GPU T4 (YOLO11n, 100
-épocas, `patience=20`): mAP@50 **0.622 en validación y 0.527 en test**, con
-latencia PyTorch 12,9 ms y ONNX 129,6 ms. No supera la cifra oficial (0.562)
-ni el objetivo (0.65), por lo que la tabla de resultados y la presentación
-final se mantienen sin cambios. El registro está en el cuaderno de Colab; no
+El 19-11-2026 hice una segunda iteración en la misma GPU T4 (YOLO11n, 100 épocas,
+`patience=20`): mAP@50 **0.622 en validación y 0.527 en test**, con latencia
+PyTorch 12,9 ms y ONNX 129,6 ms. Como no supera la cifra oficial (0.562) ni la
+meta (0.65), la tabla y la presentación siguen con esos valores. El registro está en el cuaderno de Colab; no
 hay un archivo versionado con esa ruta dentro del repositorio.
 
 ## Equipo y gestión

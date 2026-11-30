@@ -1,7 +1,7 @@
 # Retrospectivas — índice de evidencia versionada
 
-**Estado:** índice y síntesis verificable. No se inventa un acta de equipo que no existe en
-el repositorio.
+Aquí se ordenan los diarios individuales, el ticket `REC-61` y la retrospectiva de la
+presentación final. No hay un acta de equipo separada.
 
 La retroalimentación indicó que no encontraba un documento de retrospectivas. La evidencia
 sí existe, pero estaba repartida entre el ticket `REC-61`, los diarios individuales y la

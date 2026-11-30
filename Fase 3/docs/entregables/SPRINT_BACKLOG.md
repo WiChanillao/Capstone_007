@@ -1,7 +1,7 @@
 # Sprint Backlog — sprints históricos del tablero `REC`
 
-**Estado:** documento de organización. Las etiquetas y cantidades salen de la columna
-`sprint` de [`INVENTARIO_REC.csv`](../jira/INVENTARIO_REC.csv); no se inventan fechas.
+Las etiquetas y cantidades salen de la columna `sprint` de [`INVENTARIO_REC.csv`](../jira/INVENTARIO_REC.csv). Las fechas no estaban
+en el tablero, por eso no se agregaron.
 
 La [diapositiva 9](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/docs/presentacion/EcoLearn_Presentacion_Final_Fase3.pptx)
 resume el trabajo como "Sprints 1–4, backlog y tablero con estados de trabajo". La

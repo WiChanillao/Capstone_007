@@ -1,7 +1,6 @@
 # Pruebas — inventario y evidencia
 
-**Estado:** índice de pruebas. La matriz oficial y las suites ya están versionadas; este
-archivo responde la observación de que "solo estaba comprometido en Fase 1".
+Aquí se juntan la matriz oficial, las suites y la evidencia de ejecución.
 
 ## Suites ejecutables
 

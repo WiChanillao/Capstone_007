@@ -1,13 +1,13 @@
 # Documento de Inicio de Proyecto — EcoLearn / EcoScan
 
-**Estado:** complemento de verificación. El documento original de Fase 1 existe en
+El documento original de Fase 1 tiene cinco de los seis elementos revisados y está en
 [`Fase 1/1.5_GuiaEstudiante_Fase 1_Definicion Proyecto APT.docx`](../../Fase%201/1.5_GuiaEstudiante_Fase%201_Definicion%20Proyecto%20APT.docx)
-y contiene cinco de los seis elementos revisados. La retroalimentación observó que faltaba
-el **alcance MVP**; se explicita aquí sin reescribir el histórico.
+La retroalimentación pidió explicitar el **alcance MVP**; se agrega aquí sin reescribir el
+DOCX histórico.
 
 ## Elementos identificados en el documento original
 
-| # | Elemento | Evidencia real |
+| # | Elemento | Evidencia |
 |---:|---|---|
 | 1 | Problema | Diapositivas 2–3 de [`EcoScan_Proyecto_Capstone_Ampliado.pptx`](../../Fase%201/EcoScan_Proyecto_Capstone_Ampliado.pptx) |
 | 2 | Usuario | Guía 1.5 §§2–4 y [`DOCUMENTACION_GENERAL.md`](../docs/DOCUMENTACION_GENERAL.md) §1 |

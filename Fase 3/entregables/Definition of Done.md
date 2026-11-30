@@ -1,15 +1,13 @@
 # Definition of Done (DoD) — EcoLearn / EcoScan
 
-**Estado:** formalización vigente construida a partir de prácticas ya verificadas.
-**Importante:** no se encontró un documento histórico llamado "Definition of Done" en el
-repositorio. Por eso esta página no afirma que existió antes; organiza los criterios que
-realmente se aplicaron y los hace revisables.
+Aquí se ordenan los criterios que realmente se aplicaron en pruebas, CI y Jira. No se
+encontró un documento histórico con este nombre, así que no se afirma que existió antes.
 
 ## Criterios de terminado
 
 Una historia o ticket se marca `Finalizada` solo cuando se cumplen los puntos aplicables:
 
-| # | Criterio | Evidencia real |
+| # | Criterio | Evidencia |
 |---:|---|---|
 | 1 | El trabajo coincide con un requisito o decisión documentada, no con funcionalidad improvisada | [`EcoScan_Requisitos_Funcionales.xlsx`](../docs/requisitos/EcoScan_Requisitos_Funcionales.xlsx), [`DECISIONES.md`](../docs/DECISIONES.md) |
 | 2 | Los criterios de aceptación se toman del plan de pruebas; no se redactan criterios nuevos dentro de Jira | [`CRITERIOS_ACEPTACION.md`](../docs/jira/CRITERIOS_ACEPTACION.md), [`PLAN_DE_PRUEBAS_EcoLearn.md`](../docs/pruebas/PLAN_DE_PRUEBAS_EcoLearn.md) |

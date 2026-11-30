@@ -1,6 +1,6 @@
 # Docker — guía operativa verificable
 
-**Estado:** documento operativo. La evidencia de ejecución está en
+Esta guía ordena la evidencia de ejecución de
 [`EVIDENCIA_DOCKER.md`](../evidencia/EVIDENCIA_DOCKER.md); este archivo la ordena.
 
 ## Archivos del stack

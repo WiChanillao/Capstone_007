@@ -1,10 +1,10 @@
 # SRS / Especificación de requisitos — EcoLearn / EcoScan
 
-**Estado:** índice de la especificación vigente. La retroalimentación marcó "N/A" para SRS
-porque la metodología declarada es Scrum; se conserva este documento para que el revisor
-encuentre dónde están los requisitos sin abrir el Excel.
+La retroalimentación marcó SRS como "N/A" porque la metodología declarada es Scrum. Se
+conserva esta página para que el revisor encuentre dónde están los requisitos sin abrir el
+Excel.
 
-## Fuente única
+## Fuente
 
 [`EcoScan_Requisitos_Funcionales.xlsx`](../requisitos/EcoScan_Requisitos_Funcionales.xlsx)
 es la fuente vigente. Hoja `Resumen`: **100 requisitos**, reconciliados el 20-11-2026 contra

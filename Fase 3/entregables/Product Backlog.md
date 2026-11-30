@@ -1,6 +1,6 @@
 # Product Backlog — tablero Jira `REC`
 
-**Estado:** documento de organización del backlog real. No crea tickets nuevos.
+El backlog sale del tablero `REC`; aquí no se crean tickets nuevos.
 
 La fuente es [`INVENTARIO_REC.csv`](../docs/jira/INVENTARIO_REC.csv), exportación auditada del
 proyecto Jira `REC` con **161 issues** (`REC-1`…`REC-161`). El inventario, el contraste

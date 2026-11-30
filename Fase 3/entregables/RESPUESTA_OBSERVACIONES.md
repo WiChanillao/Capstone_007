@@ -5,14 +5,14 @@
 **Índice detallado:** [`docs/entregables/README.md`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/docs/entregables/README.md)
 **Verificador del paquete:** [`verificar_entregables.bat`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/entregables/verificar_entregables.bat)
 
-Regla aplicada: **no se inventaron servicios, funcionalidades ni evidencia**. Cuando el
-docente indicó que un artefacto "No" existía, se creó un documento con el nombre literal que
-consolida evidencia real ya versionada. La evidencia histórica se conservó.
+Tomé la retroalimentación de la imagen y busqué cada archivo en el repositorio. Donde no
+existía con ese nombre, junté la evidencia que ya estaba y dejé el documento con el nombre
+pedido. No inventé funciones ni resultados; el material histórico se conservó.
 
-Cada ítem se entrega en **`.md` y `.docx`** en esta misma carpeta, salvo el ítem 9, que es el
-`README.md` raíz ampliado.
+Cada punto tiene `.md` y `.docx` en esta carpeta. El ítem 9 se responde con el `README.md`
+raíz y también con `README del repositorio.md`/`.docx`.
 
-| # | Observación del profesor | Archivo entregado | Evidencia real en GitHub |
+| # | Retroalimentación | Archivo | Dónde está la evidencia |
 |---:|---|---|---|
 | 1 | **Sí.** 5 de 6 elementos identificados en la Guía 1.5; no se identifica alcance MVP | [`Documento de Inicio de Proyecto.md`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/entregables/Documento%20de%20Inicio%20de%20Proyecto.md) / [`.docx`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/entregables/Documento%20de%20Inicio%20de%20Proyecto.docx) | [Guía 1.5 §§1–5](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%201/1.5_GuiaEstudiante_Fase%201_Definicion%20Proyecto%20APT.docx); [PPT Fase 1](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%201/EcoScan_Proyecto_Capstone_Ampliado.pptx) diapositivas 2–3, 5, 6 y 15; [alcance MVP en PRODUCT_VISION.md](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/entregables/PRODUCT%20Vision.md#alcance-mvp) |
 | 2 | **Sí.** Se nombra la metodología pero casi no se justifica | [`Metodologia.md`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/entregables/Metodologia.md) / [`.docx`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/entregables/Metodologia.docx) | [Guía 1.5 §5](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%201/1.5_GuiaEstudiante_Fase%201_Definicion%20Proyecto%20APT.docx); [Crisp-DM notebook](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/docs/crisp-dm/CrispDM_Ecolearn.ipynb); [161 issues y sprints](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/docs/jira/INVENTARIO_REC.csv); [revisión de pauta](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/docs/REVISION_PAUTA_APT.md) |
@@ -32,14 +32,14 @@ Cada ítem se entrega en **`.md` y `.docx`** en esta misma carpeta, salvo el ít
 | 16 | **Parcial.** Guía de instalación/configuración, no manual completo | [`Manual Tecnico.md`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/entregables/Manual%20Tecnico.md) / [`.docx`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/entregables/Manual%20Tecnico.docx) | [`DOCUMENTACION_GENERAL.md`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/docs/DOCUMENTACION_GENERAL.md) (fuente única de alcance); [`INICIO_RAPIDO.md`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/INICIO_RAPIDO.md); [`COMO_EJECUTAR.md`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/COMO_EJECUTAR.md); [`ARQUITECTURA.md`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/docs/ARQUITECTURA.md); endpoints reales de `main.py` y `rutas_db.py` |
 | 17 | **Sí, pero dentro de otro documento** | [`Innovacion.md`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/entregables/Innovacion.md) / [`.docx`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/entregables/Innovacion.docx) | [PPT Fase 1](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%201/EcoScan_Proyecto_Capstone_Ampliado.pptx) diapositivas 6, 15 y 18; [diario de Bruno Díaz Fase 1](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%201/Diaz_Bruno_1.2_APT122_DiarioReflexionFase1.docx); [trazabilidad de datos](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/docs/TRAZABILIDAD_DATOS.md) |
 
-## Resumen para defender
+## Conteo
 
 - **8 ítems marcados "No":** 4, 5, 6, 7, 12, 13, 14 y 15. Todos tienen archivo propio.
 - **6 ítems marcados "Sí, pero incompletos/parcial":** 1, 2, 9, 11, 16 y 17. Todos quedaron reforzados.
 - **2 ítems marcados "Sí":** 3 y 10. Se consolidó su contenido real.
 - **1 ítem marcado "N/A" (SRS):** se entregó igual para evitar confusión con Scrum.
 
-## Nombres exactos verificados (leídos de la imagen)
+## Nombres exactos (según la imagen)
 
 Los nombres literales de los 17 ítems en la retroalimentación son: `Documento de inicio de
 proyecto`, `Metodología declarada y justificada`, `Product Vision`, `Product Backlog`,
@@ -47,23 +47,21 @@ proyecto`, `Metodología declarada y justificada`, `Product Vision`, `Product Ba
 `README del repositorio`, `Arquitectura`, `Modelo de datos`, `Diagramas UML`,
 `Requisitos no funcionales`, `Docker`, `Pruebas`, `Manual técnico`, `Innovación`.
 
-Todos tienen `.md` y `.docx` en `Fase 3/entregables/`; el ítem 9 se responde con el `README.md`
-raíz y además con `README del repositorio.md`/`.docx`. Se conservan las variantes sin tilde
-(`Metodologia`, `Manual Tecnico`, `Innovacion`) y `SRS.md`/`.docx` para cubrir cualquier forma
-de búsqueda. El verificador `verificar_nombres_exactos.ps1` comprueba **45 nombres en la carpeta
-+ el README raíz** y termina con `RESULTADO: todos los nombres exactos estan presentes.`
+Todos tienen `.md` y `.docx` en `Fase 3/entregables/`. Las versiones sin tilde que ya
+existían (`Metodologia`, `Manual Tecnico`, `Innovacion`, `SRS`) también quedaron.
+`verificar_nombres_exactos.ps1` revisa los 45 nombres de la carpeta y el README raíz.
 
 ## Verificación
 
-1. Ejecutar [`verificar_entregables.bat`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/entregables/verificar_entregables.bat): **todos los archivos están presentes** (34 archivos: 17 `.md` + 17 `.docx`, más el README raíz).
-2. Enlaces Markdown del repositorio: **776 revisados, 0 rotos**.
-3. `git diff --check`: sin salida. Repo sincronizado con `origin/main`: `0 0`.
-4. CI: run #62 y #64 en verde; run #65 (commit `05ac26b`) en ejecución al momento de la consulta.
-5. Nota de renderizado: el diagrama de casos de uso usa `flowchart` de Mermaid en lugar de
-   `usecaseDiagram`, porque ese bloque mostraba el icono de error ("unicornio") en GitHub y no
-   dibujaba nada. La semántica de casos de uso se conserva.
+1. [`verificar_entregables.bat`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/entregables/verificar_entregables.bat): los 34 archivos están presentes.
+2. [`verificar_nombres_exactos.ps1`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/entregables/verificar_nombres_exactos.ps1): los 45 nombres de la carpeta y el README raíz están presentes.
+3. Enlaces Markdown revisados: 749 relativos y 126 absolutos, 0 rotos.
+4. `git diff --check`: sin salida. Repo sincronizado con `origin/main`: `0 0`.
+5. CI: el run #65 quedó en verde.
+6. El diagrama de casos de uso usa `flowchart` de Mermaid; `usecaseDiagram` mostraba el icono
+   de error ("unicornio") en GitHub y no dibujaba nada.
 
-## Alcance y deuda técnica declarada
+## Deuda técnica pendiente
 
 Esto **no está en la retroalimentación de la imagen**, pero se declara para no presentarlo como
 cumplido: `mAP@50 = 0,562` frente a la meta `≥ 0,65` (`REC-63`); UAT/SUS no ejecutada

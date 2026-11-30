@@ -1,8 +1,7 @@
 # Modelo de datos vigente — base `ecoscan`
 
-**Estado:** documento actual del modelo relacional. La retroalimentación señaló que solo
-había scripts SQL y faltaba el diagrama ER/documento; el DOCX y el PNG históricos existen,
-pero describen un diseño anterior. Este archivo usa el esquema real de `main`.
+El modelo se armó con el esquema real de `main`. El DOCX y el PNG históricos quedan como
+referencia de un diseño anterior.
 
 Fuente autoritativa: [`01_schema.sql`](../../docker/mysql/init/01_schema.sql) y
 [`02_seed.sql`](../../docker/mysql/init/02_seed.sql). Documento histórico:

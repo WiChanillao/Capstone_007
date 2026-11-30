@@ -1,7 +1,6 @@
 # Product Vision — EcoScan / EcoLearn
 
-**Estado:** consolidación de la visión ya documentada en Fase 1 y en la presentación final.
-No se agrega funcionalidad nueva.
+La visión ya estaba en Fase 1 y en la presentación final; aquí queda ordenada junto a su alcance real.
 
 ## Visión
 
@@ -26,8 +25,8 @@ La visión se desarrolla en las diapositivas 5, 6, 15 y 18 y en las secciones 2�
 
 ## Visión frente a lo entregado
 
-La tabla distingue **propuesta inicial** de **estado real verificado**. No se reclama el
-cumplimiento de KPIs que no fueron medidos en un piloto.
+La tabla separa lo que se propuso en Fase 1 de lo que quedó implementado. No se midió
+ningún KPI que no haya sido ejecutado.
 
 | Propuesta de Fase 1 | Estado real en `main` | Evidencia |
 |---|---|---|
