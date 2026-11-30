@@ -50,3 +50,57 @@ código real del proyecto.
 - Arranque rápido: [`Fase 3/INICIO_RAPIDO.md`](Fase%203/INICIO_RAPIDO.md)
 - Presentación final: [`Fase 3/docs/presentacion/EcoLearn_Presentacion_Final_Fase3.pptx`](Fase%203/docs/presentacion/EcoLearn_Presentacion_Final_Fase3.pptx)
 - Repo: <https://github.com/WiChanillao/Capstone_007>
+- **Atención a la retroalimentación docente:** [`Fase 3/docs/entregables/README.md`](Fase%203/docs/entregables/README.md)
+
+## Descripción y tecnologías
+
+EcoLearn Chile / EcoScan es una PWA académica: el visitante sube una foto, un modelo
+YOLO11n detecta **Aluminio, Cartón o Plástico**, FastAPI devuelve instrucciones y guarda
+el análisis en MySQL 8. Incluye mapa de puntos limpios, simulador de impacto y desafío
+verde. No hay login, cuentas ni panel administrativo.
+
+| Capa | Tecnologías |
+|---|---|
+| Frontend | React 19, Vite 8, Tailwind 3, PWA, Leaflet/OpenStreetMap |
+| Backend | FastAPI 0.165, Python 3.13, Ultralytics YOLO11n, PyMySQL/SQLAlchemy |
+| Datos | MySQL 8, base `ecoscan`, 15 tablas |
+| Entrega | Docker Compose (3 servicios con healthchecks), nginx, GitHub Actions |
+| Calidad | pytest, Vitest, Cypress, `pip-audit`, `npm audit` |
+
+## Integrantes y responsabilidades
+
+Los nombres están en la diapositiva 1 de
+[`EcoScan_Proyecto_Capstone_Ampliado.pptx`](Fase%201/EcoScan_Proyecto_Capstone_Ampliado.pptx).
+La distribución de responsabilidades se infiere de las asignaciones reales en
+[`INVENTARIO_REC.csv`](Fase%203/docs/jira/INVENTARIO_REC.csv), no de un rol formal inventado:
+
+| Integrante | Área con mayor evidencia en el tablero `REC` |
+|---|---|
+| Williams Felipe Chañillao Huenuqueo | Modelo y dataset: 14 de 15 issues de `REC-20` |
+| Emanuel Leonardo Mejías Torres | Base de datos (`REC-21`), documentación y pruebas (`REC-24`) |
+| Bruno Díaz Astudillo Alejandro | Backend (`REC-22`) y frontend (`REC-23`) |
+
+La participación individual también está acreditada con nueve diarios de reflexión
+versionados entre Fase 1, Fase 2 y Fase 3; ver
+[`RETROSPECTIVAS.md`](Fase%203/docs/entregables/RETROSPECTIVAS.md).
+
+## Metodología
+
+La guía de Fase 1 declara **Scrum** (sección 5) y la Fase 2 incorpora **CRISP-DM** para el
+trabajo de datos. El tablero `REC` conserva 161 issues, 5 épicas y sprints 1–4. La
+presentación final describe la adopción como **Scrumban parcial**: no hay evidencia de
+control de WIP ni de medición de tiempo de ciclo. Detalle y justificación en
+[`METODOLOGIA.md`](Fase%203/docs/entregables/METODOLOGIA.md).
+
+## Ejecución local y pruebas
+
+```bash
+cd Fase 3
+copy .env.example .env        # definir credenciales propias
+docker compose up --build -d
+docker compose ps             # 3 servicios "healthy"
+```
+
+Pruebas: `pytest` en `ecoscan-backend`, `npm run test:unit` y `npm run test:e2e` en
+`ecoscan-frontend`. Guía completa en [`Fase 3/README.md`](Fase%203/README.md) y evidencia en
+[`PRUEBAS.md`](Fase%203/docs/entregables/PRUEBAS.md).

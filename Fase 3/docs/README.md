@@ -15,6 +15,7 @@ es el índice canónico de la documentación; la guía de ejecución está en
 | [`AUDITORIA_JIRA.md`](AUDITORIA_JIRA.md) | Contraste del tablero REC (161 issues) contra `main @ af7d14d`. |
 | [`jira/`](jira/) | Contraste issue por issue, inventario, mapa de claves y backlog **aplicado en Jira el 20-11-2026** (30 cambios verificados). |
 | [`DECISIONES.md`](DECISIONES.md), [`ENTREGA.md`](ENTREGA.md) | Decisiones técnicas y guía de entrega; complementan la documentación general. |
+| [`entregables/`](entregables/) | **Respuesta ordenada a la retroalimentación docente**: visión, backlogs, DoD, retrospectivas, SRS, UML, RNF, Docker, pruebas, manual técnico, modelo de datos e innovación, cada uno con ruta de evidencia real. |
 
 | Carpeta | Contenido |
 |---|---|
@@ -45,6 +46,7 @@ variable `ROBOFLOW_API_KEY` en tu entorno o en los Secretos de Colab.
 
 - [Trazabilidad de los 30 indicadores de la pauta APT](REVISION_PAUTA_APT.md).
 - [Trazabilidad integral de datos, requisitos, Jira, BPMN y evidencia](TRAZABILIDAD_DATOS.md).
+- [Checklist de retroalimentación docente y evidencia por ítem](entregables/README.md).
 - [Diagrama actualizado con el estilo visual de Fase 2](Arquitectura_EcoLearn_actualizada.png).
 - [Cierre técnico y matriz de riesgo](CIERRE_TECNICO.md).
 - [Protocolo UAT y SUS pendiente de aplicación](pruebas/PROTOCOLO_UAT_SUS.md).

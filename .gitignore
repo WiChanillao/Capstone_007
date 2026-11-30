@@ -15,6 +15,9 @@ htmlcov/
 # Herramienta local de diagnóstico (no parte de la suite versionada)
 Fase 3/ecoscan-backend/tests/diagnostico_400.py
 
+# Borrador local duplicado en la raíz (NO es el backend vigente, usa Fase 3/ecoscan-backend/)
+/ecoscan-backend/
+
 # Node
 node_modules/
 dist/

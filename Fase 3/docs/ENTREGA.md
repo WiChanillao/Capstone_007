@@ -96,6 +96,7 @@ está en [`evidencia/EVIDENCIA_DOCKER.md`](evidencia/EVIDENCIA_DOCKER.md).
 ## 5. Enlaces de la entrega
 
 - Guía completa del proyecto: [`README.md` de Fase 3](../README.md)
+- **Retroalimentación docente atendida ítem por ítem:** [`entregables/README.md`](entregables/README.md)
 - Índice general del repositorio: [`README.md` raíz](../../README.md)
 - Decisiones técnicas y limitaciones: [`DECISIONES.md`](DECISIONES.md)
 - Evidencia Docker y de seguridad: [`evidencia/`](evidencia/)
