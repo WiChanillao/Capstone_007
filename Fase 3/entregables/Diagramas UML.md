@@ -1,7 +1,7 @@
 # Diagramas UML — EcoLearn / EcoScan
 
 **Estado:** diagramas derivados del código y del esquema reales. BPMN 2.0 es otra notación
-y está en [`bpmn/v3/`](../bpmn/v3/README.md).
+y está en [`bpmn/v3/`](../docs/bpmn/v3/README.md).
 
 ## 1. Casos de uso
 
@@ -24,7 +24,7 @@ usecaseDiagram
     UC4 --> UC5
 ```
 
-Fuente: [`DOCUMENTACION_GENERAL.md`](../DOCUMENTACION_GENERAL.md) §§1 y 4. No hay login,
+Fuente: [`DOCUMENTACION_GENERAL.md`](../docs/DOCUMENTACION_GENERAL.md) §§1 y 4. No hay login,
 roles ni cuentas: el visitante es anónimo y `id_sesion` se guarda en `localStorage`.
 
 ## 2. Clases / componentes principales
@@ -89,9 +89,9 @@ classDiagram
     RutasDB --> MySQL
 ```
 
-Fuentes: [`main.py`](../../ecoscan-backend/main.py), [`rutas_db.py`](../../ecoscan-backend/rutas_db.py),
-[`App.jsx`](../../ecoscan-frontend/src/App.jsx) y
-[`01_schema.sql`](../../docker/mysql/init/01_schema.sql).
+Fuentes: [`main.py`](../ecoscan-backend/main.py), [`rutas_db.py`](../ecoscan-backend/rutas_db.py),
+[`App.jsx`](../ecoscan-frontend/src/App.jsx) y
+[`01_schema.sql`](../docker/mysql/init/01_schema.sql).
 
 ## 3. Secuencia de reconocimiento
 
@@ -117,11 +117,11 @@ sequenceDiagram
     D-->>F: Impacto de últimos 30 días
 ```
 
-Fuente: [`DOCUMENTACION_GENERAL.md`](../DOCUMENTACION_GENERAL.md) §5 y
-[`ARQUITECTURA.md`](../ARQUITECTURA.md) (diagrama de secuencia canónico).
+Fuente: [`DOCUMENTACION_GENERAL.md`](../docs/DOCUMENTACION_GENERAL.md) §5 y
+[`ARQUITECTURA.md`](../docs/ARQUITECTURA.md) (diagrama de secuencia canónico).
 
 ## Notación
 
 - Los diagramas son **UML en Mermaid**: casos de uso, clases y secuencia.
-- El diagrama de componentes y despliegue canónico está en [`ARQUITECTURA.md`](../ARQUITECTURA.md).
-- Los 14 flujos de negocio están en BPMN 2.0, no en UML: [`bpmn/v3/`](../bpmn/v3/README.md).
+- El diagrama de componentes y despliegue canónico está en [`ARQUITECTURA.md`](../docs/ARQUITECTURA.md).
+- Los 14 flujos de negocio están en BPMN 2.0, no en UML: [`bpmn/v3/`](../docs/bpmn/v3/README.md).

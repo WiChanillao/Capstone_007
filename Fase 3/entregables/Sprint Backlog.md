@@ -1,7 +1,7 @@
 # Sprint Backlog — sprints históricos del tablero `REC`
 
 **Estado:** documento de organización. Las etiquetas y cantidades salen de la columna
-`sprint` de [`INVENTARIO_REC.csv`](../jira/INVENTARIO_REC.csv); no se inventan fechas.
+`sprint` de [`INVENTARIO_REC.csv`](../docs/jira/INVENTARIO_REC.csv); no se inventan fechas.
 
 La [diapositiva 9](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/docs/presentacion/EcoLearn_Presentacion_Final_Fase3.pptx)
 resume el trabajo como "Sprints 1–4, backlog y tablero con estados de trabajo". La
@@ -31,16 +31,16 @@ exportación conserva dos convenciones de nombre que conviven (`Sprint 1` y
 | `REC-5` | Prototipo de interfaz web y arquitectura de componentes | 3 | Finalizada |
 
 > `REC-4` dice 14 tablas porque era el diseño inicial; el esquema real de
-> [`01_schema.sql`](../../docker/mysql/init/01_schema.sql) tiene **15**. La diferencia está
-> documentada en [`MODELO_DE_DATOS.md`](MODELO_DE_DATOS.md) y no se oculta.
+> [`01_schema.sql`](../docker/mysql/init/01_schema.sql) tiene **15**. La diferencia está
+> documentada en [`MODELO_DE_DATOS.md`](../docs/entregables/MODELO_DE_DATOS.md) y no se oculta.
 
 ## Cierre de sprint
 
 El cierre de cada historia se rige por la
-[Definition of Done](DEFINITION_OF_DONE.md) vigente. La retrospectiva del Sprint 4 quedó
-registrada como `REC-61` y se organiza en [`RETROSPECTIVAS.md`](RETROSPECTIVAS.md).
+[Definition of Done](../docs/entregables/DEFINITION_OF_DONE.md) vigente. La retrospectiva del Sprint 4 quedó
+registrada como `REC-61` y se organiza en [`RETROSPECTIVAS.md`](../docs/entregables/RETROSPECTIVAS.md).
 
 No hay evidencia versionada de control de WIP, tiempo de ciclo ni reglas formales de
 "pull"; por eso la presentación final habla de **Scrumban parcial** y no de Scrum completo.
-Ver [`METODOLOGIA.md`](METODOLOGIA.md) y
-[`REVISION_PAUTA_APT.md`](../REVISION_PAUTA_APT.md).
+Ver [`METODOLOGIA.md`](../docs/entregables/METODOLOGIA.md) y
+[`REVISION_PAUTA_APT.md`](../docs/REVISION_PAUTA_APT.md).

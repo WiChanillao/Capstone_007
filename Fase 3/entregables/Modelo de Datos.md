@@ -4,10 +4,10 @@
 había scripts SQL y faltaba el diagrama ER/documento; el DOCX y el PNG históricos existen,
 pero describen un diseño anterior. Este archivo usa el esquema real de `main`.
 
-Fuente autoritativa: [`01_schema.sql`](../../docker/mysql/init/01_schema.sql) y
-[`02_seed.sql`](../../docker/mysql/init/02_seed.sql). Documento histórico:
-[`EcoScan_Modelo_de_Datos_Logico_y_Relacional.docx`](../modelo-datos/EcoScan_Modelo_de_Datos_Logico_y_Relacional.docx)
-e [`diagrama_relacional.png`](../modelo-datos/diagrama_relacional.png).
+Fuente autoritativa: [`01_schema.sql`](../docker/mysql/init/01_schema.sql) y
+[`02_seed.sql`](../docker/mysql/init/02_seed.sql). Documento histórico:
+[`EcoScan_Modelo_de_Datos_Logico_y_Relacional.docx`](../docs/modelo-datos/EcoScan_Modelo_de_Datos_Logico_y_Relacional.docx)
+e [`diagrama_relacional.png`](../docs/modelo-datos/diagrama_relacional.png).
 
 > El documento/PNG histórico conserva el modelo de diseño (14 tablas). El esquema real
 > desplegado por Docker tiene **15 tablas**. El conteo vigente es 15; el histórico no se
@@ -56,7 +56,7 @@ restricciones `FOREIGN KEY`, por eso se documentan como relaciones lógicas.
 `item_simulador` se usa desde `GET /db/impacto` como tabla de factores; no tiene FK hacia
 `escaneos`. Los mapeos son `1 = plástico`, `2 = aluminio`, `3 = cartón`, distintos del
 `id_material` usado por `main.py` (`1 = Cartón`, `2 = Plástico`, `3 = Aluminio`). No mezclarlos.
-Ver [`DOCUMENTACION_GENERAL.md`](../DOCUMENTACION_GENERAL.md) §6.
+Ver [`DOCUMENTACION_GENERAL.md`](../docs/DOCUMENTACION_GENERAL.md) §6.
 
 ## 3. Datos sembrados
 

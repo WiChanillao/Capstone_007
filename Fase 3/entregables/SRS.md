@@ -6,7 +6,7 @@ encuentre dónde están los requisitos sin abrir el Excel.
 
 ## Fuente única
 
-[`EcoScan_Requisitos_Funcionales.xlsx`](../requisitos/EcoScan_Requisitos_Funcionales.xlsx)
+[`EcoScan_Requisitos_Funcionales.xlsx`](../docs/requisitos/EcoScan_Requisitos_Funcionales.xlsx)
 es la fuente vigente. Hoja `Resumen`: **100 requisitos**, reconciliados el 20-11-2026 contra
 el código en `main`.
 
@@ -15,7 +15,7 @@ el código en `main`.
 | Requisitos funcionales | `RF-01`…`RF-60` | 60 | Escáner IA, puntos limpios, simulador, desafío, persistencia y API |
 | Requisitos no funcionales | `RNF-01`…`RNF-40` | 40 | Rendimiento, seguridad, disponibilidad, privacidad, usabilidad y despliegue |
 
-Ver detalle de RNF en [`REQUISITOS_NO_FUNCIONALES.md`](REQUISITOS_NO_FUNCIONALES.md).
+Ver detalle de RNF en [`REQUISITOS_NO_FUNCIONALES.md`](../docs/entregables/REQUISITOS_NO_FUNCIONALES.md).
 
 ## Estructura de la especificación
 
@@ -28,9 +28,9 @@ Ver detalle de RNF en [`REQUISITOS_NO_FUNCIONALES.md`](REQUISITOS_NO_FUNCIONALES
 | Documentación y entrega | BPMN, matriz de pruebas, presentación y auditoría Jira | `REC-24`, `REC-72`…`REC-85` |
 
 La correspondencia requisito → ticket → caso de prueba → evidencia está en
-[`TRAZABILIDAD_DATOS.md`](../TRAZABILIDAD_DATOS.md) y en la hoja
+[`TRAZABILIDAD_DATOS.md`](../docs/TRAZABILIDAD_DATOS.md) y en la hoja
 `Trazabilidad_Jira_161` de
-[`MATRIZ_DE_PRUEBAS_EcoLearn_Oficial.xlsx`](../pruebas/MATRIZ_DE_PRUEBAS_EcoLearn_Oficial.xlsx).
+[`MATRIZ_DE_PRUEBAS_EcoLearn_Oficial.xlsx`](../docs/pruebas/MATRIZ_DE_PRUEBAS_EcoLearn_Oficial.xlsx).
 
 ## Cambios de línea base que la especificación refleja
 
@@ -44,11 +44,11 @@ leerlos como funcionalidad vigente:
 | RF-19…RF-22 (progreso e insignia manual) | Sustituidos por avance derivado de escaneos en MySQL | `REC-137`, `REC-160` |
 | RNF-03 (`GET /health`) | Implementado; sin MySQL responde `degraded` | `REC-142` |
 
-Detalle en [`CRITERIOS_ACEPTACION.md`](../jira/CRITERIOS_ACEPTACION.md) §3.
+Detalle en [`CRITERIOS_ACEPTACION.md`](../docs/jira/CRITERIOS_ACEPTACION.md) §3.
 
 ## Documentos relacionados
 
-- Guía de definición: [`Fase 1/1.5_GuiaEstudiante_Fase 1_Definicion Proyecto APT.docx`](../../../Fase%201/1.5_GuiaEstudiante_Fase%201_Definicion%20Proyecto%20APT.docx)
-- Informe de Fase 2: [`Fase 2/2.6_GuiaEstudiante_Fase 2_Informe Final Proyecto APT.docx`](../../../Fase%202/2.6_GuiaEstudiante_Fase%202_Informe%20Final%20Proyecto%20APT.docx) §5
-- Plan de pruebas: [`PLAN_DE_PRUEBAS_EcoLearn.md`](../pruebas/PLAN_DE_PRUEBAS_EcoLearn.md)
+- Guía de definición: [`Fase 1/1.5_GuiaEstudiante_Fase 1_Definicion Proyecto APT.docx`](../../Fase%201/1.5_GuiaEstudiante_Fase%201_Definicion%20Proyecto%20APT.docx)
+- Informe de Fase 2: [`Fase 2/2.6_GuiaEstudiante_Fase 2_Informe Final Proyecto APT.docx`](../../Fase%202/2.6_GuiaEstudiante_Fase%202_Informe%20Final%20Proyecto%20APT.docx) §5
+- Plan de pruebas: [`PLAN_DE_PRUEBAS_EcoLearn.md`](../docs/pruebas/PLAN_DE_PRUEBAS_EcoLearn.md)
 - Matriz oficial: 97 casos (6 de Docker) + 161 tickets

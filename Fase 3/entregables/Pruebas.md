@@ -20,21 +20,21 @@ npm run test:e2e
 
 | Suite | Archivos | Evidencia |
 |---|---|---|
-| Backend | [`test_main.py`](../../ecoscan-backend/tests/test_main.py), [`test_rutas_db.py`](../../ecoscan-backend/tests/test_rutas_db.py) | [`pytest.txt`](../evidencia/pytest.txt) |
-| Frontend | [`App.test.jsx`](../../ecoscan-frontend/src/App.test.jsx), [`sw.test.js`](../../ecoscan-frontend/src/sw.test.js), [`trivia.test.js`](../../ecoscan-frontend/src/trivia.test.js) | CI de GitHub Actions |
-| E2E | [`app.cy.js`](../../ecoscan-frontend/cypress/e2e/app.cy.js) | 4/4 checks del PR documentados en la presentación final |
-| CI | [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml) | pytest + cobertura + `pip-audit`; build + `test:unit` + `npm audit` |
+| Backend | [`test_main.py`](../ecoscan-backend/tests/test_main.py), [`test_rutas_db.py`](../ecoscan-backend/tests/test_rutas_db.py) | [`pytest.txt`](../docs/evidencia/pytest.txt) |
+| Frontend | [`App.test.jsx`](../ecoscan-frontend/src/App.test.jsx), [`sw.test.js`](../ecoscan-frontend/src/sw.test.js), [`trivia.test.js`](../ecoscan-frontend/src/trivia.test.js) | CI de GitHub Actions |
+| E2E | [`app.cy.js`](../ecoscan-frontend/cypress/e2e/app.cy.js) | 4/4 checks del PR documentados en la presentación final |
+| CI | [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) | pytest + cobertura + `pip-audit`; build + `test:unit` + `npm audit` |
 
 ## Matriz y plan
 
-- [`MATRIZ_DE_PRUEBAS_EcoLearn_Oficial.xlsx`](../pruebas/MATRIZ_DE_PRUEBAS_EcoLearn_Oficial.xlsx):
+- [`MATRIZ_DE_PRUEBAS_EcoLearn_Oficial.xlsx`](../docs/pruebas/MATRIZ_DE_PRUEBAS_EcoLearn_Oficial.xlsx):
   **97 casos**, 6 de Docker, 4 hojas (`Resumen_QA`, `Casos_de_Prueba`,
   `Metricas_IA_y_Evidencias`, `Trazabilidad_Jira_161`), 161 tickets y 3 gráficos.
-- [`PLAN_DE_PRUEBAS_EcoLearn.md`](../pruebas/PLAN_DE_PRUEBAS_EcoLearn.md): detalle técnico
+- [`PLAN_DE_PRUEBAS_EcoLearn.md`](../docs/pruebas/PLAN_DE_PRUEBAS_EcoLearn.md): detalle técnico
   y equivalencia `CP-01`…`CP-40` con el XLSX histórico.
-- [`PLAN_DE_PRUEBAS_EcoLearn.xlsx`](../pruebas/PLAN_DE_PRUEBAS_EcoLearn.xlsx): v1.3,
+- [`PLAN_DE_PRUEBAS_EcoLearn.xlsx`](../docs/pruebas/PLAN_DE_PRUEBAS_EcoLearn.xlsx): v1.3,
   40 casos, fuente de los criterios de aceptación copiados a Jira.
-- [`CRITERIOS_ACEPTACION.md`](../jira/CRITERIOS_ACEPTACION.md): 17 tickets con AC y 0 anomalías.
+- [`CRITERIOS_ACEPTACION.md`](../docs/jira/CRITERIOS_ACEPTACION.md): 17 tickets con AC y 0 anomalías.
 
 ## Conteos documentados
 
@@ -45,11 +45,11 @@ afirmar cobertura actual. Frontend: **24 pruebas**. Cypress: **4/4**.
 
 ## Pendiente real
 
-[`PROTOCOLO_UAT_SUS.md`](../pruebas/PROTOCOLO_UAT_SUS.md) está listo, pero **UAT/SUS no se
+[`PROTOCOLO_UAT_SUS.md`](../docs/pruebas/PROTOCOLO_UAT_SUS.md) está listo, pero **UAT/SUS no se
 ejecutó con participantes reales**. El CSV de `n=14` es salida de una herramienta local de
 diagnóstico y no es una encuesta SUS; por eso `REC-18` y `REC-70` permanecen abiertos.
-Ver [`CRITERIOS_ACEPTACION.md`](../jira/CRITERIOS_ACEPTACION.md) CP-40 y
-[`DOCUMENTACION_GENERAL.md`](../DOCUMENTACION_GENERAL.md) §10.
+Ver [`CRITERIOS_ACEPTACION.md`](../docs/jira/CRITERIOS_ACEPTACION.md) CP-40 y
+[`DOCUMENTACION_GENERAL.md`](../docs/DOCUMENTACION_GENERAL.md) §10.
 
 La métrica oficial del modelo es `mAP@50 = 0,562` en validación (61 imágenes / 109
 instancias); la meta `≥ 0,65` sigue pendiente en `REC-63`.

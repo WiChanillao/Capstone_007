@@ -1,19 +1,19 @@
 # Docker — guía operativa verificable
 
 **Estado:** documento operativo. La evidencia de ejecución está en
-[`EVIDENCIA_DOCKER.md`](../evidencia/EVIDENCIA_DOCKER.md); este archivo la ordena.
+[`EVIDENCIA_DOCKER.md`](../docs/evidencia/EVIDENCIA_DOCKER.md); este archivo la ordena.
 
 ## Archivos del stack
 
 | Archivo | Función |
 |---|---|
-| [`docker-compose.yml`](../../docker-compose.yml) | 3 servicios: `mysql`, `backend`, `frontend`, con healthchecks y red interna |
-| [`ecoscan-backend/Dockerfile`](../../ecoscan-backend/Dockerfile) | Imagen Python 3.13-slim, usuario no root `appuser` |
-| [`ecoscan-frontend/Dockerfile`](../../ecoscan-frontend/Dockerfile) | Build Vite + nginx:alpine, usuario no root `nginx` |
-| [`ecoscan-frontend/nginx.conf`](../../ecoscan-frontend/nginx.conf) | Proxy `/api/` → `backend:8000`, `client_max_body_size 12m` |
-| [`docker/mysql/init/01_schema.sql`](../../docker/mysql/init/01_schema.sql) | 15 tablas de `ecoscan` |
-| [`docker/mysql/init/02_seed.sql`](../../docker/mysql/init/02_seed.sql) | Datos iniciales: 48 escaneos, 3 ítems, 4 materiales, 35 puntos |
-| [`.env.example`](../../.env.example) | Plantilla; **no** contiene valores reales |
+| [`docker-compose.yml`](../docker-compose.yml) | 3 servicios: `mysql`, `backend`, `frontend`, con healthchecks y red interna |
+| [`ecoscan-backend/Dockerfile`](../ecoscan-backend/Dockerfile) | Imagen Python 3.13-slim, usuario no root `appuser` |
+| [`ecoscan-frontend/Dockerfile`](../ecoscan-frontend/Dockerfile) | Build Vite + nginx:alpine, usuario no root `nginx` |
+| [`ecoscan-frontend/nginx.conf`](../ecoscan-frontend/nginx.conf) | Proxy `/api/` → `backend:8000`, `client_max_body_size 12m` |
+| [`docker/mysql/init/01_schema.sql`](../docker/mysql/init/01_schema.sql) | 15 tablas de `ecoscan` |
+| [`docker/mysql/init/02_seed.sql`](../docker/mysql/init/02_seed.sql) | Datos iniciales: 48 escaneos, 3 ítems, 4 materiales, 35 puntos |
+| [`.env.example`](../.env.example) | Plantilla; **no** contiene valores reales |
 
 ## Arranque
 
@@ -44,14 +44,14 @@ volúmenes y solo se usa si se decide reconstruir desde cero.
 
 | Comprobación | Archivo |
 |---|---|
-| Los 3 servicios `healthy` | [`docker-compose-ps.txt`](../evidencia/docker-compose-ps.txt) |
-| Healthchecks, puertos y variables | [`EVIDENCIA_DOCKER.md`](../evidencia/EVIDENCIA_DOCKER.md) §§3 y 6 |
-| Usuarios no root | [`usuarios_no_root.txt`](../evidencia/usuarios_no_root.txt) |
-| `/health` con MySQL y `best.pt` | [`health.txt`](../evidencia/health.txt) |
-| Frontend responde 200 | [`frontend.txt`](../evidencia/frontend.txt) |
-| Captura real de Docker Desktop | [`ESTRUCTURA_PROYECTO_DOCKER.png`](../ESTRUCTURA_PROYECTO_DOCKER.png) |
-| Prueba desde cero (`down -v` + `up --build`) | [`EVIDENCIA_DOCKER.md`](../evidencia/EVIDENCIA_DOCKER.md) §8 |
-| Casos de prueba Docker de la matriz oficial | 6 casos en [`MATRIZ_DE_PRUEBAS_EcoLearn_Oficial.xlsx`](../pruebas/MATRIZ_DE_PRUEBAS_EcoLearn_Oficial.xlsx) |
+| Los 3 servicios `healthy` | [`docker-compose-ps.txt`](../docs/evidencia/docker-compose-ps.txt) |
+| Healthchecks, puertos y variables | [`EVIDENCIA_DOCKER.md`](../docs/evidencia/EVIDENCIA_DOCKER.md) §§3 y 6 |
+| Usuarios no root | [`usuarios_no_root.txt`](../docs/evidencia/usuarios_no_root.txt) |
+| `/health` con MySQL y `best.pt` | [`health.txt`](../docs/evidencia/health.txt) |
+| Frontend responde 200 | [`frontend.txt`](../docs/evidencia/frontend.txt) |
+| Captura real de Docker Desktop | [`ESTRUCTURA_PROYECTO_DOCKER.png`](../docs/ESTRUCTURA_PROYECTO_DOCKER.png) |
+| Prueba desde cero (`down -v` + `up --build`) | [`EVIDENCIA_DOCKER.md`](../docs/evidencia/EVIDENCIA_DOCKER.md) §8 |
+| Casos de prueba Docker de la matriz oficial | 6 casos en [`MATRIZ_DE_PRUEBAS_EcoLearn_Oficial.xlsx`](../docs/pruebas/MATRIZ_DE_PRUEBAS_EcoLearn_Oficial.xlsx) |
 
 ## Problemas frecuentes
 
@@ -60,4 +60,4 @@ volúmenes y solo se usa si se decide reconstruir desde cero.
 - **Falta `.env`:** copiar la plantilla y definir las contraseñas; no subir el `.env` real.
 - **`down -v` borra datos:** usar `docker compose down` si solo se quiere apagar.
 - **CORS en producción:** no se resuelve con `*`; la deuda `REC-105` sigue abierta hasta
-  definir el dominio real. Ver [`REQUISITOS_NO_FUNCIONALES.md`](REQUISITOS_NO_FUNCIONALES.md).
+  definir el dominio real. Ver [`REQUISITOS_NO_FUNCIONALES.md`](../docs/entregables/REQUISITOS_NO_FUNCIONALES.md).
