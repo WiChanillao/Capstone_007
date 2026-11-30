@@ -1,6 +1,6 @@
 # Definition of Done (DoD) — EcoLearn / EcoScan
 
-**Estado:** formalización vigente construida a partir de prácticas ya verificadas.  
+**Estado:** formalización vigente construida a partir de prácticas ya verificadas.
 **Importante:** no se encontró un documento histórico llamado "Definition of Done" en el
 repositorio. Por eso esta página no afirma que existió antes; organiza los criterios que
 realmente se aplicaron y los hace revisables.
