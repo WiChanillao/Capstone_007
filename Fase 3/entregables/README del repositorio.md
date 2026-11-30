@@ -48,11 +48,11 @@ código real del proyecto.
 - **Entrega para evaluación:** [`Fase 3/docs/ENTREGA.md`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/docs/ENTREGA.md)
 - Guía completa: [`Fase 3/README.md`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/README.md)
 - Arranque rápido: [`Fase 3/INICIO_RAPIDO.md`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/INICIO_RAPIDO.md)
-- Presentación final: [`Fase 3/docs/presentacion/EcoLearn_Presentacion_Final_Fase3.pptx`](Fase%203/docs/presentacion/EcoLearn_Presentacion_Final_Fase3.pptx)
+- Presentación final: [`Fase 3/docs/presentacion/EcoLearn_Presentacion_Final_Fase3.pptx`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/docs/presentacion/EcoLearn_Presentacion_Final_Fase3.pptx)
 - Repo: <https://github.com/WiChanillao/Capstone_007>
-- **Atención a la retroalimentación docente:** [`Fase 3/docs/entregables/README.md`](Fase%203/docs/entregables/README.md)
-- **Archivos por nombre literal para verificación por batch:** [`Fase 3/entregables/`](Fase%203/entregables/) (`.md` y `.docx`)
-- **Alcance MVP explicado:** [`PRODUCT_VISION.md`](Fase%203/docs/entregables/PRODUCT_VISION.md#alcance-mvp)
+- **Atención a la retroalimentación docente:** [`Fase 3/docs/entregables/README.md`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/docs/entregables/README.md)
+- **Archivos por nombre literal para verificación por batch:** [`Fase 3/entregables/`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/entregables/) (`.md` y `.docx`)
+- **Alcance MVP explicado:** [`PRODUCT_VISION.md`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/docs/entregables/PRODUCT_VISION.md#alcance-mvp)
 
 ## Descripción y tecnologías
 
@@ -72,9 +72,9 @@ verde. No hay login, cuentas ni panel administrativo.
 ## Integrantes y responsabilidades
 
 Los nombres están en la diapositiva 1 de
-[`EcoScan_Proyecto_Capstone_Ampliado.pptx`](Fase%201/EcoScan_Proyecto_Capstone_Ampliado.pptx).
+[`EcoScan_Proyecto_Capstone_Ampliado.pptx`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%201/EcoScan_Proyecto_Capstone_Ampliado.pptx).
 La distribución de responsabilidades se infiere de las asignaciones reales en
-[`INVENTARIO_REC.csv`](Fase%203/docs/jira/INVENTARIO_REC.csv), no de un rol formal inventado:
+[`INVENTARIO_REC.csv`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/docs/jira/INVENTARIO_REC.csv), no de un rol formal inventado:
 
 | Integrante | Área con mayor evidencia en el tablero `REC` |
 |---|---|
@@ -84,7 +84,7 @@ La distribución de responsabilidades se infiere de las asignaciones reales en
 
 La participación individual también está acreditada con nueve diarios de reflexión
 versionados entre Fase 1, Fase 2 y Fase 3; ver
-[`RETROSPECTIVAS.md`](Fase%203/docs/entregables/RETROSPECTIVAS.md).
+[`RETROSPECTIVAS.md`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/docs/entregables/RETROSPECTIVAS.md).
 
 ## Metodología
 
@@ -92,7 +92,7 @@ La guía de Fase 1 declara **Scrum** (sección 5) y la Fase 2 incorpora **CRISP-
 trabajo de datos. El tablero `REC` conserva 161 issues, 5 épicas y sprints 1–4. La
 presentación final describe la adopción como **Scrumban parcial**: no hay evidencia de
 control de WIP ni de medición de tiempo de ciclo. Detalle y justificación en
-[`METODOLOGIA.md`](Fase%203/docs/entregables/METODOLOGIA.md).
+[`METODOLOGIA.md`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/docs/entregables/METODOLOGIA.md).
 
 ## Ejecución local y pruebas
 
@@ -105,4 +105,4 @@ docker compose ps             # 3 servicios "healthy"
 
 Pruebas: `pytest` en `ecoscan-backend`, `npm run test:unit` y `npm run test:e2e` en
 `ecoscan-frontend`. Guía completa en [`Fase 3/README.md`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/README.md) y evidencia en
-[`PRUEBAS.md`](Fase%203/docs/entregables/PRUEBAS.md).
+[`PRUEBAS.md`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/docs/entregables/PRUEBAS.md).
