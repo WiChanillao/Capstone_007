@@ -1,8 +1,8 @@
 # Estudio de proyecto de título — EcoLearn Chile / EcoScan
 
-**Fecha:** 18-11-2026  
-**Proyecto:** EcoLearn Chile — clasificador inteligente de residuos para la Región Metropolitana  
-**Tablero:** REC (Jira real, `https://capstone-reci-smart.atlassian.net/jira/software/projects/REC/boards/1`)  
+**Fecha:** 18-11-2026
+**Proyecto:** EcoLearn Chile — clasificador inteligente de residuos para la Región Metropolitana
+**Tablero:** REC (Jira real, `https://capstone-reci-smart.atlassian.net/jira/software/projects/REC/boards/1`)
 **Estado del documento:** evaluación y auditoría basada en evidencia verificada directamente y en tickets con evidencia verificada por OCR.
 
 > **Actualización 20-11-2026:** este estudio se conserva como registro histórico

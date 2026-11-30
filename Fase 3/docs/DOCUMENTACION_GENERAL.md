@@ -1,8 +1,8 @@
 # Documentación general — EcoLearn Chile / EcoScan
 
-**Versión vigente:** 20-11-2026  
-**Referencia de código:** `main @ af7d14d` (PR 1 `092fc88` y PR 2 `af7d14d` mergeados).  
-**Tablero:** proyecto Jira `REC`, 161 issues (`REC-1` … `REC-161`).  
+**Versión vigente:** 20-11-2026
+**Referencia de código:** `main @ af7d14d` (PR 1 `092fc88` y PR 2 `af7d14d` mergeados).
+**Tablero:** proyecto Jira `REC`, 161 issues (`REC-1` … `REC-161`).
 **Uso:** este documento es la **fuente única de alcance, nombres, flujos y límites**. Si otro archivo dice algo distinto, prevalece lo que aquí se indica y la corrección queda registrada en [`AUDITORIA_JIRA.md`](AUDITORIA_JIRA.md).
 
 ---
@@ -220,7 +220,7 @@ docker compose ps             # los 3 servicios "healthy"
 
 Para apagar: `docker compose down`. **`docker compose down -v` borra volúmenes** y no forma parte de la operación habitual: sólo se usa si se decide expresamente reconstruir desde cero.
 
-Backend local: `python -m venv venv`, `pip install -r requirements.txt`, `python main.py`.  
+Backend local: `python -m venv venv`, `pip install -r requirements.txt`, `python main.py`.
 Frontend local: `npm install`, `npm run dev`.
 
 Pruebas documentadas con fecha:

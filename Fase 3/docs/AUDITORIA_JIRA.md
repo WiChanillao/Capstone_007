@@ -1,11 +1,11 @@
 # Auditoría del tablero Jira REC contra el código real — EcoLearn Chile / EcoScan
 
-**Fecha de la auditoría:** 20-11-2026  
-**Fuente del tablero:** exportación real desde la sesión del usuario en Brave  
-(`Más acciones → Exportar → CSV: todos los campos`), 161 filas y 190 columnas.  
-**Referencia de código:** `main @ af7d14d` (PR 1 y PR 2 mergeados).  
-**Tipo de intervención inicial:** solo lectura y exportación. **No se creó, editó ni cerró ningún issue durante la auditoría.**  
-**Actualización 20-11-2026:** con autorización explícita se aplicaron los 30 cambios del §4. Las secciones 1–3 son la fotografía **anterior** a esa aplicación; el resultado verificado está en el §4.  
+**Fecha de la auditoría:** 20-11-2026
+**Fuente del tablero:** exportación real desde la sesión del usuario en Brave
+(`Más acciones → Exportar → CSV: todos los campos`), 161 filas y 190 columnas.
+**Referencia de código:** `main @ af7d14d` (PR 1 y PR 2 mergeados).
+**Tipo de intervención inicial:** solo lectura y exportación. **No se creó, editó ni cerró ningún issue durante la auditoría.**
+**Actualización 20-11-2026:** con autorización explícita se aplicaron los 30 cambios del §4. Las secciones 1–3 son la fotografía **anterior** a esa aplicación; el resultado verificado está en el §4.
 
 El inventario normalizado queda en [`jira/INVENTARIO_REC.csv`](jira/INVENTARIO_REC.csv).
 

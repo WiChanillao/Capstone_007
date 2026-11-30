@@ -1,8 +1,8 @@
 # Mapa de claves históricas / propuestas frente al tablero REC real
 
-**Fecha:** 20-11-2026  
-**Regla:** el tablero en vivo contiene `REC-1` … `REC-161`. Toda clave superior no existe.  
-**Uso:** explicar prefijos `REC-xx` que aparecen en commits, documentos o ramas sin reescribir el historial ni inventar tickets.  
+**Fecha:** 20-11-2026
+**Regla:** el tablero en vivo contiene `REC-1` … `REC-161`. Toda clave superior no existe.
+**Uso:** explicar prefijos `REC-xx` que aparecen en commits, documentos o ramas sin reescribir el historial ni inventar tickets.
 **Verificación 20-11-2026:** `REC-162`, `REC-167` y `REC-170` se trataron en el backlog como **“verificado, sin cambio”**: no existen y no se crearon.
 
 | Clave citada históricamente | Origen del prefijo | Situación en Jira hoy | Evidencia real / destino |

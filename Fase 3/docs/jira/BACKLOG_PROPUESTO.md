@@ -1,7 +1,7 @@
 # Backlog propuesto — EcoLearn / Jira REC
 
-**Fecha:** 20-11-2026  
-**Estado:** propuesta aprobada y **ejecutada en Jira el 20-11-2026** (30 cambios, 0 anomalías). Este archivo conserva la propuesta original; el resultado está en el §7.  
+**Fecha:** 20-11-2026
+**Estado:** propuesta aprobada y **ejecutada en Jira el 20-11-2026** (30 cambios, 0 anomalías). Este archivo conserva la propuesta original; el resultado está en el §7.
 **Referencia:** [`../AUDITORIA_JIRA.md`](../AUDITORIA_JIRA.md), [`INVENTARIO_REC.csv`](INVENTARIO_REC.csv), [`CONTRASTE_161.md`](CONTRASTE_161.md), [`CAMBIOS_JIRA_PROPUESTOS.csv`](CAMBIOS_JIRA_PROPUESTOS.csv) y [`CRITERIOS_ACEPTACION.md`](CRITERIOS_ACEPTACION.md).
 
 Los estados permitidos por el tablero en vivo son `Finalizada`, `En curso`, `Tareas por hacer` (y `En revisión`, actualmente sin issues). Las acciones son reclasificaciones, cierres o vinculaciones: **no se proponen funcionalidades nuevas ni se borran tickets**.

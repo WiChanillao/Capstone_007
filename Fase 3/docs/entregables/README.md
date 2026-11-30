@@ -1,7 +1,7 @@
 # Respuesta a la retroalimentación docente — EcoLearn / EcoScan
 
-**Fecha:** 30-11-2026  
-**Fuente de la retroalimentación:** imagen `retroalimentacion.png` revisada tras la presentación.  
+**Fecha:** 30-11-2026
+**Fuente de la retroalimentación:** imagen `retroalimentacion.png` revisada tras la presentación.
 **Regla aplicada:** no se inventan servicios ni funcionalidades. Cuando el docente pidió un
 archivo que no existía con ese nombre, se crea un **documento de organización/consolidación**
 que apunta a evidencia real ya versionada. La evidencia histórica se conserva.

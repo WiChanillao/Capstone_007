@@ -1,6 +1,6 @@
 # Criterios de aceptación — fuente vigente e incorporación a Jira (aplicada el 20-11-2026)
 
-**Fecha:** 20-11-2026  
+**Fecha:** 20-11-2026
 **Hecho verificable:** la exportación de Jira (190 campos) **no contiene** ningún campo de “criterios de aceptación”. Por tanto, no se inventan criterios nuevos: se reutilizan los del plan de pruebas oficial.
 
 ## 1. Fuente autoritativa

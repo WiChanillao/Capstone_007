@@ -1,7 +1,7 @@
 # Contraste completo de los 161 issues de Jira REC contra el repositorio real
 
-**Fecha:** 20-11-2026  
-**Fuente:** exportación CSV real (161 filas, 190 campos) y código `main @ af7d14d`.  
+**Fecha:** 20-11-2026
+**Fuente:** exportación CSV real (161 filas, 190 campos) y código `main @ af7d14d`.
 **Criterios de aceptación:** ningún issue tiene campo de AC en Jira; la fuente vigente es `docs/pruebas/PLAN_DE_PRUEBAS_EcoLearn.xlsx` (40 casos).
 **Estado de esta tabla:** es la fotografía **anterior** a la aplicación del backlog. El 20-11-2026 se ejecutaron los 30 cambios autorizados; el estado vigente y la verificación están en el §4 de [`AUDITORIA_JIRA.md`](../AUDITORIA_JIRA.md) y en el §7 de [`BACKLOG_PROPUESTO.md`](BACKLOG_PROPUESTO.md).
 
