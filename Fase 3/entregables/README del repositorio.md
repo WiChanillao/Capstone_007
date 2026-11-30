@@ -2,15 +2,15 @@
 
 Proyecto de título organizado por etapas. El recorrido se lee de arriba abajo:
 **Fase 1 → Fase 2 → Fase 3**. La implementación vigente y la entrega final
-están en [`Fase 3/`](Fase%203/).
+están en [`Fase 3/`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/).
 
 ## Progreso por etapas
 
 | Etapa | Carpeta | Qué contiene | Estado |
 |---|---|---|---|
-| 1 — Definición | [`Fase 1/`](Fase%201/) | Guía y formatos del proyecto, autoevaluaciones, diarios y presentación de definición | Entregable histórico, conservado sin cambios |
-| 2 — Desarrollo | [`Fase 2/`](Fase%202/) | Guías, diarios, arquitectura, SQL y CRISP-DM originales | Entregable histórico; la fuente vigente de requisitos está en Fase 3 |
-| 3 — Implementación y entrega | [`Fase 3/`](Fase%203/) | Código, Docker, documentación canónica, auditoría Jira, pruebas y presentación final | **Vigente** |
+| 1 — Definición | [`Fase 1/`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%201/) | Guía y formatos del proyecto, autoevaluaciones, diarios y presentación de definición | Entregable histórico, conservado sin cambios |
+| 2 — Desarrollo | [`Fase 2/`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%202/) | Guías, diarios, arquitectura, SQL y CRISP-DM originales | Entregable histórico; la fuente vigente de requisitos está en Fase 3 |
+| 3 — Implementación y entrega | [`Fase 3/`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/) | Código, Docker, documentación canónica, auditoría Jira, pruebas y presentación final | **Vigente** |
 
 Cada etapa tiene su propio `README.md` de entrada. Las carpetas `Fase 1` y
 `Fase 2` se elevaron a la raíz desde `Fase 3/` sin reescribir el historial:
@@ -42,12 +42,12 @@ código real del proyecto.
 
 ## Acceso rápido
 
-- **Alcance y documento general:** [`Fase 3/docs/DOCUMENTACION_GENERAL.md`](Fase%203/docs/DOCUMENTACION_GENERAL.md)
-- Auditoría Jira vs. código (161 issues): [`Fase 3/docs/AUDITORIA_JIRA.md`](Fase%203/docs/AUDITORIA_JIRA.md)
-- **Trazabilidad de datos y decisiones:** [`Fase 3/docs/TRAZABILIDAD_DATOS.md`](Fase%203/docs/TRAZABILIDAD_DATOS.md)
-- **Entrega para evaluación:** [`Fase 3/docs/ENTREGA.md`](Fase%203/docs/ENTREGA.md)
-- Guía completa: [`Fase 3/README.md`](Fase%203/README.md)
-- Arranque rápido: [`Fase 3/INICIO_RAPIDO.md`](Fase%203/INICIO_RAPIDO.md)
+- **Alcance y documento general:** [`Fase 3/docs/DOCUMENTACION_GENERAL.md`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/docs/DOCUMENTACION_GENERAL.md)
+- Auditoría Jira vs. código (161 issues): [`Fase 3/docs/AUDITORIA_JIRA.md`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/docs/AUDITORIA_JIRA.md)
+- **Trazabilidad de datos y decisiones:** [`Fase 3/docs/TRAZABILIDAD_DATOS.md`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/docs/TRAZABILIDAD_DATOS.md)
+- **Entrega para evaluación:** [`Fase 3/docs/ENTREGA.md`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/docs/ENTREGA.md)
+- Guía completa: [`Fase 3/README.md`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/README.md)
+- Arranque rápido: [`Fase 3/INICIO_RAPIDO.md`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/INICIO_RAPIDO.md)
 - Presentación final: [`Fase 3/docs/presentacion/EcoLearn_Presentacion_Final_Fase3.pptx`](Fase%203/docs/presentacion/EcoLearn_Presentacion_Final_Fase3.pptx)
 - Repo: <https://github.com/WiChanillao/Capstone_007>
 - **Atención a la retroalimentación docente:** [`Fase 3/docs/entregables/README.md`](Fase%203/docs/entregables/README.md)
@@ -104,5 +104,5 @@ docker compose ps             # 3 servicios "healthy"
 ```
 
 Pruebas: `pytest` en `ecoscan-backend`, `npm run test:unit` y `npm run test:e2e` en
-`ecoscan-frontend`. Guía completa en [`Fase 3/README.md`](Fase%203/README.md) y evidencia en
+`ecoscan-frontend`. Guía completa en [`Fase 3/README.md`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/README.md) y evidencia en
 [`PRUEBAS.md`](Fase%203/docs/entregables/PRUEBAS.md).

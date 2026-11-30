@@ -1,4 +1,5 @@
 ﻿$dir = Split-Path -Parent $MyInvocation.MyCommand.Path
+try { [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false) } catch {}
 $faltan = 0
 Write-Host "Verificando nombres exactos de la retroalimentacion..."
 Write-Host
@@ -41,12 +42,12 @@ $nombres = @(
   "Metodología.docx",
   "Metodología declarada y justificada.md",
   "Metodología declarada y justificada.docx",
+  "SRS (especificación de requisitos).md",
+  "SRS (especificación de requisitos).docx",
   "Manual técnico.md",
   "Manual técnico.docx",
   "Innovación.md",
   "Innovación.docx",
-  "SRS (especificación de requisitos).md",
-  "SRS (especificación de requisitos).docx",
   "README.md"
 )
 foreach ($nombre in $nombres) {
