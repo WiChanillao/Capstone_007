@@ -42,9 +42,9 @@ Cada ítem se entrega en **`.md` y `.docx`** en esta misma carpeta, salvo el ít
 ## Verificación
 
 1. Ejecutar [`verificar_entregables.bat`](verificar_entregables.bat): **todos los archivos están presentes** (34 archivos: 17 `.md` + 17 `.docx`, más el README raíz).
-2. Enlaces Markdown del repositorio: **678 revisados, 0 rotos**.
+2. Enlaces Markdown del repositorio: **776 revisados, 0 rotos**.
 3. `git diff --check`: sin salida. Repo sincronizado con `origin/main`: `0 0`.
-4. CI: run #62 y #64 en verde para los commits de este paquete.
+4. CI: run #62 y #64 en verde; run #65 (commit `05ac26b`) en ejecución al momento de la consulta.
 5. Nota de renderizado: el diagrama de casos de uso usa `flowchart` de Mermaid en lugar de
    `usecaseDiagram`, porque ese bloque mostraba el icono de error ("unicornio") en GitHub y no
    dibujaba nada. La semántica de casos de uso se conserva.
