@@ -39,6 +39,8 @@ for %%F in (
   "Manual Tecnico.docx"
   "Innovacion.md"
   "Innovacion.docx"
+  "README del repositorio.md"
+  "README del repositorio.docx"
   "README.md"
 ) do (
   if exist "%DIR%%%~F" (

@@ -35,6 +35,8 @@ $nombres = @(
   "Manual Tecnico.docx",
   "Innovacion.md",
   "Innovacion.docx",
+  "README del repositorio.md",
+  "README del repositorio.docx",
   "Metodología.md",
   "Metodología.docx",
   "Metodología declarada y justificada.md",
@@ -43,6 +45,8 @@ $nombres = @(
   "Manual técnico.docx",
   "Innovación.md",
   "Innovación.docx",
+  "SRS (especificación de requisitos).md",
+  "SRS (especificación de requisitos).docx",
   "README.md"
 )
 foreach ($nombre in $nombres) {

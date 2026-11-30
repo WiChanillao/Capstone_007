@@ -15,8 +15,8 @@ contenido. **No se inventó funcionalidad.**
 | 5 | Sprint Backlog | `Sprint Backlog.md` / `.docx` | [`SPRINT_BACKLOG.md`](../docs/entregables/SPRINT_BACKLOG.md) |
 | 6 | Definition of Done | `Definition of Done.md` / `.docx` | [`DEFINITION_OF_DONE.md`](../docs/entregables/DEFINITION_OF_DONE.md) |
 | 7 | Retrospectivas | `Retrospectivas.md` / `.docx` | [`RETROSPECTIVAS.md`](../docs/entregables/RETROSPECTIVAS.md) |
-| 8 | SRS | `SRS.md` / `.docx` | [`SRS.md`](../docs/entregables/SRS.md) |
-| 9 | README del repositorio | [`README.md` del repo](../../README.md) | Ya existía; ampliado en `main` |
+| 8 | SRS (especificación de requisitos) | `SRS.md` / `.docx` y alias exacto `SRS (especificación de requisitos).md` / `.docx` | [`SRS.md`](../docs/entregables/SRS.md) |
+| 9 | README del repositorio | [`README.md` del repo](../../README.md) y alias `README del repositorio.md` / `.docx` | Ya existía; ampliado en `main` |
 | 10 | Arquitectura | `Arquitectura.md` / `.docx` | [`ARQUITECTURA.md`](../docs/ARQUITECTURA.md) |
 | 11 | Modelo de datos | `Modelo de Datos.md` / `.docx` | [`MODELO_DE_DATOS.md`](../docs/entregables/MODELO_DE_DATOS.md) |
 | 12 | Diagramas UML | `Diagramas UML.md` / `.docx` | [`DIAGRAMAS_UML.md`](../docs/entregables/DIAGRAMAS_UML.md) |
@@ -48,9 +48,11 @@ terminan con `RESULTADO: todos ... estan presentes.`
 Además de los 17 nombres base, se agregaron alias con tilde para que un batch que compare
 cadenas encuentre el nombre literal del profesor:
 
-- `Metodología.md` / `.docx` y `Metodología declarada y justificada.md` / `.docx`
-- `Manual técnico.md` / `.docx`
-- `Innovación.md` / `.docx`
+- `Metodología.md` / `.docx` y `Metodología declarada y justificada.md` / `.docx` (ítem 2)
+- `SRS (especificación de requisitos).md` / `.docx` (ítem 8)
+- `README del repositorio.md` / `.docx` (ítem 9)
+- `Manual técnico.md` / `.docx` (ítem 16)
+- `Innovación.md` / `.docx` (ítem 17)
 
 Las diferencias solo de mayúsculas (`Documento de inicio de proyecto`, `Modelo de datos`,
 `Requisitos no funcionales`) no necesitan archivo doble: Windows no distingue mayúsculas en

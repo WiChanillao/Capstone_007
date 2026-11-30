@@ -39,19 +39,19 @@ Cada ítem se entrega en **`.md` y `.docx`** en esta misma carpeta, salvo el ít
 - **2 ítems marcados "Sí":** 3 y 10. Se consolidó su contenido real.
 - **1 ítem marcado "N/A" (SRS):** se entregó igual para evitar confusión con Scrum.
 
-## Nombres exactos verificados
+## Nombres exactos verificados (leídos de la imagen)
 
-Los 17 ítems están presentes con `.md` y `.docx` en `Fase 3/entregables/` (el ítem 9 es el
-`README.md` raíz): `Documento de Inicio de Proyecto`, `Metodología`, `Product Vision`,
-`Product Backlog`, `Sprint Backlog`, `Definition of Done`, `Retrospectivas`, `SRS`,
-`README.md`, `Arquitectura`, `Modelo de Datos`, `Diagramas UML`, `Requisitos No Funcionales`,
-`Docker`, `Pruebas`, `Manual técnico`, `Innovación`.
+Los nombres literales de los 17 ítems en la retroalimentación son: `Documento de inicio de
+proyecto`, `Metodología declarada y justificada`, `Product Vision`, `Product Backlog`,
+`Sprint Backlog`, `Definition of Done`, `Retrospectivas`, `SRS (especificación de requisitos)`,
+`README del repositorio`, `Arquitectura`, `Modelo de datos`, `Diagramas UML`,
+`Requisitos no funcionales`, `Docker`, `Pruebas`, `Manual técnico`, `Innovación`.
 
-Para que un batch que compare cadenas no falle por tildes, se agregaron alias con nombre exacto:
-`Metodología.md`/`.docx`, `Metodología declarada y justificada.md`/`.docx`,
-`Manual técnico.md`/`.docx` e `Innovación.md`/`.docx`, además de las versiones sin tilde.
-El verificador `verificar_nombres_exactos.ps1` comprueba **41 nombres en la carpeta + el README
-raíz** y termina con `RESULTADO: todos los nombres exactos estan presentes.`
+Todos tienen `.md` y `.docx` en `Fase 3/entregables/`; el ítem 9 se responde con el `README.md`
+raíz y además con `README del repositorio.md`/`.docx`. Se conservan las variantes sin tilde
+(`Metodologia`, `Manual Tecnico`, `Innovacion`) y `SRS.md`/`.docx` para cubrir cualquier forma
+de búsqueda. El verificador `verificar_nombres_exactos.ps1` comprueba **45 nombres en la carpeta
++ el README raíz** y termina con `RESULTADO: todos los nombres exactos estan presentes.`
 
 ## Verificación
 
