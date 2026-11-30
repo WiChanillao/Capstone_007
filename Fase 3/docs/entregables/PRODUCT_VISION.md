@@ -38,6 +38,29 @@ cumplimiento de KPIs que no fueron medidos en un piloto.
 | Trazabilidad 100 % para RETC | Parcial: inferencias y escaneos se persisten en MySQL; no hay reporte RETC | [`TRAZABILIDAD_DATOS.md`](../TRAZABILIDAD_DATOS.md) |
 | Piloto de 4 semanas y pureza ≥ 90 % | **No ejecutado**; UAT/SUS sigue pendiente | [`PROTOCOLO_UAT_SUS.md`](../pruebas/PROTOCOLO_UAT_SUS.md) |
 
+## Alcance MVP
+
+La retroalimentación observó que el documento de inicio no identificaba el alcance MVP. Se
+explicita aquí, sin reescribir el DOCX histórico:
+
+> **MVP entregado:** una PWA anónima donde el visitante sube una foto, recibe material,
+> confianza e instrucciones, el análisis se persiste en MySQL y el impacto se calcula desde
+> esos escaneos. Se complementa con mapa de puntos limpios y desafío verde.
+
+| Incluido en el MVP | Fuente |
+|---|---|
+| Foto → YOLO11n (3 clases) → instrucciones | [`DOCUMENTACION_GENERAL.md`](../DOCUMENTACION_GENERAL.md) §§1 y 5 |
+| Persistencia de sesión, escaneos e inferencia | [`TRAZABILIDAD_DATOS.md`](../TRAZABILIDAD_DATOS.md) |
+| Impacto de 30 días y avance del desafío desde MySQL | [`DOCUMENTACION_GENERAL.md`](../DOCUMENTACION_GENERAL.md) §6 |
+| Mapa Leaflet con 35 puntos y filtros | [`DOCUMENTACION_GENERAL.md`](../DOCUMENTACION_GENERAL.md) §4 |
+| Docker Compose con 3 servicios `healthy` | [`DOCKER.md`](DOCKER.md) |
+
+| Explícitamente fuera del MVP | Fuente |
+|---|---|
+| Login, roles, cuentas y panel administrativo | [`DOCUMENTACION_GENERAL.md`](../DOCUMENTACION_GENERAL.md) §2.2 |
+| Dashboard B2B, reportería RETC y piloto en retail | [`DOCUMENTACION_GENERAL.md`](../DOCUMENTACION_GENERAL.md) §2.2 |
+| Umbrales por clase, PostGIS, Redis y despliegue automático | [`DECISIONES.md`](../DECISIONES.md) |
+
 ## Documento citado por el docente
 
 La retroalimentación nombra `Informe de visión.docx`. En el repositorio existe
