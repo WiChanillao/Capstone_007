@@ -2,7 +2,9 @@
 
 Documento de decisiones (ADR resumido). Cada decisión se apoya en código o
 documentación **real** del repositorio; se indican las rutas y líneas relevantes.
-La métrica oficial sigue siendo `mAP@50 = 0.562` y la presentación no se modificó.
+La métrica oficial sigue siendo `mAP@50 = 0.562`; la presentación de defensa se
+corrigió el 30-11-2026 para mostrar esa cifra, la meta no alcanzada y la deuda
+abierta, sin inflar resultados.
 
 > **Actualizado 20-11-2026:** el alcance canónico y los nombres vigentes están en
 > [`DOCUMENTACION_GENERAL.md`](DOCUMENTACION_GENERAL.md); las referencias de línea
@@ -125,8 +127,9 @@ casos de corrupto, >10 MB, MIME no permitido, dimensiones e `id_sesion`;
   si se incorpora antes de congelar la entrega. Habrá que parametrizar los
   orígenes cuando se defina un dominio de producción (`REC-105`).
 - **Métrica no alcanzada.** `mAP@50 = 0.562` frente a la meta `0.65`. No se
-  afirmó el objetivo ni se modificó la presentación; la recomendación abierta
-  es mejorar etiquetado/datos antes que repetir entrenamientos.
+  afirmó el objetivo. La presentación de defensa se corrigió para mostrar 0,562,
+  la meta no alcanzada y la caída de la iteración 2; la recomendación abierta es
+  mejorar etiquetado/datos antes que repetir entrenamientos.
 - **Fallback del modelo requiere internet.** Si no existe `best.pt`, `main.py`
   usa `yolov8n.pt`, que Ultralytics descarga automáticamente; sin conexión el
   backend no arranca. `best.pt` sí está versionado.
