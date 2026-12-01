@@ -59,7 +59,7 @@ El inventario normalizado queda en [`jira/INVENTARIO_REC.csv`](jira/INVENTARIO_R
 | `REC-63` | Tareas por hacer | `mAP@50 = 0,562` real, meta `≥ 0,65` no alcanzada. |
 | `REC-64`, `REC-122` | En curso | Rotación de clave histórica y revisión del cuaderno; no se registran valores de credenciales. |
 | `REC-65` | En curso | 25 puntos externos con coordenadas/materiales pendientes de validación. |
-| `REC-18`, `REC-70`, `REC-19`, `REC-62` | Tareas por hacer | UAT/SUS, memoria/defensa y envío del PPT siguen abiertos. |
+| `REC-18`, `REC-70`, `REC-19`, `REC-62` | Tareas por hacer | UAT/SUS se cerró por alcance el 01-12-2026; memoria/defensa y envío del PPT siguen abiertos. |
 
 También están correctamente marcados como sustituidos o no implementados **en el resumen**: `REC-7` (Streamlit), `REC-8` (PostGIS), `REC-11` (offline-first/React 18), `REC-12` (árbol de decisión), `REC-13` (YOLOv8), `REC-14` (ficha dual con PostGIS), `REC-16`/`REC-68` (panel B2B/B2G).
 

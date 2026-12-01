@@ -272,7 +272,7 @@ pytest 15/15 (luego 20 y finalmente 22), Lighthouse 1,00 en 4 categorías y
 - `mAP@50 = 0.562` es la métrica oficial; la meta `0.65` **no** está alcanzada.
   El reentrenamiento con T4, 100 épocas y `patience=20` dio `0.622` en
   validación y `0.527` en test, por lo que se descartó.
-- UAT/SUS con usuarios reales y dominio de producción propio quedan pendientes;
+- UAT/SUS con usuarios reales no se ejecutaron y se cerraron por alcance; dominio de producción propio queda pendiente;
   el acceso compartido por túnel ya funciona con la API en mismo origen.
 - Las direcciones, horarios y materiales de los 25 puntos externos están en
   validación; las coordenadas son aproximadas y están marcadas como tales.

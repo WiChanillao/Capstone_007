@@ -20,7 +20,7 @@
 | `REC-160` | CP-26 | Abrir video → modal con `youtube-nocookie.com/embed/...`, sin autoplay, cierra con ✕ | Ejecutado | Copiar como AC. |
 | `REC-140` | CP-28 | Abrir panel de impacto → cifras desde MySQL, texto «sin carga manual» | Ejecutado | Copiar como AC de `REC-140`. |
 | `REC-105` | CP-36 | CORS con dominio de producción: orígenes explícitos, **sin `*`** | Pendiente | Mantener `REC-105` en curso hasta definir el dominio. |
-| `REC-18`, `REC-70` | CP-40 | UAT y SUS con usuarios reales. El CSV de `n=14` **no** es SUS | Sin ejecutar | Mantener abiertas; no adjuntar ningún CSV de diagnóstico como SUS. |
+| `REC-18`, `REC-70` | CP-40 | UAT y SUS con usuarios reales. El CSV de `n=14` **no** es SUS | Cerrada por alcance el 01-12-2026 | Mantener `REC-18`/`REC-70` como deuda de validación; no adjuntar ningún CSV de diagnóstico como SUS. |
 
 ## 3. Cambios de línea base que los AC ya reflejan
 

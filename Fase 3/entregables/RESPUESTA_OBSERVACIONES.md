@@ -64,7 +64,7 @@ existían (`Metodologia`, `Manual Tecnico`, `Innovacion`, `SRS`) también quedar
 ## Deuda técnica pendiente
 
 Esto **no está en la retroalimentación de la imagen**, pero se declara para no presentarlo como
-cumplido: `mAP@50 = 0,562` frente a la meta `≥ 0,65` (`REC-63`); UAT/SUS no ejecutada
+cumplido: `mAP@50 = 0,562` frente a la meta `≥ 0,65` (`REC-63`); UAT/SUS no ejecutada y cerrada por alcance
 (`REC-18`, `REC-70`); CORS de producción abierto (`REC-105`); 25 puntos limpios externos sin
 validar (`REC-155`, `REC-156`); sin login, roles, cuentas, panel B2B, PostGIS, Redis, colas ni
 despliegue automático; sin evidencia de WIP/tiempo de ciclo.

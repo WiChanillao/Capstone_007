@@ -35,7 +35,7 @@ ningún KPI que no haya sido ejecutado.
 | Dashboard B2B y reportería RETC | **No entregado**; queda como propuesta/deuda | [`DOCUMENTACION_GENERAL.md`](../DOCUMENTACION_GENERAL.md) §2.2 |
 | Despliegue escalable y alta disponibilidad | **No entregado**; hay Docker Compose local y un túnel temporal documentado | [`ENTREGA.md`](../ENTREGA.md) §2 |
 | Trazabilidad 100 % para RETC | Parcial: inferencias y escaneos se persisten en MySQL; no hay reporte RETC | [`TRAZABILIDAD_DATOS.md`](../TRAZABILIDAD_DATOS.md) |
-| Piloto de 4 semanas y pureza ≥ 90 % | **No ejecutado**; UAT/SUS sigue pendiente | [`PROTOCOLO_UAT_SUS.md`](../pruebas/PROTOCOLO_UAT_SUS.md) |
+| Piloto de 4 semanas y pureza ≥ 90 % | **No ejecutado**; UAT/SUS cerrada por alcance, sin resultados de usuarios externos | [`CIERRE_UAT_SUS.md`](../pruebas/CIERRE_UAT_SUS.md) |
 
 ## Alcance MVP
 

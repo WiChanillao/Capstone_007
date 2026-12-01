@@ -85,7 +85,7 @@ Jira está **al día en la documentación de evidencia**: `REC-1` a `REC-161` es
 Jira **no está al día en el sentido de que todo esté terminado**. Hay tickets abiertos por tres razones distintas:
 
 1. **Trabajo pendiente real:** por ejemplo `REC-63` (mejorar mAP a ≥ 0.65), `REC-105` (CORS de producción), `REC-65`/`REC-155`/`REC-156` (validación de puntos externos), `REC-154` (horarios con bloques múltiples) y UAT/SUS (`REC-18`/`REC-70`). `REC-103`/`REC-104`, `REC-106`/`REC-107` y `REC-110`–`REC-115` ya están finalizados en Jira; en estos dos últimos grupos hace falta adjuntar/actualizar la evidencia.
-2. **Proceso o gestión:** Cypress ya ejecutado (`REC-17`/`REC-69`, 4 pruebas); UAT sigue pendiente (`REC-18`/`REC-70`). Repositorio publicado, capturas, PPT y retrospectiva cerrados (`REC-57`, `REC-59`–`REC-61`); envío al profesor abierto (`REC-62`).
+2. **Proceso o gestión:** Cypress ya ejecutado (`REC-17`/`REC-69`, 4 pruebas); UAT no se ejecutó con participantes externos y se cerró por alcance, con la brecha declarada (`REC-18`/`REC-70`). Repositorio publicado, capturas, PPT y retrospectiva cerrados (`REC-57`, `REC-59`–`REC-61`); envío al profesor abierto (`REC-62`).
 3. **Fuera de alcance real / sustituido:** REC-11 (offline-first y React 18), REC-13 (YOLOv8, sustituido por YOLO11n), REC-16/68 (panel B2B/B2G), REC-8 (PostGIS), REC-7 (Streamlit), REC-12 (árbol de decisión en 2 toques), REC-14 (ficha dual con PostGIS).
 
 ### 3.3 Coherenencia entre Jira y la app
@@ -100,7 +100,7 @@ Jira **no está al día en el sentido de que todo esté terminado**. Hay tickets
 | Menú Principal | Sí | REC-130 |
 | Cámara en vivo | Sí | REC-131 |
 | Docker | Sí, verificado | 3 contenedores `healthy` y `/predict → MySQL` (REC-67, REC-141) |
-| Cypress / UAT | Cypress sí; UAT no | 4 pruebas Cypress; UAT/SUS pendiente (REC-17/69 vs REC-18/70) |
+| Cypress / UAT | Cypress sí; UAT no | 4 pruebas Cypress; UAT/SUS no ejecutada y cerrada por alcance (REC-17/69 vs REC-18/70) |
 | Panel B2B/B2G, offline, YOLOv8, PostGIS | No | Fuera de alcance o sustituidos |
 | mAP ≥ 0.65 | No | Métrica actual documentada: 0.562 |
 
@@ -126,7 +126,7 @@ Jira **no está al día en el sentido de que todo esté terminado**. Hay tickets
 ### Limitaciones que deben decirse en la defensa
 
 - El modelo cumple la detección de 3 clases, pero **mAP@50 0.562 está por debajo del objetivo ≥ 0.65** (REC-63).
-- **Cypress sí se ejecutó** (4 pruebas, `REC-17`/`REC-69`); **UAT con usuarios reales y SUS sigue pendiente** (`REC-18`/`REC-70`).
+- **Cypress sí se ejecutó** (4 pruebas, `REC-17`/`REC-69`); **UAT/SUS no se ejecutó con participantes externos** (`REC-18`/`REC-70`): se cerró por alcance y así se declara en la defensa.
 - **Docker sí se ejecutó**: 3 contenedores `healthy`, `/health` con MySQL conectado y `/api/db/puntos` con 35 puntos (`REC-67`, `REC-141`).
 - **Repositorio publicado** en GitHub (`REC-55`/`REC-57`).
 - Jira marca `REC-110`–`REC-115` como finalizados, pero las mediciones de LCP, bundle, accesibilidad, responsive WebKit y cobertura deben adjuntarse a los tickets para que la evidencia sea verificable.

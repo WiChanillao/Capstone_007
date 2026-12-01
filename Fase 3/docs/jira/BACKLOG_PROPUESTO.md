@@ -30,7 +30,7 @@ Mantener el estado `Finalizada` pero hacer explícito en el resumen o la resoluc
 | `REC-157` | Tareas por hacer | Cerrar / marcar `Finalizada` y adjuntar `vite.config.js` + `sw.test.js` | `autoUpdate`, `cacheId ecolearn-v2-` y `cleanupOutdatedCaches` ya están en `main`. |
 | `REC-110`–`REC-115` | Finalizada | Adjuntar evidencia de medición o aclarar alcance de la medición | El estudio anterior los lista como pendientes; Jira los da por hechos. |
 | `REC-2`, `REC-34` | Finalizada | Comparar y, si corresponde, vincular como duplicados | Resumen idéntico: “Entrenamiento YOLO11n - iteración 1 (dataset sin limpiar)”. |
-| `REC-18`, `REC-70` | Tareas por hacer | Fusionar o vincular como UAT (una con SUS) | Doble registro del mismo trabajo pendiente. |
+| `REC-18`, `REC-70` | Tareas por hacer | Fusionar o vincular como UAT (una con SUS) | Doble registro de la misma deuda de validación. |
 
 ## 3. Corregir fechas y metadatos
 
@@ -58,7 +58,7 @@ Detalle y hashes en [`MAPEO_CLAVES_REALES.md`](MAPEO_CLAVES_REALES.md).
 
 `REC-18`, `REC-19`, `REC-20`, `REC-21`, `REC-24`, `REC-62`, `REC-63`, `REC-64`, `REC-65`, `REC-70`, `REC-93`, `REC-105`, `REC-122`, `REC-154`, `REC-155`, `REC-156` (`REC-157` ya fue cerrado según §2).
 
-Esta deuda es coherente con la documentación: mAP `0,562 < 0,65`, CORS de producción, rotación de clave, 25 puntos externos sin validar, horarios con bloques múltiples y UAT/SUS pendiente.
+Esta deuda es coherente con la documentación: mAP `0,562 < 0,65`, CORS de producción, rotación de clave, 25 puntos externos sin validar, horarios con bloques múltiples y UAT/SUS sin participantes externos, cerrada por alcance.
 
 ## 6. Orden ejecutado (autorizado el 20-11-2026)
 

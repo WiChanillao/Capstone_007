@@ -25,7 +25,7 @@ Una historia o ticket se marca `Finalizada` solo cuando se cumplen los puntos ap
 - `REC-128` y `REC-129` no se cerraron como funcionalidad: se reclasificaron como
   "decisión documentada" porque no existen escenarios guardados ni comparación de escenarios.
 - `REC-157` sí se cerró con evidencia de PWA (`vite.config.js` + `sw.test.js`).
-- Siguen abiertos, entre otros, `REC-18`/`REC-70` (UAT/SUS sin ejecutar), `REC-63`
+- Siguen abiertos, entre otros, `REC-18`/`REC-70` (UAT/SUS sin participantes externos, cerrada por alcance), `REC-63`
   (`mAP@50 = 0,562 < 0,65`), `REC-105` (dominio de producción para CORS) y
   `REC-155`/`REC-156` (25 puntos externos sin validar).
 

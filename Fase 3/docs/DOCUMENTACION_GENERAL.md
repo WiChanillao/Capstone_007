@@ -268,7 +268,8 @@ El orden `build → test:unit` y el trigger `fix/**` son el fix de PR 1; no volv
 ## 13. Deuda conocida (no ocultar en la defensa)
 
 1. `mAP@50 = 0,562 < 0,65` (`REC-63`).
-2. UAT con usuarios reales y SUS no ejecutadas (`REC-18`, `REC-70`).
+2. UAT con usuarios reales y SUS no ejecutadas con participantes externos; cerrada por
+   alcance en [`pruebas/CIERRE_UAT_SUS.md`](pruebas/CIERRE_UAT_SUS.md) (`REC-18`, `REC-70`).
 3. CORS de producción sin dominio definitivo (`REC-105`).
 4. Clave histórica de Roboflow pendiente de rotación (`REC-64`, `REC-122`); nunca se escriben valores en el repo ni en Jira.
 5. 25 puntos externos con coordenadas y materiales por validar (`REC-155`, `REC-156`).

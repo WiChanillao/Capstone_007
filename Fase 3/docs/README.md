@@ -50,4 +50,4 @@ variable `ROBOFLOW_API_KEY` en tu entorno o en los Secretos de Colab.
 - [Checklist de retroalimentación docente y evidencia por ítem](entregables/README.md).
 - [Diagrama actualizado con el estilo visual de Fase 2](Arquitectura_EcoLearn_actualizada.png).
 - [Cierre técnico y matriz de riesgo](CIERRE_TECNICO.md).
-- [Protocolo UAT y SUS pendiente de aplicación](pruebas/PROTOCOLO_UAT_SUS.md).
+- [Protocolo UAT/SUS y cierre por alcance](pruebas/CIERRE_UAT_SUS.md): sin participantes externos, con evidencia funcional sustituta.

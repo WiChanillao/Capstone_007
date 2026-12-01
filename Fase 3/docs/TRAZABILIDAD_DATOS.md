@@ -53,7 +53,7 @@ funcionalidades que no estén en el código.
 | Riesgo | Estado |
 |---|---|
 | `mAP@50 = 0,562 < 0,65` | Deuda abierta (`REC-63`); no se disfraza como cumplida. |
-| UAT/SUS | Protocolo documentado en [`pruebas/PROTOCOLO_UAT_SUS.md`](pruebas/PROTOCOLO_UAT_SUS.md); **no ejecutado**. El CSV de n=14 no es SUS. |
+| UAT/SUS | Protocolo documentado en [`pruebas/PROTOCOLO_UAT_SUS.md`](pruebas/PROTOCOLO_UAT_SUS.md); **no ejecutado** y cerrado por alcance en [`pruebas/CIERRE_UAT_SUS.md`](pruebas/CIERRE_UAT_SUS.md). El CSV de n=14 no es SUS. |
 | Claves `REC-162`…`REC-170` | No existen en Jira; se documentan como históricas en [`jira/MAPEO_CLAVES_REALES.md`](jira/MAPEO_CLAVES_REALES.md). |
 | Umbrales por clase / nivel “Posible” | Viven en una rama sin merge; `REC-103` es sólo umbral global. |
 | 30 fotos y `data.yaml` con `test/images` | No están versionados; la medición con split oficial no se reprodujo dentro del repo. |

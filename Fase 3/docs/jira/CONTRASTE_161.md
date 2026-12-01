@@ -28,7 +28,7 @@ Clasificaciones usadas: **Alineado**, **Alineado con matiz**, **Entregable docum
 | REC-15 | Finalizada | Alineado con matiz | Pruebas unitarias de componentes frontend (Vitest 4/4) | Vitest: 24 pruebas tras PR 2; el ticket dice 4/4 | Actualizar conteo a 24 |
 | REC-16 | Finalizada | Fuera de alcance declarado | Panel analítico B2B/B2G y mapas de calor (no implementado) | Sin panel B2B/B2G | Reclasificar como decisión documentada |
 | REC-17 | Finalizada | Alineado con matiz | Pruebas E2E con Cypress: 3 casos ejecutados (alcance reducido) | Cypress: 4 pruebas en cypress/e2e/app.cy.js | Actualizar conteo a 4 |
-| REC-18 | Tareas por hacer | Deuda abierta coherente | UAT con usuarios reales y SUS (no ejecutada) | UAT/SUS no ejecutada | Ejecutado: vínculo Relates con REC-70; sigue abierta |
+| REC-18 | Tareas por hacer | Deuda abierta coherente | UAT con usuarios reales y SUS (no ejecutada) | UAT/SUS no ejecutada, cerrada por alcance | Ejecutado: vínculo Relates con REC-70; sigue abierta |
 | REC-19 | Tareas por hacer | Deuda abierta coherente | Consolidación de la memoria técnica y preparación de defensa | Memoria/defensa en preparación | Mantener abierto |
 | REC-20 | En curso | Épica vigente | Épica: Modelo de visión y dataset | 15 hijos; mAP pendiente | Mantener en curso |
 | REC-21 | En curso | Épica vigente | Épica: Base de datos MySQL | 16 hijos; 15 tablas y puntos por validar | Mantener en curso |

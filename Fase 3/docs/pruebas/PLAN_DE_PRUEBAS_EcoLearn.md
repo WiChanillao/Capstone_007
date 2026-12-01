@@ -46,7 +46,7 @@ Sirve para tres cosas concretas:
 
 ### Excluido o declarado pendiente
 
-- UAT y SUS con usuarios reales (REC-18, REC-70).
+- UAT y SUS con usuarios reales: no ejecutada y cerrada por alcance el 01-12-2026 (REC-18, REC-70).
 - Validación oficial en terreno de direcciones, horarios y materiales de los 25 puntos externos (REC-65, REC-93, REC-155, REC-156). CORS de producción es otra deuda (`REC-105`).
 - Despliegue en dominio de producción y CORS definitivo (REC-105).
 - Rotación de la clave de Roboflow y purga de copias antiguas (responsable del dueño de la credencial).
@@ -126,7 +126,7 @@ El XLSX de Fase 2 describe el diseño original. La Fase 3 cambió varias decisio
 | E2E | Flujos completos de usuario | Cypress | 4/4 |
 | Interfaz / accesibilidad | Menú Principal + 4 módulos, 35 marcadores, responsive | Navegador real + Lighthouse | 0 errores de consola, 1,00 en 4 categorías |
 | Seguridad / CI | Dependencias y auditoría | pip-audit, npm audit, GitHub Actions | 0 críticos; 5 runs SUCCESS |
-| Aceptación | UAT y SUS | Pendiente | REC-18, REC-70 |
+| Aceptación | UAT y SUS | Cerrada por alcance; no ejecutada con participantes externos | REC-18, REC-70 |
 
 ---
 

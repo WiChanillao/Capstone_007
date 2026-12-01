@@ -42,11 +42,13 @@ la presentación final muestra **42 pruebas** y la documentación posterior repo
 cobertura 74 %**. Se conservan ambas como evidencia histórica; no se usa la mayor para
 afirmar cobertura actual. Frontend: **24 pruebas**. Cypress: **4/4**.
 
-## Pendiente real
+## Cierre por alcance
 
 [`PROTOCOLO_UAT_SUS.md`](../pruebas/PROTOCOLO_UAT_SUS.md) está listo, pero **UAT/SUS no se
 ejecutó con participantes reales**. El CSV de `n=14` es salida de una herramienta local de
-diagnóstico y no es una encuesta SUS; por eso `REC-18` y `REC-70` permanecen abiertos.
+diagnóstico y no es una encuesta SUS. El 01-12-2026 se cerró por alcance en
+[`CIERRE_UAT_SUS.md`](../pruebas/CIERRE_UAT_SUS.md): no hay puntaje SUS ni resultados de
+usuarios externos, y `REC-18`/`REC-70` quedan como deuda de validación.
 Ver [`CRITERIOS_ACEPTACION.md`](../jira/CRITERIOS_ACEPTACION.md) CP-40 y
 [`DOCUMENTACION_GENERAL.md`](../DOCUMENTACION_GENERAL.md) §10.
 

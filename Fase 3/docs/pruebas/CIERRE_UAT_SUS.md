@@ -1,0 +1,63 @@
+# Cierre de UAT y SUS — EcoLearn / EcoScan
+
+**Fecha de cierre:** 01-12-2026
+
+**Estado:** no ejecutada con participantes externos. Se cierra documentalmente por
+decisión de alcance del equipo.
+
+**Alcance de este documento:** registrar por qué no se ejecutó, qué evidencia existe en su
+lugar y qué no se puede afirmar. No reemplaza una prueba de aceptación con usuarios.
+
+## 1. Qué existía
+
+- [`PROTOCOLO_UAT_SUS.md`](PROTOCOLO_UAT_SUS.md): cuatro tareas, escala observacional y
+  cuestionario SUS de diez preguntas, listo para aplicar.
+- `CP-091` en la matriz oficial: 30 fotos reales, **27/30 correctas (90 %)**.
+- Matriz oficial de **97 casos** de prueba: 75 aprobados, 16 pendientes, 5 en progreso y
+  1 fallido al momento de la auditoría.
+- **8/8** pruebas de humo y **4** pruebas Cypress ejecutadas.
+- Pruebas unitarias de backend y frontend en GitHub Actions.
+
+## 2. Por qué no se ejecutó
+
+La UAT/SUS requería personas que no hubieran desarrollado EcoLearn, una sesión guiada, el
+registro de tiempos y la aplicación del cuestionario SUS. Esa coordinación no se consiguió
+dentro del plazo de entrega. No se completó la matriz de participantes ni se obtuvieron
+respuestas SUS.
+
+No se inventaron participantes, tiempos ni puntajes. Tampoco se presenta el diagnóstico de
+`n=14` como una encuesta SUS: ese archivo es una salida técnica de diagnóstico, no una
+muestra de usuarios.
+
+## 3. Evidencia sustituta
+
+| Evidencia | Qué demuestra | Qué no demuestra |
+|---|---|---|
+| `CP-091`: 27/30 fotos correctas (90 %) | El flujo de escaneo y clasificación funciona en una muestra de fotos reales. | No mide usabilidad ni comprensión de una persona externa. |
+| 97 casos de la matriz oficial | Cobertura funcional, de API, base de datos, modelo, frontend e infraestructura. | No sustituye una sesión UAT. |
+| 8/8 pruebas de humo y 4 Cypress | Los flujos principales responden en el entorno probado. | No miden satisfacción ni esfuerzo percibido. |
+| Protocolo UAT/SUS | El instrumento quedó listo para aplicar. | No hay resultados que reportar. |
+
+## 4. Qué no se puede afirmar
+
+- No hay puntaje SUS.
+- No hay porcentaje de tareas completadas por usuarios externos.
+- No hay hallazgos de usabilidad obtenidos con participantes.
+- No hay validación en terreno de los 25 puntos limpios externos.
+- No hay un piloto de cuatro semanas ni una medición de pureza en operación.
+
+## 5. Decisión de cierre
+
+La UAT/SUS se cierra como **fuera del alcance de esta entrega**, con la evidencia funcional
+disponible y sin atribuirle resultados que no existen. Los tickets `REC-18` y `REC-70`
+quedan documentados como deuda de validación, no como pruebas ejecutadas.
+
+Si el docente o la evaluación exigen UAT/SUS, el protocolo se reabre y se ejecuta con
+participantes reales. En ese caso se deben registrar fecha, commit, entorno, versión del
+modelo, participantes anónimos, tiempos, dificultades y respuestas SUS.
+
+## 6. Consecuencia para la defensa
+
+La presentación declara la brecha: hay validación funcional y técnica, pero no UAT/SUS con
+usuarios externos. Esa es una limitación real del proyecto, no un dato que se pueda completar
+con documentación.

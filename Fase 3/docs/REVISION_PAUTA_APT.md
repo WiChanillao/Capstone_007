@@ -6,7 +6,7 @@ Fuente: Pauta Evaluacion Entrega1-2-3.xlsx, hojas Pauta Ev1, Pauta Ev2 y Pauta E
 
 - [Arquitectura actual](ARQUITECTURA.md), [documentación general](DOCUMENTACION_GENERAL.md) y [entrega](ENTREGA.md).
 - [Plan técnico](pruebas/PLAN_DE_PRUEBAS_EcoLearn.md) y [matriz oficial](pruebas/MATRIZ_DE_PRUEBAS_EcoLearn_Oficial.xlsx). La matriz contiene 97 casos. El plan histórico de 40 casos sigue siendo fuente de criterios.
-- [Cuaderno CRISP-DM](crisp-dm/CrispDM_Ecolearn.ipynb) y [auditoría Jira](AUDITORIA_JIRA.md). El valor oficial documentado es mAP@50 = 0,562 en validación, frente a 0,65 de meta. UAT y SUS siguen pendientes. No se acredita el control de WIP con la evidencia disponible.
+- [Cuaderno CRISP-DM](crisp-dm/CrispDM_Ecolearn.ipynb) y [auditoría Jira](AUDITORIA_JIRA.md). El valor oficial documentado es mAP@50 = 0,562 en validación, frente a 0,65 de meta. UAT y SUS no se ejecutaron con participantes externos y se cerraron por alcance el 01-12-2026. No se acredita el control de WIP con la evidencia disponible.
 
 ## Pauta Ev1
 
@@ -57,4 +57,4 @@ Fuente: Pauta Evaluacion Entrega1-2-3.xlsx, hojas Pauta Ev1, Pauta Ev2 y Pauta E
 
 1. Seleccionar la versión final del informe y la presentación y cotejarla con la plantilla, los nombres y el tiempo informados por la asignatura.
 2. Cada integrante valida sus propios intereses, competencias y aportes con evidencias reales.
-3. Ensayar la demostración y las preguntas. Presentar la meta del modelo, UAT y métricas de flujo como pendientes si aún no hay datos que los acrediten.
+3. Ensayar la demostración y las preguntas. Presentar la brecha del modelo (`0,562 < 0,65`) y declarar que UAT/SUS se cerró por alcance, sin resultados de usuarios externos.
