@@ -542,7 +542,9 @@ export default function App() {
           lat: p.lat === null || p.lat === undefined ? null : Number(p.lat),
           lon: p.lon === null || p.lon === undefined ? null : Number(p.lon),
           fuente: p.fuente || 'investigacion_propia',
-          nota: (p.nota || '').replace('El horario de la tarde (14:00-18:00) no se calcula en la app; ver texto original.', ''),
+          nota: (p.nota || '')
+            .replace('El horario de la tarde (14:00-18:00) no se calcula en la app; ver texto original.', '')
+            .replace('Cierre del miércoles no calculado en la app.', 'Cerrado los miércoles según el listado.'),
           coordsAproximadas: p.coords_aproximadas === 1 || p.coords_aproximadas === true,
         })));
       })

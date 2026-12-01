@@ -5,6 +5,10 @@ const reloj = new Intl.DateTimeFormat('en-US', {
 
 // Los volúmenes existentes conservan este segundo turno en la nota del listado.
 export function horarioPublicado({ horario, nota }) {
+  if (nota?.includes('figura temporalmente cerrado')) return 'Temporalmente cerrado';
+  if (horario === 'Lun a Dom: 09:00 - 19:00 hrs' && nota?.includes('Cierre del miércoles no calculado')) {
+    return 'Jue a Mar: 09:00 - 19:00 hrs';
+  }
   if (horario === 'Lun a Sáb: 09:00 - 13:00 hrs' && nota?.includes('El horario de la tarde (14:00-18:00)')) {
     return 'Lun a Sáb: 09:00 - 13:00 y 14:00 - 18:00 hrs';
   }
@@ -12,6 +16,7 @@ export function horarioPublicado({ horario, nota }) {
 }
 
 export function estaAbiertoAhora({ horario, nota = '' }, fecha = new Date()) {
+  if (horario === 'Temporalmente cerrado') return false;
   const { weekday, hour, minute } = Object.fromEntries(reloj.formatToParts(fecha).map(p => [p.type, p.value]));
   const dia = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(weekday);
   const minutos = Number(hour) * 60 + Number(minute);
@@ -35,5 +40,7 @@ export function estaAbiertoAhora({ horario, nota = '' }, fecha = new Date()) {
     }
   }
   if (!abierto && [5, 6].includes(dia) && nota.includes('Bloques de viernes y sábado no calculados')) return null;
+  if (!abierto && [0, 6].includes(dia) && nota.includes('Horario de fin de semana no calculado')) return null;
+  if (!abierto && dia === 6 && nota.includes('Horario de sábado no calculado')) return null;
   return abierto;
 }

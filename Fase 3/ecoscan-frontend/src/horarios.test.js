@@ -21,4 +21,20 @@ describe('horarios de puntos limpios en Santiago', () => {
     expect(estaAbiertoAhora({ horario: punto.horario, nota: 'Bloque de tarde no calculado en la app.' },
       new Date('2026-12-01T16:00:00-03:00'))).toBeNull();
   });
+  it('respeta el cierre semanal indicado en la nota de 4R', () => {
+    const horario = horarioPublicado({ horario: 'Lun a Dom: 09:00 - 19:00 hrs', nota: 'Cierre del miércoles no calculado en la app.' });
+    expect(estaAbiertoAhora({ horario }, new Date('2026-12-02T11:00:00-03:00'))).toBe(false);
+    expect(estaAbiertoAhora({ horario }, new Date('2026-12-03T11:00:00-03:00'))).toBe(true);
+  });
+  it('distingue cierre temporal de horario desconocido', () => {
+    const horario = horarioPublicado({ horario: null, nota: 'figura temporalmente cerrado.' });
+    expect(estaAbiertoAhora({ horario })).toBe(false);
+    expect(estaAbiertoAhora({ horario: null })).toBeNull();
+  });
+  it.each(['Horario de sábado no calculado', 'Horario de fin de semana no calculado'])(
+    'evita presentar un turno desconocido como cerrado: %s', nota => {
+      expect(estaAbiertoAhora({ horario: 'Lun a Vie: 09:00 - 18:00 hrs', nota },
+        new Date('2026-12-05T11:00:00-03:00'))).toBeNull();
+    },
+  );
 });
