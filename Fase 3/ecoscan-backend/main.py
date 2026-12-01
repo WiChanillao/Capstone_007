@@ -204,12 +204,15 @@ app.include_router(db_router)
 # Orígenes permitidos: siempre por variable de entorno, nunca comodín.
 # Para compartir la app por túnel se añade esa URL a CORS_ORIGINS en .env.
 def origenes_permitidos():
-    return [
+    origenes = [
         o.strip() for o in os.getenv(
             "CORS_ORIGINS",
             "http://localhost:5173,http://127.0.0.1:5173"
         ).split(",") if o.strip()
     ]
+    if any("*" in origen for origen in origenes):
+        raise ValueError("CORS_ORIGINS debe contener orígenes explícitos, sin comodines.")
+    return origenes
 
 
 ORIGENES_PERMITIDOS = origenes_permitidos()

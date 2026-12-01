@@ -273,7 +273,7 @@ El orden `build → test:unit` y el trigger `fix/**` son el fix de PR 1; no volv
 3. CORS de producción sin dominio definitivo (`REC-105`).
 4. Clave histórica de Roboflow pendiente de rotación (`REC-64`, `REC-122`); nunca se escriben valores en el repo ni en Jira.
 5. 25 puntos externos con coordenadas y materiales por validar (`REC-155`, `REC-156`).
-6. Horarios con bloques múltiples y cierres parciales no implementados (`REC-154`).
+6. `REC-154`: el mapa y el listado calculan los turnos en hora de Santiago. El campo `horario` admite varios bloques por día (`y`) y por grupo de días (`;`). República 477 incluye el turno de tarde registrado en la nota; los turnos incompletos de Santa Elena y La Patera quedan por confirmar. Esto no acredita verificación en terreno.
 7. Respaldo y retención existen como código, pero no están programados.
 8. Sin autenticación por diseño: `id_sesion` es controlado por el cliente. Aceptable para demo académica, no para datos reales.
 9. Rate limit en memoria por IP: detrás de NAT/túnel varios visitantes comparten cuota.

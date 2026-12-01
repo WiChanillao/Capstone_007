@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import MapaPuntos from './MapaPuntos.jsx';
+import { estaAbiertoAhora, horarioPublicado } from './horarios.js';
 import {
   crearEstadoTrivia,
   preguntaActual,
@@ -325,24 +326,6 @@ const PUNTOS_RM = [
   }
 ];
 
-// Estado “abierto/cerrado” calculado desde el horario ya publicado en la app.
-const DIAS = { Dom: 0, Lun: 1, Mar: 2, Mié: 3, Jue: 4, Vie: 5, Sáb: 6 };
-
-function estaAbiertoAhora(punto, fecha = new Date()) {
-  const m = String(punto.horario || '').match(/([A-Za-zÁÉÍÓÚáéíóú]+)\s+a\s+([A-Za-zÁÉÍÓÚáéíóú]+).*?(\d{2}):(\d{2})\s*-\s*(\d{2}):(\d{2})/);
-  if (!m) return null;
-  const desde = DIAS[m[1]] ?? DIAS[m[1].normalize('NFD').replace(/[\u0300-\u036f]/g, '')];
-  const hasta = DIAS[m[2]] ?? DIAS[m[2].normalize('NFD').replace(/[\u0300-\u036f]/g, '')];
-  if (desde === undefined || hasta === undefined) return null;
-  const dia = fecha.getDay();
-  const enRango = desde <= hasta ? dia >= desde && dia <= hasta : dia >= desde || dia <= hasta;
-  if (!enRango) return false;
-  const minutos = fecha.getHours() * 60 + fecha.getMinutes();
-  const apertura = Number(m[3]) * 60 + Number(m[4]);
-  const cierre = Number(m[5]) * 60 + Number(m[6]);
-  return minutos >= apertura && minutos <= cierre;
-}
-
 function linkCómoLlegar(punto, ubicacion) {
   const destino = encodeURIComponent(punto.nombre + ', ' + punto.direccion + ', ' + punto.comuna + ', Santiago, Chile');
   if (ubicacion) {
@@ -554,12 +537,12 @@ export default function App() {
           comuna: p.comuna,
           nombre: p.nombre,
           direccion: p.direccion,
-          horario: p.horario,
+          horario: horarioPublicado(p),
           materiales: String(p.materiales || '').split(',').map(m => m.trim()).filter(Boolean),
           lat: p.lat === null || p.lat === undefined ? null : Number(p.lat),
           lon: p.lon === null || p.lon === undefined ? null : Number(p.lon),
           fuente: p.fuente || 'investigacion_propia',
-          nota: p.nota || '',
+          nota: (p.nota || '').replace('El horario de la tarde (14:00-18:00) no se calcula en la app; ver texto original.', ''),
           coordsAproximadas: p.coords_aproximadas === 1 || p.coords_aproximadas === true,
         })));
       })

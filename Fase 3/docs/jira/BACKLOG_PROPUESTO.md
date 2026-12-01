@@ -56,6 +56,8 @@ Detalle y hashes en [`MAPEO_CLAVES_REALES.md`](MAPEO_CLAVES_REALES.md).
 
 ## 5. Mantener abiertos (deuda real)
 
+Actualización del código (01-12-2026): `REC-154` ya admite bloques múltiples y cierres entre turnos en el listado y el mapa. La prueba `ecoscan-frontend/src/horarios.test.js` cubre el segundo turno de República 477. En `REC-105` el backend rechaza una configuración con comodines; aún falta comprobar el origen HTTPS del despliegue real. Estas modificaciones no cambian por sí solas el estado de Jira. La lista siguiente corresponde a la auditoría anterior.
+
 `REC-18`, `REC-19`, `REC-20`, `REC-21`, `REC-24`, `REC-62`, `REC-63`, `REC-64`, `REC-65`, `REC-70`, `REC-93`, `REC-105`, `REC-122`, `REC-154`, `REC-155`, `REC-156` (`REC-157` ya fue cerrado según §2).
 
 Esta deuda es coherente con la documentación: mAP `0,562 < 0,65`, CORS de producción, rotación de clave, 25 puntos externos sin validar, horarios con bloques múltiples y UAT/SUS sin participantes externos, cerrada por alcance.

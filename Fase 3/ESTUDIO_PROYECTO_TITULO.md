@@ -84,7 +84,7 @@ Jira está **al día en la documentación de evidencia**: `REC-1` a `REC-161` es
 
 Jira **no está al día en el sentido de que todo esté terminado**. Hay tickets abiertos por tres razones distintas:
 
-1. **Trabajo pendiente real:** por ejemplo `REC-63` (mejorar mAP a ≥ 0.65), `REC-105` (CORS de producción), `REC-65`/`REC-155`/`REC-156` (validación de puntos externos), `REC-154` (horarios con bloques múltiples) y UAT/SUS (`REC-18`/`REC-70`). `REC-103`/`REC-104`, `REC-106`/`REC-107` y `REC-110`–`REC-115` ya están finalizados en Jira; en estos dos últimos grupos hace falta adjuntar/actualizar la evidencia.
+1. **Trabajo pendiente real:** por ejemplo `REC-63` (mejorar mAP a ≥ 0.65), `REC-105` (validar CORS en el dominio real), `REC-65`/`REC-155`/`REC-156` (validación de puntos externos) y UAT/SUS (`REC-18`/`REC-70`). Los horarios con bloques múltiples (`REC-154`) ya están implementados y probados en la app. `REC-103`/`REC-104`, `REC-106`/`REC-107` y `REC-110`–`REC-115` ya están finalizados en Jira; en estos dos últimos grupos hace falta adjuntar/actualizar la evidencia.
 2. **Proceso o gestión:** Cypress ya ejecutado (`REC-17`/`REC-69`, 4 pruebas); UAT no se ejecutó con participantes externos y se cerró por alcance, con la brecha declarada (`REC-18`/`REC-70`). Repositorio publicado, capturas, PPT y retrospectiva cerrados (`REC-57`, `REC-59`–`REC-61`); envío al profesor abierto (`REC-62`).
 3. **Fuera de alcance real / sustituido:** REC-11 (offline-first y React 18), REC-13 (YOLOv8, sustituido por YOLO11n), REC-16/68 (panel B2B/B2G), REC-8 (PostGIS), REC-7 (Streamlit), REC-12 (árbol de decisión en 2 toques), REC-14 (ficha dual con PostGIS).
 

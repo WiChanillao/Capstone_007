@@ -153,6 +153,14 @@ def test_origenes_se_leen_de_variable_incluido_un_tunel(monkeypatch):
     assert "*" not in origenes
 
 
+def test_cors_rechaza_comodin(monkeypatch):
+    import pytest
+
+    monkeypatch.setenv("CORS_ORIGINS", "http://localhost:5173,*")
+    with pytest.raises(ValueError, match="CORS_ORIGINS"):
+        main.origenes_permitidos()
+
+
 def test_cors_acepta_solo_origen_configurado():
     origen = main.ORIGENES_PERMITIDOS[0]
     r = client.get("/health", headers={"Origin": origen})
