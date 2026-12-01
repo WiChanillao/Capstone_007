@@ -150,9 +150,11 @@ npm run dev                     # http://localhost:5173
 ## Presentación final
 
 [`docs/presentacion/EcoLearn_Defensa_Final.pptx`](docs/presentacion/EcoLearn_Defensa_Final.pptx)
-(20 diapositivas): problema, solución, BPMN, Scrum + CRISP-DM, Jira, requisitos,
-modelo de datos, arquitectura, pruebas, resultado del modelo, video del prototipo
-y retrospectiva. Incluye la versión [`PDF`](docs/presentacion/EcoLearn_Defensa_Final.pdf).
+(21 diapositivas): problema, solución, BPMN simplificado con enlace al diagrama completo,
+Scrum + CRISP-DM, Jira, requisitos, modelo de datos, arquitectura, pruebas, resultado
+del modelo, video del prototipo, retrospectiva conjunta, brechas documentales frente a
+la Guía 1.5 y conclusiones. Incluye la versión
+[`PDF`](docs/presentacion/EcoLearn_Defensa_Final.pdf).
 La versión breve de 11 diapositivas se conserva en
 [`EcoLearn_Presentacion_Final_Fase3.pptx`](docs/presentacion/EcoLearn_Presentacion_Final_Fase3.pptx).
 

@@ -45,7 +45,7 @@ para que el desglose de lenguajes muestre el código del proyecto.
 - Entrega para evaluación: [`Fase 3/docs/ENTREGA.md`](Fase%203/docs/ENTREGA.md)
 - Guía completa: [`Fase 3/README.md`](Fase%203/README.md)
 - Arranque rápido: [`Fase 3/INICIO_RAPIDO.md`](Fase%203/INICIO_RAPIDO.md)
-- Presentación final: [`Fase 3/docs/presentacion/EcoLearn_Defensa_Final.pptx`](Fase%203/docs/presentacion/EcoLearn_Defensa_Final.pptx) (20 diapositivas, con video del prototipo) y su [`PDF`](Fase%203/docs/presentacion/EcoLearn_Defensa_Final.pdf)
+- Presentación final: [`Fase 3/docs/presentacion/EcoLearn_Defensa_Final.pptx`](Fase%203/docs/presentacion/EcoLearn_Defensa_Final.pptx) (21 diapositivas, con video del prototipo) y su [`PDF`](Fase%203/docs/presentacion/EcoLearn_Defensa_Final.pdf)
 - Repo: <https://github.com/WiChanillao/Capstone_007>
 - Respuesta a la retroalimentación: [`Fase 3/docs/entregables/README.md`](Fase%203/docs/entregables/README.md)
 - Entregables con los nombres pedidos: [`Fase 3/entregables/`](Fase%203/entregables/) (`.md` y `.docx`)
