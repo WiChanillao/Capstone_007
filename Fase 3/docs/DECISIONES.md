@@ -60,17 +60,19 @@ líneas 290–301; [`../README.md`](../README.md) línea 98 (`POST /predict` con
 ## 4. Mapa base OpenStreetMap
 
 **Decisión:** mapa Leaflet con teselas estándar de OpenStreetMap por defecto,
-más alternativas "Calles claras" (CARTO Voyager) y "Satélite" (Esri), con
+más alternativas "Calles claras" (Esri Street Map) y "Satélite" (Esri), con
 respaldo automático entre proveedores.
 
 **Justificación:** no requiere API key ni costo, muestra Santiago con calles y
-rotulos, y permite identificar visualmente los 35 puntos limpios. Los 25 puntos
+rotulos, y permite identificar visualmente los 35 puntos limpios. CARTO dejó de
+servir teselas raster sin API key el 25-09-2026, por lo que "Calles claras" usa
+Esri Street Map, que mantiene el estilo claro sin credenciales. Los 25 puntos
 externos se geocodificaron con Nominatim y se marcan como coordenada
 aproximada; no se inventaron direcciones ni materiales. El mapa no añade una
 sexta pestaña.
 
 **Evidencia:** [`../ecoscan-frontend/src/MapaPuntos.jsx`](../ecoscan-frontend/src/MapaPuntos.jsx)
-líneas 12–21 (URLs y atribución de OSM/CARTO);
+líneas 9–31 (URLs y atribución de OSM/Esri);
 [`../README.md`](../README.md) línea 36; secciones 16–19 de
 [`EVIDENCIA_DOCKER.md`](evidencia/EVIDENCIA_DOCKER.md).
 

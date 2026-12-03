@@ -1555,7 +1555,7 @@ export default function App() {
                   estaAbierto={estaAbiertoAhora}
                 />
                 <p className="text-[10px] text-slate-500">
-                  Mapa base © OpenStreetMap / CARTO. Los marcadores usan las coordenadas reales cargadas desde MySQL; arrastra para moverte y usa los controles + / − para acercar.
+                  Mapa base © OpenStreetMap / Esri. Los marcadores usan las coordenadas reales cargadas desde MySQL; arrastra para moverte y usa los controles + / − para acercar.
                 </p>
               </div>
 

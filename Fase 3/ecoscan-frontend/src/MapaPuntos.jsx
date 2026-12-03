@@ -5,6 +5,8 @@ const CENTRO_RM = [-33.45, -70.65];
 
 // Fuentes publicas, sin API key. Se prueba la primera y se cambia automaticamente
 // si el proveedor bloquea las teselas; el usuario tambien puede alternar a mano.
+// CARTO dejo de servir teselas raster sin API key el 25-09-2026 (mostraba la
+// marca "API KEY REQUIRED"), por eso "Calles claras" usa ahora Esri Street Map.
 const BASEMAPAS = [
   {
     id: 'osm',
@@ -14,11 +16,11 @@ const BASEMAPAS = [
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>',
   },
   {
-    id: 'voyager',
+    id: 'street',
     etiqueta: 'Calles claras',
-    url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-    subdominios: 'abcd',
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a>',
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+    subdominios: 'abc',
+    attribution: 'Tiles &copy; Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
   },
   {
     id: 'satellite',
@@ -54,6 +56,7 @@ export default function MapaPuntos({ puntos, ubicacion, puntoActivo, onSeleccion
   const marcadoresRef = useRef(new Map());
   const seleccionRef = useRef(null);
   const fallbacksRef = useRef(0);
+  const firmaPuntosRef = useRef('');
   const [listo, setListo] = useState(false);
   const [indiceBase, setIndiceBase] = useState(0);
 
@@ -149,6 +152,14 @@ export default function MapaPuntos({ puntos, ubicacion, puntoActivo, onSeleccion
     const grupo = grupoRef.current;
     if (!L || !mapa || !grupo) return;
 
+    // El padre se vuelve a renderizar cada pocos segundos (mensajes climaticos),
+    // lo que crea un array nuevo de puntos aunque el contenido sea el mismo.
+    // Sin esta firma se rehacian los marcadores y fitBounds, y el mapa volvia
+    // al encuadre inicial mientras el usuario hacia zoom.
+    const firma = JSON.stringify([puntos, ubicacion?.lat ?? null, ubicacion?.lon ?? null]);
+    if (firma === firmaPuntosRef.current) return;
+    firmaPuntosRef.current = firma;
+
     grupo.clearLayers();
     marcadoresRef.current.clear();
     const coords = [];
@@ -204,6 +215,7 @@ export default function MapaPuntos({ puntos, ubicacion, puntoActivo, onSeleccion
       limitesRef.current = L.latLngBounds(coords).pad(0.25);
       mapa.fitBounds(limitesRef.current, { maxZoom: 13, padding: [24, 24] });
     } else {
+      limitesRef.current = null;
       mapa.setView(CENTRO_RM, 11);
     }
   }, [listo, puntos, ubicacion, estaAbierto, onSeleccionar]);

@@ -56,7 +56,7 @@ flowchart TB
     end
 
     MYSQL[("MySQL 8 · base ecoscan<br/>15 tablas · volumen mysql_data")]
-    MAPAS["Leaflet: OSM / CARTO / Esri<br/>enlaces a Google Maps"]
+    MAPAS["Leaflet: OSM / Esri<br/>enlaces a Google Maps"]
     VIDEOS["iframe youtube-nocookie.com"]
 
     SPA -->|"fetch /api · JSON / FormData"| NGINX

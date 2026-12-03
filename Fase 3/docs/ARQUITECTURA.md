@@ -46,7 +46,7 @@ flowchart TB
     end
 
     subgraph EXTERNOS["5. Dependencias externas verificadas"]
-        MAPAS["Leaflet: teselas OSM / CARTO / Esri<br/>enlaces 'Como llegar' a Google Maps"]
+        MAPAS["Leaflet: teselas OSM / Esri<br/>enlaces 'Como llegar' a Google Maps"]
         VIDEOS["iframe youtube-nocookie.com<br/>(instrucciones de reciclaje)"]
     end
 
@@ -168,8 +168,8 @@ estáticos embebidos (`App.jsx:254-326,530-580`).
 - La **validación completa de imagen** (10 MB, 8000 px, HEIC, EXIF, nitidez)
   y el hecho de que la imagen **nunca se persiste** (`main.py:440-499`).
 - Las **15 tablas** reales del esquema (`01_schema.sql`), no 14.
-- Dependencias externas reales: teselas Leaflet OSM/CARTO/Esri
-  (`MapaPuntos.jsx:8-31`), enlaces a Google Maps (`App.jsx:346-353`) e iframe de
+- Dependencias externas reales: teselas Leaflet OSM/Esri
+  (`MapaPuntos.jsx:9-31`), enlaces a Google Maps (`App.jsx:346-353`) e iframe de
   YouTube (`App.jsx:2077`), y conversión HEIC con `heic2any` (`App.jsx:811-824`).
 - CI que **valida pero no despliega** (`.github/workflows/ci.yml`).
 - El script de backup manual `respaldar_mysql.py` y los `backups/*.sql.gz`.
