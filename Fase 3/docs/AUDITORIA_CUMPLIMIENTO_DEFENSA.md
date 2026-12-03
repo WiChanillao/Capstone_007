@@ -1,6 +1,6 @@
 # Auditoría de cumplimiento para la defensa EcoLearn
 
-**Fecha:** 03-12-2026  
+**Fecha:** 03-12-2026
 **Alcance:** PPT/PDF entregados para la defensa, documentos de evaluación APT y
 evidencia disponible en el repositorio. Esta auditoría no asigna calificaciones:
 la pauta y la evaluación corresponden al equipo docente.
