@@ -25,7 +25,7 @@ funcionalidades que no estén en el código.
 - **20 endpoints reales**: 6 en `main.py` (`/`, `/version`, `/health`, `/v1/models`,
   `/v1/models/{modelo_id}`, `/predict`) y 14 en `rutas_db.py` bajo `/db`.
 - **15 tablas** en el esquema Docker canónico. La copia histórica
-  [`bd/01_EcoScan_Esquema_MySQL.sql`](bd/01_EcoScan_Esquema_MySQL.sql) tiene 14 y
+  [`01_EcoScan_Esquema_MySQL.sql`](../../Fase%202/Evidencia/BASE%20DE%20DATOS/01_EcoScan_Esquema_MySQL.sql) tiene 14 y
   no es la fuente de despliegue. El docstring de `rutas_db.py` ya distingue
   15 tablas de 14 tablas sembradas.
 - Escrituras reales: `sesion` (`INSERT IGNORE`), `escaneos`, `inferencia`,
@@ -64,10 +64,9 @@ funcionalidades que no estén en el código.
 
 - Las capturas vigentes están en [`evidencia/capturas/`](evidencia/capturas/);
   las iteraciones superadas en `evidencia/capturas/historial/`.
-- El DOCX duplicado `PLAN_DE_PRUEBAS_EcoLearn_CON_EVIDENCIA.docx` se movió a
-  [`pruebas/historial/`](pruebas/historial/): su contenido es idéntico a
-  `PLAN_DE_PRUEBAS_EcoLearn.docx` y la versión PDF histórica se conserva en
-  `pruebas/`.
+- El DOCX duplicado `PLAN_DE_PRUEBAS_EcoLearn_CON_EVIDENCIA.docx` se retiró el 03-12-2026.
+  La versión vigente es `PLAN_DE_PRUEBAS_EcoLearn.docx`; la versión PDF histórica se conserva en
+  [`pruebas/historial/`](pruebas/historial/).
 - `ecoscan-backend/tests/diagnostico_400.py` es una herramienta local de
   diagnóstico; se mantiene fuera del commit y se ignora explícitamente.
 - El último chequeo público fue CI #54 en verde para `6608c70`.

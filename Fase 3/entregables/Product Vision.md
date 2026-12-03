@@ -63,7 +63,7 @@ explicita aquí, sin reescribir el DOCX histórico:
 ## Documento citado por el docente
 
 La retroalimentación nombra `Informe de visión.docx`. En el repositorio existe
-[`Informe de pruebas EcoLearn base de datos, API y modelo de visión.docx`](../../Fase%202/Evidencia/Informe%20de%20pruebas%20EcoLearn%20base%20de%20datos,%20API%20y%20modelo%20de%20visi%C3%B3n.docx),
+[`Informe_de_pruebas_EcoScan.docx`](../docs/pruebas/Informe_de_pruebas_EcoScan.docx),
 que es un informe de pruebas de **visión por computador**, no un documento de Product Vision.
 Para evitar esa confusión, esta página consolidó la visión de producto desde el PPT y la
 guía de definición, citando las diapositivas exactas.

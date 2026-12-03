@@ -23,7 +23,6 @@ for %%F in (
   "Retrospectivas.docx"
   "SRS.md"
   "SRS.docx"
-  "Arquitectura.md"
   "Arquitectura.docx"
   "Modelo de Datos.md"
   "Modelo de Datos.docx"

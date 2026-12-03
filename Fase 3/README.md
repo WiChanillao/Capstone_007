@@ -22,7 +22,9 @@ desafío verde.
 ## Arquitectura
 
 > Diagrama y detalle por archivo: [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md).
-> El PNG de Fase 2 se conserva como histórico.
+> El diagrama relacional vigente es
+> [`docs/modelo-datos/diagrama_relacional.png`](docs/modelo-datos/diagrama_relacional.png);
+> la copia de Fase 2 se retiró por ser idéntica.
 
 ```mermaid
 flowchart TB

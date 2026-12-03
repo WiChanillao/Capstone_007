@@ -1,7 +1,7 @@
 ﻿$dir = Split-Path -Parent $MyInvocation.MyCommand.Path
 try { [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false) } catch {}
 $faltan = 0
-Write-Host "Verificando nombres exactos de la retroalimentacion..."
+Write-Host "Verificando archivos canonicos de la retroalimentacion..."
 Write-Host
 $nombres = @(
   "Documento de Inicio de Proyecto.md",
@@ -20,7 +20,6 @@ $nombres = @(
   "Retrospectivas.docx",
   "SRS.md",
   "SRS.docx",
-  "Arquitectura.md",
   "Arquitectura.docx",
   "Modelo de Datos.md",
   "Modelo de Datos.docx",
@@ -38,16 +37,6 @@ $nombres = @(
   "Innovacion.docx",
   "README del repositorio.md",
   "README del repositorio.docx",
-  "Metodología.md",
-  "Metodología.docx",
-  "Metodología declarada y justificada.md",
-  "Metodología declarada y justificada.docx",
-  "SRS (especificación de requisitos).md",
-  "SRS (especificación de requisitos).docx",
-  "Manual técnico.md",
-  "Manual técnico.docx",
-  "Innovación.md",
-  "Innovación.docx",
   "README.md"
 )
 foreach ($nombre in $nombres) {
@@ -64,7 +53,7 @@ if (-not (Test-Path -LiteralPath (Join-Path $dir '..\..\README.md'))) {
 }
 Write-Host
 if ($faltan -eq 0) {
-  Write-Host "RESULTADO: todos los nombres exactos estan presentes."
+  Write-Host "RESULTADO: todos los archivos canonicos estan presentes."
 } else {
   Write-Host "RESULTADO: faltan $faltan archivos."
 }

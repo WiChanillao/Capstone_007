@@ -104,12 +104,18 @@ Pruebas: `pytest` en `ecoscan-backend`, `npm run test:unit` y `npm run test:e2e`
 
 ## Archivos para la entrega por fase
 
-Copias con el nombre de la pauta. Los archivos referenciados en los informes históricos se conservan; la presentación final en español es la de 21 diapositivas.
+Un solo archivo canónico por contenido. Los nombres de la pauta se conservan como
+referencia, pero no se mantienen copias duplicadas. La presentación final en español
+es la de 21 diapositivas.
 
-- [Fase 1/1.5_GuiaEstudiante_Fase 1_Definicion Proyecto APT (Español).docx](Fase%201/1.5_GuiaEstudiante_Fase%201_Definicion%20Proyecto%20APT%20%28Espa%C3%B1ol%29.docx)
-- [Fase 2/2.4_GuiaEstudiante_Fase 2_DesarrolloProyecto APT (Español).docx](Fase%202/2.4_GuiaEstudiante_Fase%202_DesarrolloProyecto%20APT%20%28Espa%C3%B1ol%29.docx)
-- [Fase 2/2.6_GuiaEstudiante_Fase 2_Informe Final Proyecto APT (Español).docx](Fase%202/2.6_GuiaEstudiante_Fase%202_Informe%20Final%20Proyecto%20APT%20%28Espa%C3%B1ol%29.docx)
-- [Fase 1/Presentación Proyecto.pptx](Fase%201/Presentaci%C3%B3n%20Proyecto.pptx)
-- [Fase 3/Presentación Final del proyecto (Español).pptx](Fase%203/Presentaci%C3%B3n%20Final%20del%20proyecto%20%28Espa%C3%B1ol%29.pptx)
+| Nombre en la pauta | Archivo canónico en el repositorio |
+|---|---|
+| Fase 1 — Presentación Proyecto | [`Fase 1/EcoScan_Proyecto_Capstone_Ampliado.pptx`](Fase%201/EcoScan_Proyecto_Capstone_Ampliado.pptx) |
+| Fase 1 — 1.5 Guía de definición (Español) | [`Fase 1/1.5_GuiaEstudiante_Fase 1_Definicion Proyecto APT.docx`](Fase%201/1.5_GuiaEstudiante_Fase%201_Definicion%20Proyecto%20APT.docx) |
+| Fase 2 — 2.4 Guía de desarrollo (Español) | [`Fase 2/2.4_GuiaEstudiante_Fase 2_DesarrolloProyecto APT.docx`](Fase%202/2.4_GuiaEstudiante_Fase%202_DesarrolloProyecto%20APT.docx) |
+| Fase 2 — 2.6 Guía del informe final (Español) | [`Fase 2/2.6_GuiaEstudiante_Fase 2_Informe Final Proyecto APT.docx`](Fase%202/2.6_GuiaEstudiante_Fase%202_Informe%20Final%20Proyecto%20APT.docx) |
+| Fase 3 — Presentación Final del proyecto (Español) | [`Fase 3/docs/presentacion/EcoLearn_Defensa_Final.pptx`](Fase%203/docs/presentacion/EcoLearn_Defensa_Final.pptx) |
 
 **Planillas de evaluación académica:** no están publicadas aquí las de Fase 1, avance y final de Fase 2, ni Fase 3. GitHub no acredita su envío por correo. La matriz de pruebas de EcoLearn evalúa el software y no sustituye estas planillas.
+
+**Respaldo documental integral:** [`Fase 3/entregables/RESPALDO_DOCUMENTAL_REPOSITORIO.docx`](Fase%203/entregables/RESPALDO_DOCUMENTAL_REPOSITORIO.docx) reúne el inventario, las huellas SHA-256, el contenido de la documentación y el registro de duplicados retirados.
