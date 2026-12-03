@@ -1,5 +1,11 @@
 # Cierre técnico y defensa de EcoLearn
 
+> **Nota de vigencia (03-12-2026):** este memorando conserva el estado de un
+> candidato local anterior y sus recomendaciones de ese momento; referencias
+> a ramas, runs, checklist y láminas no describen necesariamente el estado
+> actual de `main`. Para el PPT/PDF vigente y el cotejo actualizado de la pauta,
+> consultar [`AUDITORIA_CUMPLIMIENTO_DEFENSA.md`](AUDITORIA_CUMPLIMIENTO_DEFENSA.md).
+
 ## Estado del candidato local
 
 - Backend: 41 pruebas pasaron con los datos simulados y el puerto de MySQL de prueba deliberadamente desconectado. Queda un aviso de obsolescencia de Starlette TestClient con httpx. El frontend compiló y pasó 24 pruebas.

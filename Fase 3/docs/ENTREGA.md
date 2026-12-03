@@ -102,6 +102,6 @@ está en [`evidencia/EVIDENCIA_DOCKER.md`](evidencia/EVIDENCIA_DOCKER.md).
 - Evidencia Docker y de seguridad: [`evidencia/`](evidencia/)
 - Matriz de pruebas oficial (Excel, 97 casos —6 Docker— + trazabilidad de 161 issues): [`pruebas/MATRIZ_DE_PRUEBAS_EcoLearn_Oficial.xlsx`](pruebas/MATRIZ_DE_PRUEBAS_EcoLearn_Oficial.xlsx)
 - Plan de pruebas histórico (AC de 40 casos): [`pruebas/PLAN_DE_PRUEBAS_EcoLearn.xlsx`](pruebas/PLAN_DE_PRUEBAS_EcoLearn.xlsx)
-- Presentación de defensa (21 diapositivas, con video): [`presentacion/EcoLearn_Defensa_Final.pptx`](presentacion/EcoLearn_Defensa_Final.pptx) · [`PDF`](presentacion/EcoLearn_Defensa_Final.pdf)
+- Presentación de defensa (41 diapositivas: 26 principales y 15 anexos): [`presentacion/EcoLearn_Defensa_Final.pptx`](presentacion/EcoLearn_Defensa_Final.pptx) · [`PDF`](presentacion/EcoLearn_Defensa_Final.pdf). Corresponden a la versión revisada entregada para la defensa.
 - Versión breve de la presentación (11 diapositivas): [`presentacion/EcoLearn_Presentacion_Final_Fase3.pptx`](presentacion/EcoLearn_Presentacion_Final_Fase3.pptx)
 - CRISP-DM y resultados: [`crisp-dm/`](crisp-dm/)

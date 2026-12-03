@@ -123,11 +123,12 @@ casos de corrupto, >10 MB, MIME no permitido, dimensiones e `id_sesion`;
   (`_solicitudes`, `main.py:40–71`); detrás de NAT o proxy varios clientes
   comparten la cuenta, no es distribuido y se reinicia con el proceso.
   `/db/*` y `/health` no están limitados.
-- **CSP con orígenes fijos.** La política estricta vive en `main.py` (cabeceras
-  de seguridad para todas las respuestas). En el working tree hay una relajación
-  **sólo para `/docs`, `/redoc` y `/docs/*`** que aún no está commiteada: decidir
-  si se incorpora antes de congelar la entrega. Habrá que parametrizar los
-  orígenes cuando se defina un dominio de producción (`REC-105`).
+- **CSP con orígenes fijos.** La política vive en `main.py` (cabeceras de
+  seguridad para todas las respuestas). La documentación interactiva relaja la
+  CSP **sólo para `/docs`, `/redoc` y `/docs/*`** para cargar Swagger UI/ReDoc;
+  el resto de la API conserva la política más estricta. Esta implementación ya
+  forma parte de la rama `main`. Habrá que parametrizar los orígenes cuando se
+  defina un dominio de producción (`REC-105`).
 - **Métrica no alcanzada.** `mAP@50 = 0.562` frente a la meta `0.65`. No se
   afirmó el objetivo. La presentación de defensa se corrigió para mostrar 0,562,
   la meta no alcanzada y la caída de la iteración 2; la recomendación abierta es
