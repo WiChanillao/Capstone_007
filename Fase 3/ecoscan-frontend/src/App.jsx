@@ -751,6 +751,7 @@ export default function App() {
       }
       const data = await res.json();
       const avisos = [];
+      const origenRespaldo = data.origen_prediccion === 'respaldo';
 
       const rechazadas = data.detecciones_rechazadas || [];
       if (rechazadas.length > 0 && (data.detecciones || []).length === 0) {
@@ -789,6 +790,10 @@ export default function App() {
             avisos.push('El resultado está disponible. No se pudo actualizar el impacto en pantalla.');
           }
         }
+      }
+
+      if (origenRespaldo) {
+        avisos.push('El modelo local no alcanzó confianza suficiente; el material se confirmó con el servicio de respaldo.');
       }
 
       if (data.calidad_imagen?.aviso === 'baja_nitidez') {

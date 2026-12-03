@@ -32,6 +32,7 @@ Flujo resumido:
 | Modelo | YOLO11n, pesos `best.pt` (`MODEL_PATH`), fallback a `yolov8n.pt` si no existe |
 | Clases | **Cartón, Plástico, Aluminio** (exactamente 3) |
 | Umbral | `UMBRAL_CONFIANZA = 0,50`, global, una sola comparación en `/predict` |
+| Respaldo | API multimodal opcional vía `FALLBACK_VISION_*`; **apagada** sin clave y modelo. Se consulta si no hay detección aceptada o la mejor confianza local es menor que `UMBRAL_RESPALDO = 0,65` |
 | Visitante | Anónimo, `id_sesion` opcional con formato `^[A-Za-z0-9_-]{1,64}$` |
 | Impacto | Últimos 30 días, desde `ecoscan.escaneos` + factores de `item_simulador` |
 | Mapa | 35 puntos limpios, Leaflet + OpenStreetMap, sin API key |
@@ -52,6 +53,7 @@ Flujo resumido:
 - Cuenta opcional/consentimiento explícito de `REC-81`: sólo está implementada la sesión anónima.
 - Panel de trazabilidad en la interfaz: existió históricamente (`REC-134`) y fue retirado por `REC-136`.
 - Despliegue cloud (GCP, Cloud Run, Artifact Registry): **no existe**. El acceso público documentado es un túnel Cloudflare temporal.
+- Respaldo multimodal con un proveedor real: el código y las pruebas con proveedor simulado están en `main`, pero **no se validó con credenciales reales** y permanece apagado por defecto.
 
 Estos elementos se conservan en Jira y en la documentación histórica como decisiones o deuda, **sin borrarlos y sin inventar su implementación**.
 
@@ -61,6 +63,9 @@ Estos elementos se conservan en Jira y en la documentación histórica como deci
 
 > Diagrama canónico, flujo de inferencia y auditoría de brechas:
 > [`ARQUITECTURA.md`](ARQUITECTURA.md). El bloque ASCII anterior quedó sustituido.
+> Ese diagrama describe la ruta local por defecto; el respaldo multimodal
+> opcional se detalla en §5 y en
+> [`../ecoscan-backend/respaldo_vision.py`](../ecoscan-backend/respaldo_vision.py).
 
 ```mermaid
 flowchart TB
@@ -135,9 +140,10 @@ La interfaz está en español, es mobile-first y no muestra códigos REC, pendie
 2. Límites: 10 MB por `Content-Length` y por lectura real; whitelist MIME (incluye `application/octet-stream` si el contenido valida como imagen); `Image.verify()`; EXIF; máximo 8000×8000.
 3. Se calcula la nitidez, pero **no se rechaza antes de inferir**.
 4. YOLO11n ejecuta la inferencia; cada caja con `confidence >= 0,50` se acepta. Las tres clases positivas son `Carton`, `Plastico`, `Aluminio`.
-5. Si **no hay detecciones** y la imagen es borrosa, se devuelve rechazo por nitidez; si hay detecciones, se aceptan aunque la foto tenga poca nitidez.
-6. `escaneos` se escribe sólo con detecciones aceptadas; `inferencia` registra `OK`, `CONFIANZA_BAJA`, `SIN_DETECCION` o `BORROSA`.
-7. Errores controlados: `400` (archivo inválido), `413` (demasiado grande), `422` (falta archivo/campo), `429` (rate limit). Contrato con `codigo`, `mensaje` y `campo`.
+5. Si el respaldo está configurado y no hay detección aceptada o la mejor confianza es menor que `UMBRAL_RESPALDO`, se consulta la API multimodal. Un veredicto válido reemplaza las detecciones locales y se marca `origen_prediccion = "respaldo"`; un fallo externo no modifica el resultado local.
+6. Si **no hay detecciones** y la imagen es borrosa, se devuelve rechazo por nitidez; si hay detecciones (locales o del respaldo), se aceptan aunque la foto tenga poca nitidez.
+7. `escaneos` se escribe sólo con detecciones aceptadas; `inferencia` registra `OK`, `CONFIANZA_BAJA`, `SIN_DETECCION` o `BORROSA`. Si decide el respaldo, `escaneos.modelo_usado` queda como `respaldo:<modelo>` (máximo 50 caracteres).
+8. Errores controlados: `400` (archivo inválido), `413` (demasiado grande), `422` (falta archivo/campo), `429` (rate limit). Contrato con `codigo`, `mensaje` y `campo`.
 
 El frontend muestra la confianza y advierte cuando una foto fue rechazada; el progreso del Desafío se actualiza con cada predicción exitosa.
 
@@ -198,7 +204,8 @@ Todas las consultas son parametrizadas y la salida HTML del mapa se escapa (`REC
 No se registran valores reales de `.env`. Nombres presentes en las plantillas y el código:
 
 - Stack/MySQL: `MYSQL_ROOT_PASSWORD`, `MYSQL_DATABASE`, `MYSQL_DB`, `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_HOST_PORT`, `BACKEND_MYSQL_HOST`.
-- Backend: `CORS_ORIGINS`, `LIMITE_PREDICT_MINUTO`, `RED_PROXY_CONFIABLE`, `UMBRAL_CONFIANZA`, `UMBRAL_NITIDEZ`, `MODEL_PATH`, `DATASET_VERSION`, `DIRECTORIO_BACKUPS`.
+- Backend: `CORS_ORIGINS`, `LIMITE_PREDICT_MINUTO`, `RED_PROXY_CONFIABLE`, `UMBRAL_CONFIANZA`, `UMBRAL_NITIDEZ`, `UMBRAL_RESPALDO`, `MODEL_PATH`, `DATASET_VERSION`, `DIRECTORIO_BACKUPS`.
+- Respaldo de visión: `FALLBACK_VISION_ENABLED`, `FALLBACK_VISION_API_URL`, `FALLBACK_VISION_API_KEY`, `FALLBACK_VISION_MODEL`, `FALLBACK_VISION_TIMEOUT`, `FALLBACK_VISION_UMBRAL`, `FALLBACK_VISION_MAX_POR_MINUTO`, `FALLBACK_VISION_MAX_FALLOS`, `FALLBACK_VISION_ENFRIAMIENTO`.
 - Frontend: `VITE_API_URL`.
 - Entrenamiento: `ROBOFLOW_API_KEY`.
 

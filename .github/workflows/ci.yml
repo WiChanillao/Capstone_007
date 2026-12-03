@@ -22,7 +22,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements-dev.txt pip-audit
       - name: Pruebas unitarias
-        run: python -m pytest -q --cov=main --cov=rutas_db --cov-report=term-missing
+        run: python -m pytest -q --cov=main --cov=rutas_db --cov=respaldo_vision --cov-report=term-missing
       - name: Auditoría de dependencias
         run: pip-audit -r requirements.txt
 

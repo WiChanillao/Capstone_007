@@ -144,6 +144,34 @@ describe('EcoLearn Chile (App)', () => {
     expect(screen.queryByRole('alert')).toBeNull();
   });
 
+  it('avisa cuando el material lo confirma el servicio de respaldo', async () => {
+    vi.stubGlobal('fetch', vi.fn(async (url) => {
+      const u = String(url);
+      if (u.includes('/predict')) {
+        return { ok: true, status: 200, json: async () => ({
+          detecciones: [{ clase: 'Plastico', confianza: 0.91, origen: 'respaldo' }],
+          detecciones_rechazadas: [],
+          origen_prediccion: 'respaldo',
+          respaldo: { usado: true, aceptado: true, clase: 'Plastico', confianza: 0.91 },
+          calidad_imagen: { nitidez: 1200, aviso: null },
+        }) };
+      }
+      if (u.includes('/db/impacto')) return { ok: true, status: 200, json: async () => impacto };
+      if (u.includes('/db/sesiones')) {
+        return { ok: true, status: 200, json: async () => ({ id_sesion: 's-unitaria' }) };
+      }
+      return { ok: true, status: 200, json: async () => ({}) };
+    }));
+    const { container } = render(<App />);
+    fireEvent.click(screen.getAllByRole('button', { name: /Escáner IA/ })[0]);
+    const input = container.querySelector('input[type="file"]');
+    fireEvent.change(input, {
+      target: { files: [new File(['foto'], 'foto.jpg', { type: 'image/jpeg' })] },
+    });
+    expect(await screen.findByText(/Materiales Identificados/)).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent(/servicio de respaldo/);
+  });
+
   it('muestra videos de reutilización por material y los abre sin autoplay', async () => {
     const { container } = render(<App />);
     fireEvent.click(screen.getAllByRole('button', { name: /Escáner IA/ })[0]);

@@ -477,3 +477,179 @@ def test_predict_informa_si_el_escaneo_fue_guardado(monkeypatch, falla):
     assert respuesta.json()["escaneo_guardado"] is (not falla)
     assert respuesta.json()["detecciones"][0]["clase"] == "Carton"
     assert persistir.call_args.args[2][2] == 1
+
+# ---------------------------------------------------------------------------
+# Respaldo multimodal: el modelo local manda; la API externa solo entra cuando
+# no hay deteccion aceptada o la mejor confianza queda bajo UMBRAL_RESPALDO.
+# ---------------------------------------------------------------------------
+
+def _preparar_respaldo(monkeypatch, resultado, habilitado=True):
+    """Aisla /predict de la red y de la cuota real; devuelve el espia de llamadas."""
+    monkeypatch.setattr(main, "_solicitudes", defaultdict(deque))
+    monkeypatch.setattr(main, "_LIMIT_MINUTO", 10000)
+    monkeypatch.setattr(main.respaldo_vision, "esta_habilitado", lambda: habilitado)
+    llamadas = []
+
+    def falso_identificar(imagen, mime="image/jpeg"):
+        llamadas.append((len(imagen), mime))
+        return resultado
+
+    monkeypatch.setattr(main.respaldo_vision, "identificar", falso_identificar)
+    return llamadas
+
+
+def _resultado_respaldo(clase="Plastico", confianza=0.91, aceptado=True, **extra):
+    datos = dict(
+        usado=True,
+        aceptado=aceptado,
+        clase=clase if aceptado else None,
+        confianza=confianza,
+        motivo="ok" if aceptado else "confianza_insuficiente",
+        modelo="modelo-externo-de-prueba",
+        proveedor="api.example",
+        latencia_ms=320,
+    )
+    datos.update(extra)
+    return main.respaldo_vision.ResultadoRespaldo(**datos)
+
+
+def test_predict_usa_respaldo_si_el_modelo_no_detecta(monkeypatch):
+    _sin_escritura(monkeypatch)
+    monkeypatch.setattr(main, "model", _ModeloFalso([]))
+    llamadas = _preparar_respaldo(monkeypatch, _resultado_respaldo())
+
+    respuesta = client.post(
+        "/predict", files={"file": ("foto.png", _imagen(True), "image/png")}
+    )
+
+    assert respuesta.status_code == 200
+    cuerpo = respuesta.json()
+    assert len(llamadas) == 1
+    assert cuerpo["origen_prediccion"] == "respaldo"
+    assert cuerpo["detecciones"] == [
+        {"clase": "Plastico", "confianza": 0.91, "origen": "respaldo"}
+    ]
+    assert cuerpo["conteo_materiales"]["Plastico"] == 1
+    assert cuerpo["respaldo"]["aceptado"] is True
+    assert cuerpo["umbral_respaldo"] == main.UMBRAL_RESPALDO
+    assert cuerpo["latencia_local_ms"] <= cuerpo["latencia_ms"]
+
+
+def test_predict_no_consulta_respaldo_si_la_deteccion_es_segura(monkeypatch):
+    _sin_escritura(monkeypatch)
+    monkeypatch.setattr(main, "model", _ModeloFalso([_Caja(1, 0.90)]))
+    llamadas = _preparar_respaldo(monkeypatch, _resultado_respaldo())
+
+    respuesta = client.post(
+        "/predict", files={"file": ("foto.png", _imagen(True), "image/png")}
+    )
+
+    assert respuesta.status_code == 200
+    assert llamadas == []
+    assert respuesta.json()["origen_prediccion"] == "local"
+
+
+def test_predict_usa_respaldo_si_la_confianza_local_es_baja(monkeypatch):
+    _sin_escritura(monkeypatch)
+    monkeypatch.setattr(main, "model", _ModeloFalso([_Caja(1, 0.55)]))
+    _preparar_respaldo(monkeypatch, _resultado_respaldo("Plastico", 0.92))
+
+    respuesta = client.post(
+        "/predict", files={"file": ("foto.png", _imagen(True), "image/png")}
+    )
+
+    cuerpo = respuesta.json()
+    assert respuesta.status_code == 200
+    assert cuerpo["origen_prediccion"] == "respaldo"
+    assert cuerpo["detecciones"][0]["clase"] == "Plastico"
+    assert cuerpo["conteo_materiales"] == {"Aluminio": 0, "Carton": 0, "Plastico": 1}
+    reemplazadas = [d for d in cuerpo["detecciones_rechazadas"]
+                    if d.get("motivo") == "reemplazada_por_respaldo"]
+    assert reemplazadas and reemplazadas[0]["clase"] == "Carton"
+
+
+def test_respaldo_rescata_una_foto_borrosa(monkeypatch):
+    """Con respaldo aceptado, la nitidez baja no debe producir un 400."""
+    _sin_escritura(monkeypatch)
+    monkeypatch.setattr(main, "model", _ModeloFalso([]))
+    _preparar_respaldo(monkeypatch, _resultado_respaldo("Aluminio", 0.88))
+
+    respuesta = client.post(
+        "/predict", files={"file": ("borrosa.png", _imagen(False), "image/png")}
+    )
+
+    assert respuesta.status_code == 200
+    assert respuesta.json()["detecciones"][0]["clase"] == "Aluminio"
+
+
+def test_respaldo_sin_veredicto_mantiene_el_400_por_nitidez(monkeypatch):
+    _sin_escritura(monkeypatch)
+    monkeypatch.setattr(main, "model", _ModeloFalso([]))
+    _preparar_respaldo(
+        monkeypatch,
+        _resultado_respaldo(aceptado=False, motivo="confianza_insuficiente"),
+    )
+
+    respuesta = client.post(
+        "/predict", files={"file": ("borrosa.png", _imagen(False), "image/png")}
+    )
+
+    assert respuesta.status_code == 400
+    assert respuesta.json()["detail"]["codigo"] == "IMAGEN_BORROSA"
+
+
+def test_respaldo_caido_no_rompe_la_respuesta_local(monkeypatch):
+    _sin_escritura(monkeypatch)
+    monkeypatch.setattr(main, "model", _ModeloFalso([]))
+    _preparar_respaldo(
+        monkeypatch,
+        _resultado_respaldo(
+            aceptado=False, motivo="error_proveedor", error="TimeoutError"
+        ),
+    )
+
+    respuesta = client.post(
+        "/predict", files={"file": ("foto.png", _imagen(True), "image/png")}
+    )
+
+    assert respuesta.status_code == 200
+    cuerpo = respuesta.json()
+    assert cuerpo["detecciones"] == []
+    assert cuerpo["origen_prediccion"] == "local"
+    assert cuerpo["respaldo"]["error"] == "TimeoutError"
+
+
+def test_respaldo_atribuye_el_escaneo_en_base_de_datos(monkeypatch):
+    guardados, escaneos = [], []
+
+    def capturar(_sesion, inferencias, escaneo):
+        guardados.extend(inferencias)
+        escaneos.append(escaneo)
+
+    monkeypatch.setattr(main, "db_activa", True)
+    monkeypatch.setattr(main, "guardar_resultado_escaneo", capturar)
+    monkeypatch.setattr(main, "model", _ModeloFalso([]))
+    _preparar_respaldo(monkeypatch, _resultado_respaldo("Plastico", 0.93))
+
+    respuesta = client.post(
+        "/predict",
+        data={"id_sesion": "sesion-respaldo"},
+        files={"file": ("foto.png", _imagen(True), "image/png")},
+    )
+
+    assert respuesta.status_code == 200
+    assert respuesta.json()["escaneo_guardado"] is True
+    assert escaneos and escaneos[0][1] == "respaldo:modelo-externo-de-prueba"
+    assert guardados and guardados[0].resultado == "OK"
+    assert guardados[0].id_material == 2
+
+
+def test_version_expone_estado_del_respaldo_sin_la_clave(monkeypatch):
+    monkeypatch.setenv("FALLBACK_VISION_API_KEY", "secreto-que-no-debe-salir")
+    monkeypatch.setenv("FALLBACK_VISION_MODEL", "modelo-de-prueba")
+
+    respuesta = client.get("/version")
+
+    assert respuesta.status_code == 200
+    assert respuesta.json()["respaldo_vision"]["habilitado"] is True
+    assert "secreto-que-no-debe-salir" not in respuesta.text

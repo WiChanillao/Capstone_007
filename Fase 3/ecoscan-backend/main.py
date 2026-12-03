@@ -7,6 +7,7 @@ load_dotenv()
 # desde VS Code o desde otra carpeta (REC-64: secretos fuera del código).
 load_dotenv(dotenv_path=Path(__file__).resolve().parent.parent / '.env', override=False)
 
+import asyncio
 import io
 import json
 import re
@@ -25,6 +26,9 @@ from ultralytics import YOLO
 from PIL import Image, ImageOps
 import cv2
 import numpy as np
+
+# Respaldo opcional con API multimodal (apagado mientras no haya credenciales).
+import respaldo_vision
 
 # Intentar registrar soporte nativo para archivos .HEIC (iPhone) si la librería está disponible
 try:
@@ -351,6 +355,13 @@ MODEL_PATH = os.getenv("MODEL_PATH", "best.pt")
 if not os.path.isfile(MODEL_PATH):
     raise RuntimeError(f"No se encontró el archivo local de pesos: {MODEL_PATH}")
 UMBRAL_CONFIANZA = float(os.getenv("UMBRAL_CONFIANZA", "0.5"))
+# Si la mejor deteccion local queda por debajo de este umbral (o no hay
+# ninguna), `/predict` puede consultar el respaldo multimodal si esta activo.
+# Nunca es menor que UMBRAL_CONFIANZA: evita consultar la API cuando el
+# resultado local ya es aceptable.
+UMBRAL_RESPALDO = max(
+    UMBRAL_CONFIANZA, float(os.getenv("UMBRAL_RESPALDO", "0.65"))
+)
 # Referencia orientativa (NO validación con el split de test): 26 fotos reales
 # disponibles reescaladas a 640 px dan min 128.39, p05 324.68, mediana 2527.54;
 # ninguna contiene un objeto liso. El umbral 50 solo se evalúa cuando NO hay
@@ -360,6 +371,7 @@ LADO_NITIDEZ = 640
 UMBRAL_NITIDEZ = float(os.getenv("UMBRAL_NITIDEZ", "50"))
 print(f"🟢 Cargando modelo de visión artificial desde: {MODEL_PATH}")
 model = YOLO(MODEL_PATH)
+print(f"Respaldo de visión: {respaldo_vision.mensaje_arranque()}")
 
 @app.get("/")
 def read_root():
@@ -384,6 +396,7 @@ def version():
         "sha256": sha,
         "dataset_version": os.getenv("DATASET_VERSION", "ecoscan-3clases-v1"),
         "clases": ["Aluminio", "Carton", "Plastico"],
+        "respaldo_vision": respaldo_vision.resumen_publico(),
     }
 
 
@@ -533,8 +546,8 @@ async def predict(
 
     # Inferencia con YOLO
     results = model(image)
-    latencia_ms = int((time.perf_counter() - inicio) * 1000)
-    
+    latencia_local_ms = int((time.perf_counter() - inicio) * 1000)
+
     detecciones = []
     detecciones_rechazadas = []
     clases_unicas = set()
@@ -547,7 +560,11 @@ async def predict(
             class_name = model.names[class_id]
             confidence = float(box.conf[0])
 
-            item = {"clase": class_name, "confianza": round(confidence, 2)}
+            item = {
+                "clase": class_name,
+                "confianza": round(confidence, 2),
+                "origen": "local",
+            }
             # REC-103: umbral mínimo de confianza para aceptar una detección.
             if confidence < UMBRAL_CONFIANZA:
                 detecciones_rechazadas.append(item)
@@ -556,6 +573,40 @@ async def predict(
             detecciones.append(item)
             clases_unicas.add(class_name)
             conteo_clases[class_name] = conteo_clases.get(class_name, 0) + 1
+
+    # Respaldo multimodal opcional (apagado por defecto). Se consulta solo si
+    # el modelo local no aceptó ninguna detección o si su mejor confianza es
+    # baja. La app analiza un objeto por foto, así que el veredicto externo
+    # reemplaza las detecciones locales débiles; estas quedan auditables en
+    # `detecciones_rechazadas` con origen "local".
+    mejor_local = max((d["confianza"] for d in detecciones), default=0.0)
+    respaldo = respaldo_vision.ResultadoRespaldo(motivo="no_requerido")
+    if respaldo_vision.esta_habilitado() and (
+        not detecciones or mejor_local < UMBRAL_RESPALDO
+    ):
+        # `identificar` es bloqueante (urllib); se ejecuta fuera del event loop.
+        respaldo = await asyncio.to_thread(respaldo_vision.identificar, contents)
+        if respaldo.aceptado and respaldo.clase:
+            for det in detecciones:
+                det["motivo"] = "reemplazada_por_respaldo"
+                detecciones_rechazadas.append(det)
+            detecciones = [{
+                "clase": respaldo.clase,
+                "confianza": round(float(respaldo.confianza), 2),
+                "origen": "respaldo",
+            }]
+            clases_unicas = {respaldo.clase}
+            conteo_clases = {"Aluminio": 0, "Carton": 0, "Plastico": 0}
+            conteo_clases[respaldo.clase] = 1
+            log_evento("respaldo_vision_usado", clase=respaldo.clase,
+                       confianza=respaldo.confianza, modelo=respaldo.modelo,
+                       latencia_ms=respaldo.latencia_ms)
+        else:
+            log_evento("respaldo_vision_no_aceptado", motivo=respaldo.motivo,
+                       error=respaldo.error, latencia_ms=respaldo.latencia_ms)
+
+    # Latencia total: incluye la consulta de respaldo si se realizó.
+    latencia_ms = int((time.perf_counter() - inicio) * 1000)
 
     # Solo se rechaza por nitidez si el modelo NO encontró nada. Una caja lisa
     # con logo puede tener Laplaciano bajo y seguir siendo una foto válida.
@@ -579,6 +630,12 @@ async def predict(
                                 "file"),
         )
 
+    # Atribución en BD: si decidió el respaldo, `escaneos.modelo_usado`
+    # (VARCHAR(50)) lo indica; el detalle completo queda en logs y respuesta.
+    modelo_persistido = MODEL_PATH
+    if respaldo.aceptado and respaldo.clase:
+        modelo_persistido = f"respaldo:{respaldo.modelo}"[:50]
+
     escaneo_guardado = False
     if db_activa:
         inferencias = [
@@ -590,7 +647,14 @@ async def predict(
                 latencia_ms=latencia_ms,
             )
             for resultado, grupo in (
-                ("OK", detecciones), ("CONFIANZA_BAJA", detecciones_rechazadas)
+                ("OK", detecciones),
+                # Las detecciones locales reemplazadas por el respaldo no son
+                # "confianza baja" si superaban el umbral: se excluyen de BD y
+                # quedan auditables solo en la respuesta/log.
+                ("CONFIANZA_BAJA", [
+                    det for det in detecciones_rechazadas
+                    if det.get("confianza", 0) < UMBRAL_CONFIANZA
+                ]),
             )
             for det in grupo
         ]
@@ -601,7 +665,7 @@ async def predict(
         escaneo = None
         if detecciones:
             escaneo = (
-                ", ".join(sorted(clases_unicas)), MODEL_PATH, len(detecciones), sesion,
+                ", ".join(sorted(clases_unicas)), modelo_persistido, len(detecciones), sesion,
                 conteo_clases.get("Carton", 0), conteo_clases.get("Aluminio", 0),
                 conteo_clases.get("Plastico", 0), id_solicitud,
             )
@@ -611,18 +675,25 @@ async def predict(
         except Exception as err:
             log_evento("error_persistencia_escaneo", tipo=type(err).__name__)
 
+    origen_prediccion = "respaldo" if (respaldo.aceptado and respaldo.clase) else "local"
     log_evento("prediccion", sesion=id_sesion, aceptadas=len(detecciones),
-               rechazadas=len(detecciones_rechazadas), latencia_ms=latencia_ms)
+               rechazadas=len(detecciones_rechazadas),
+               origen=origen_prediccion, latencia_ms=latencia_ms,
+               latencia_local_ms=latencia_local_ms)
 
     return {
         "escaneo_guardado": escaneo_guardado,
         "detecciones": detecciones,
         "detecciones_rechazadas": detecciones_rechazadas,
         "modelo_usado": MODEL_PATH,
+        "origen_prediccion": origen_prediccion,
+        "respaldo": respaldo.como_dict(),
         "id_sesion": id_sesion,
         "conteo_materiales": conteo_clases,
         "umbral_confianza": UMBRAL_CONFIANZA,
+        "umbral_respaldo": UMBRAL_RESPALDO,
         "latencia_ms": latencia_ms,
+        "latencia_local_ms": latencia_local_ms,
         "calidad_imagen": {
             "nitidez": nitidez,
             "aviso": "baja_nitidez" if nitidez < UMBRAL_NITIDEZ else None,

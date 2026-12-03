@@ -143,7 +143,7 @@ npm run dev                     # http://localhost:5173
 
 | Método | Ruta | Descripción |
 |---|---|---|
-| `POST` | `/predict` | Sube una imagen (`file`) y opcionalmente `id_sesion`; devuelve detecciones y conteo por material |
+| `POST` | `/predict` | Sube una imagen (`file`) y opcionalmente `id_sesion`; devuelve detecciones, conteo por material y si intervino el respaldo opcional |
 | `GET` | `/health` | Estado del servicio, conexión MySQL y modelo activo |
 | `GET` | `/v1/models` | Modelo activo en formato tipo OpenAI |
 | `GET` | `/db/puntos?comuna=...` | Puntos limpios filtrados por comuna |
@@ -185,6 +185,58 @@ Pruebas de sistema con fotos reales: **27 de 30** correctas (métrica por foto,
 no comparable con mAP). Latencia: modelo ~21 ms/imagen (GPU), API ~110 ms
 promedio (P95 ~130 ms).
 
+### Respaldo híbrido opcional (apagado por defecto)
+
+`/predict` puede consultar una API multimodal externa **sólo** cuando el modelo
+local no acepta ninguna detección o cuando su mejor confianza queda por debajo
+de `UMBRAL_RESPALDO` (0,65 por defecto, nunca menor que `UMBRAL_CONFIANZA`).
+El respaldo está apagado mientras no se definan `FALLBACK_VISION_API_KEY` y
+`FALLBACK_VISION_MODEL`; en ese estado **no se envía ninguna imagen a terceros**.
+
+- Proveedor: cualquier endpoint compatible con OpenAI Chat Completions
+  (`POST {FALLBACK_VISION_API_URL}/chat/completions` con contenido `image_url`).
+- La imagen se reescala a 1024 px y se reencodea a JPEG antes de enviarse.
+- Timeout acotado a 8 s (`FALLBACK_VISION_TIMEOUT=6` por defecto) para caber en
+  el límite de 10 s del frontend, más cuota por minuto y circuit breaker.
+- La respuesta sólo acepta `Aluminio`, `Carton` o `Plastico` con confianza
+  suficiente. Si el proveedor falla, el resultado local se mantiene y el error
+  se informa sin registrar la clave ni el cuerpo de la respuesta.
+- La API devuelve `origen_prediccion` (`local` o `respaldo`), el bloque
+  `respaldo` y `latencia_local_ms`. La UI advierte cuando el material lo
+  confirmó el servicio externo.
+- Se activa por entorno; la clave **nunca** se escribe en el repositorio. Ver
+  las variables en [`.env.example`](.env.example).
+
+> Límite declarado: la ruta externa está implementada y probada con un
+> proveedor simulado, pero **no se validó con una clave real** en esta entrega.
+> La cifra oficial (`mAP@50 = 0,562`) corresponde al modelo local.
+
+### Recomendaciones para la siguiente iteración
+
+El dataset es privado y no está versionado, así que estas acciones se ejecutan
+sobre la exportación de Roboflow antes de volver a entrenar:
+
+1. **Separar por grupo, no al azar.** Fotos de la misma sesión o fotogramas
+   consecutivos deben caer en la misma partición. La validación actual (61
+   imágenes) es pequeña y un casi duplicado entre train y valid infla el
+   resultado.
+2. **Auditar el export antes de entrenar** con
+   `python pruebas/auditar_dataset.py --dataset <carpeta> --salida informe.md`.
+   Revisa duplicados exactos, casi duplicados entre splits, etiquetas inválidas
+   y cajas pequeñas. El script no modifica el dataset ni sube imágenes.
+3. **Priorizar Aluminio y Plástico reales.** Son las clases con menor mAP
+   (0,493 y 0,454). El *oversampling* con volteo horizontal duplica píxeles,
+   no agrega variedad; conviene sumar fotos nuevas con distintas luces,
+   fondos y ángulos.
+4. **Revisar etiquetas ambiguas.** Un objeto por foto, caja ajustada y sin
+   mezclar cartón con papel o tetra pak. Las 485 conversiones de polígono a
+   caja deben verificarse visualmente en una muestra.
+5. **Congelar `test`.** Elegir hiperparámetros sólo con validación y reportar
+   `test` una vez. Mantener la comparación contra `best.pt` y la misma métrica
+   (`mAP@50` y `mAP@50-95`).
+6. **Probar `imgsz` mayor o recortes** si la auditoría muestra muchas cajas
+   menores a 32 px; no cambiar varias variables a la vez.
+
 ## Pruebas
 
 ```bash
@@ -199,6 +251,9 @@ cd ecoscan-frontend && npm run test:e2e
 
 # Pruebas de humo del modelo con fotos reales
 cd ecoscan-backend && venv\Scripts\python.exe pruebas\probar_modelo.py
+
+# Auditoría del dataset exportado (no modifica archivos ni usa red)
+cd ecoscan-backend && python pruebas\auditar_dataset.py --dataset <carpeta_roboflow>
 ```
 
 La CI (`../.github/workflows/ci.yml`, en la raíz) corre pytest con cobertura y
