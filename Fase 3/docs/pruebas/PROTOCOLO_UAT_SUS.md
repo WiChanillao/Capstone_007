@@ -8,6 +8,24 @@
 
 ## Sesión de prueba
 
+### Archivos para aplicar y registrar
+
+- [Protocolo UAT formal (Word)](EcoLearn_UAT_Formal.docx): procedimiento,
+  responsabilidades, condiciones de entrada/salida y acta pendiente de aprobación.
+- [Registro UAT (Excel)](EcoLearn_UAT_Registro.xlsx): contexto, cuatro casos,
+  registro por tarea, incidencias y acta; sin resultados cargados.
+- [Plantilla SUS (Excel)](EcoLearn_SUS.xlsx): diez preguntas, respuestas
+  de 1 a 5 y cálculo automático para cuestionarios completos.
+- [Demostración SUS simulada (Excel)](simulacion/EcoLearn_SUS_SIMULADO.xlsx):
+  100 identificadores ficticios SIM-01 a SIM-100, respuestas aleatorias
+  uniformes de 1 a 5 (semilla 701), sin fechas de sesión. **No son personas
+  reclutadas ni evidencia de UAT/SUS ejecutada.** El resumen es exclusivamente
+  simulado; no debe mezclarse con respuestas reales.
+
+El Word formal complementa este protocolo; los criterios de las cuatro tareas
+se conservan. Ninguno de estos archivos cambia el cierre histórico ni acredita
+aceptación del producto. Excel recalcula los puntajes al abrir los archivos.
+
 Invitar a personas que no hayan desarrollado EcoLearn. Usar identificadores anónimos como P01. Cada persona completa las tareas en el teléfono o computador que normalmente usaría. Registrar lo que hace, cuánto demora y dónde pide ayuda. Entregar la misma consigna a todas las personas.
 
 | Tarea | Se considera completada si la persona… |
