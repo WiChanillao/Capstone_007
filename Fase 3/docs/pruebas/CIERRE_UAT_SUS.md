@@ -2,8 +2,18 @@
 
 **Fecha de cierre:** 01-12-2026
 
-**Estado:** no ejecutada con participantes externos. Se cierra documentalmente por
+**Estado al 01-12-2026:** no ejecutada con participantes externos. Se cierra documentalmente por
 decisión de alcance del equipo.
+
+**Seguimiento registrado el 03-12-2026.** El equipo comunicó la experiencia de una persona
+que probó EcoLearn (P01). Según ese relato, su valoración general fue positiva. Indicó que
+en ocasiones el escáner no detectaba bien el objeto y lo atribuyó a la iluminación. No se
+ha comprobado la causa técnica. Sugirió ampliar la cobertura a más lugares.
+
+Es retroalimentación cualitativa comunicada por el equipo. No se informó si P01 participó
+en el desarrollo, qué recomendación obtuvo, si pudo recuperarse tras una detección fallida,
+cuánto tardó o si necesitó ayuda. No se registraron resultados para las cuatro tareas ni
+respuestas al SUS. La fecha indicada es la del registro, no la de ejecución de la prueba.
 
 **Alcance de este documento:** registrar por qué no se ejecutó, qué evidencia existe en su
 lugar y qué no se puede afirmar. No reemplaza una prueba de aceptación con usuarios.
@@ -26,8 +36,8 @@ dentro del plazo de entrega. No se completó la matriz de participantes ni se ob
 respuestas SUS.
 
 No se inventaron participantes, tiempos ni puntajes. Tampoco se presenta el diagnóstico de
-`n=14` como una encuesta SUS: ese archivo es una salida técnica de diagnóstico, no una
-muestra de usuarios.
+`n=14` como una encuesta SUS: el CSV de Fase 1 contiene 14 respuestas a 17 preguntas
+sobre hábitos, barreras y preferencias de reciclaje. No registra uso del producto terminado.
 
 ## 3. Evidencia sustituta
 
@@ -42,7 +52,8 @@ muestra de usuarios.
 
 - No hay puntaje SUS.
 - No hay porcentaje de tareas completadas por usuarios externos.
-- No hay hallazgos de usabilidad obtenidos con participantes.
+- No hay resultados observacionales de una sesión UAT externa documentada. El comentario
+  cualitativo de P01 orienta las próximas pruebas de iluminación y cobertura.
 - No hay validación en terreno de los 25 puntos limpios externos.
 - No hay un piloto de cuatro semanas ni una medición de pureza en operación.
 

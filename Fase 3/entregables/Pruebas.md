@@ -45,8 +45,8 @@ afirmar cobertura actual. Frontend: **24 pruebas**. Cypress: **4/4**.
 ## Cierre por alcance
 
 [`PROTOCOLO_UAT_SUS.md`](../docs/pruebas/PROTOCOLO_UAT_SUS.md) está listo, pero **UAT/SUS no se
-ejecutó con participantes reales**. El CSV de `n=14` es salida de una herramienta local de
-diagnóstico y no es una encuesta SUS. El 01-12-2026 se cerró por alcance en
+ejecutó como sesión formal con participantes externos**. El CSV de `n=14` corresponde a la encuesta
+inicial de hábitos y preferencias. El 01-12-2026 se cerró por alcance en
 [`CIERRE_UAT_SUS.md`](../docs/pruebas/CIERRE_UAT_SUS.md): no hay puntaje SUS ni resultados de
 usuarios externos, y `REC-18`/`REC-70` quedan como deuda de validación.
 Ver [`CRITERIOS_ACEPTACION.md`](../docs/jira/CRITERIOS_ACEPTACION.md) CP-40 y
