@@ -49,9 +49,8 @@ No se añadió ninguna fuente externa nueva.
 
 ## 3. Evidencia visual (mismo navegador headless)
 
-Chrome headless aislado con Playwright instalado en
-`AppData/Local/Temp/opencode/headless`, sin pestañas ni caché del usuario,
-sin datos personales.
+Las capturas se tomaron con Playwright en una sesión aislada de Chrome headless,
+sin pestañas, caché ni datos personales del usuario.
 
 | Momento | Ronda | Captura | Resultado |
 |---|---|---|---|

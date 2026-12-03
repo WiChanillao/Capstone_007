@@ -101,3 +101,15 @@ docker compose ps             # 3 servicios "healthy"
 Pruebas: `pytest` en `ecoscan-backend`, `npm run test:unit` y `npm run test:e2e` en
 `ecoscan-frontend`. Guía completa en [`Fase 3/README.md`](Fase%203/README.md) y evidencia en
 [`PRUEBAS.md`](Fase%203/docs/entregables/PRUEBAS.md).
+
+## Archivos para la entrega por fase
+
+Copias con el nombre de la pauta. Los archivos referenciados en los informes históricos se conservan; la presentación final en español es la de 21 diapositivas.
+
+- [Fase 1/1.5_GuiaEstudiante_Fase 1_Definicion Proyecto APT (Español).docx](Fase%201/1.5_GuiaEstudiante_Fase%201_Definicion%20Proyecto%20APT%20%28Espa%C3%B1ol%29.docx)
+- [Fase 2/2.4_GuiaEstudiante_Fase 2_DesarrolloProyecto APT (Español).docx](Fase%202/2.4_GuiaEstudiante_Fase%202_DesarrolloProyecto%20APT%20%28Espa%C3%B1ol%29.docx)
+- [Fase 2/2.6_GuiaEstudiante_Fase 2_Informe Final Proyecto APT (Español).docx](Fase%202/2.6_GuiaEstudiante_Fase%202_Informe%20Final%20Proyecto%20APT%20%28Espa%C3%B1ol%29.docx)
+- [Fase 1/Presentación Proyecto.pptx](Fase%201/Presentaci%C3%B3n%20Proyecto.pptx)
+- [Fase 3/Presentación Final del proyecto (Español).pptx](Fase%203/Presentaci%C3%B3n%20Final%20del%20proyecto%20%28Espa%C3%B1ol%29.pptx)
+
+**Planillas de evaluación académica:** no están publicadas aquí las de Fase 1, avance y final de Fase 2, ni Fase 3. GitHub no acredita su envío por correo. La matriz de pruebas de EcoLearn evalúa el software y no sustituye estas planillas.
