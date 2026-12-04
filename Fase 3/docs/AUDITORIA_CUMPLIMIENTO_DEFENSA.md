@@ -68,9 +68,9 @@ contra esa pauta y la evidencia disponible:
 3. Se corrigió en [`DECISIONES.md`](DECISIONES.md) la nota obsoleta que decía
    que la configuración CSP de Swagger/ReDoc aún no estaba en `main`; se
    verificó contra `ecoscan-backend/main.py`.
-4. Se dispone de matriz de 97 casos, plan técnico, informe de pruebas y paquete
-   UAT/SUS. La plantilla real de SUS está vacía; el Excel de 100 respuestas
-   está marcado como simulado y no se cuenta como validación de usuarios.
+4. Se dispone de matriz de 97 casos, plan técnico, informe de pruebas y plantillas
+   UAT/SUS vacías, preparadas para una próxima entrega. No se reportan respuestas
+   simuladas ni se cuentan como validación de usuarios.
 
 ## Resultados que deben mantenerse separados
 

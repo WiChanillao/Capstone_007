@@ -15,16 +15,11 @@
 - [Registro UAT (Excel)](EcoLearn_UAT_Registro.xlsx): contexto, cuatro casos,
   registro por tarea, incidencias y acta; sin resultados cargados.
 - [Plantilla SUS (Excel)](EcoLearn_SUS.xlsx): diez preguntas, respuestas
-  de 1 a 5 y cálculo automático para cuestionarios completos.
-- [Demostración SUS simulada (Excel)](simulacion/EcoLearn_SUS_SIMULADO.xlsx):
-  100 identificadores ficticios SIM-01 a SIM-100, respuestas aleatorias
-  uniformes de 1 a 5 (semilla 701), sin fechas de sesión. **No son personas
-  reclutadas ni evidencia de UAT/SUS ejecutada.** El resumen es exclusivamente
-  simulado; no debe mezclarse con respuestas reales.
+  de 1 a 5 y cálculo automático para cuestionarios completos; no contiene respuestas.
 
 El Word formal complementa este protocolo; los criterios de las cuatro tareas
-se conservan. Ninguno de estos archivos cambia el cierre histórico ni acredita
-aceptación del producto. Excel recalcula los puntajes al abrir los archivos.
+se conservan. Estos archivos son plantillas vacías: no acreditan aceptación ni
+ejecución. Excel calcula puntajes solo después de ingresar respuestas reales.
 
 Invitar a personas que no hayan desarrollado EcoLearn. Usar identificadores anónimos como P01. Cada persona completa las tareas en el teléfono o computador que normalmente usaría. Registrar lo que hace, cuánto demora y dónde pide ayuda. Entregar la misma consigna a todas las personas.
 
@@ -41,22 +36,22 @@ Escala observacional de la tarea: completada sin ayuda, completada con ayuda o i
 |---|---|---|---|---|---|
 | | | | | | |
 
-## Diez escenarios para próximas sesiones (no ejecutados)
+## Diez escenarios propuestos para próximas sesiones (no ejecutados)
 
-Los perfiles SIM son ficticios: describen situaciones que se pueden probar, no personas reclutadas ni resultados. Priorizar SIM-02 y SIM-05 por la [experiencia comunicada de P01](CIERRE_UAT_SUS.md). Mantener las cuatro tareas comunes para comparar sesiones y registrar por separado cualquier escenario adicional.
+Son consignas planificadas, no registros de participantes ni resultados. Mantener las cuatro tareas comunes para comparar sesiones y registrar por separado cualquier escenario adicional.
 
 | ID y perfil | Consigna | Qué observar |
 |---|---|---|
-| SIM-01 · Primera vez reciclando | Escanea una caja de cartón. ¿Qué harías con ella? | Si identifica una acción además del nombre del material. |
-| SIM-02 · Cámara con poca luz | Fotografía una lata con poca luz. Si no puedes identificarla, intenta resolverlo. Después repite con más luz. | Mensaje, reintento espontáneo y resultado con la misma lata; distinguir si necesitó ayuda. |
-| SIM-03 · Conexión lenta | Con una conexión lenta, sube una foto de una botella de plástico. | Si reconoce la espera o un error y si repite el envío. |
-| SIM-04 · Sin geolocalización | Sin compartir tu ubicación, busca un punto en tu comuna. | Si encuentra la información mediante búsqueda manual. |
-| SIM-05 · Comuna fuera de cobertura | Busca un lugar para reciclar en una comuna que no figure en el listado. ¿Qué concluyes? | Si distingue falta de datos de inexistencia de puntos. |
-| SIM-06 · Material fuera del modelo | Intenta identificar una botella de vidrio. | Si comprende el límite de las tres clases y si aparece una recomendación incorrecta. |
-| SIM-07 · Visita durante el almuerzo | Según el horario publicado, ¿te serviría ir a República 477 a las 13:30? | Si distingue el cierre entre turnos y la reapertura indicada; no acredita el horario en terreno. |
-| SIM-08 · Material por confirmar | Elige un punto para llevar una lata de aluminio. ¿Qué confirmarías antes de salir? | Si diferencia un material verificado de uno pendiente. |
-| SIM-09 · Uso del listado | Sin usar los marcadores del mapa, busca dónde llevar cartón. | Si encuentra dirección, comuna y horario o identifica la información ausente. |
-| SIM-10 · Seguimiento del progreso | Escanea un residuo y explica qué cambió en el Eco-Simulador o el Desafío Verde. | Si distingue un escaneo registrado de una entrega física del residuo. |
+| E-01 · Primera vez reciclando | Escanea una caja de cartón. ¿Qué harías con ella? | Si identifica una acción además del nombre del material. |
+| E-02 · Cámara con poca luz | Fotografía una lata con poca luz. Si no puedes identificarla, intenta resolverlo. Después repite con más luz. | Mensaje, reintento espontáneo y resultado con la misma lata; distinguir si necesitó ayuda. |
+| E-03 · Conexión lenta | Con una conexión lenta, sube una foto de una botella de plástico. | Si reconoce la espera o un error y si repite el envío. |
+| E-04 · Sin geolocalización | Sin compartir tu ubicación, busca un punto en tu comuna. | Si encuentra la información mediante búsqueda manual. |
+| E-05 · Comuna fuera de cobertura | Busca un lugar para reciclar en una comuna que no figure en el listado. ¿Qué concluyes? | Si distingue falta de datos de inexistencia de puntos. |
+| E-06 · Material fuera del modelo | Intenta identificar una botella de vidrio. | Si comprende el límite de las tres clases y si aparece una recomendación incorrecta. |
+| E-07 · Visita durante el almuerzo | Según el horario publicado, ¿te serviría ir a República 477 a las 13:30? | Si distingue el cierre entre turnos y la reapertura indicada; no acredita el horario en terreno. |
+| E-08 · Material por confirmar | Elige un punto para llevar una lata de aluminio. ¿Qué confirmarías antes de salir? | Si diferencia un material verificado de uno pendiente. |
+| E-09 · Uso del listado | Sin usar los marcadores del mapa, busca dónde llevar cartón. | Si encuentra dirección, comuna y horario o identifica la información ausente. |
+| E-10 · Seguimiento del progreso | Escanea un residuo y explica qué cambió en el Eco-Simulador o el Desafío Verde. | Si distingue un escaneo registrado de una entrega física del residuo. |
 
 ## SUS y cierre
 
