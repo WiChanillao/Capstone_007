@@ -45,7 +45,7 @@ para que el desglose de lenguajes muestre el código del proyecto.
 - Entrega para evaluación: [`Fase 3/docs/ENTREGA.md`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/docs/ENTREGA.md)
 - Guía completa: [`Fase 3/README.md`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/README.md)
 - Arranque rápido: [`Fase 3/INICIO_RAPIDO.md`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/INICIO_RAPIDO.md)
-- Presentación final: [`Fase 3/docs/presentacion/EcoLearn_Presentacion_Final_Fase3.pptx`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/docs/presentacion/EcoLearn_Presentacion_Final_Fase3.pptx)
+- Presentación de defensa (41 diapositivas: 26 principales y 15 anexos): [`EcoLearn_Defensa_Final.pptx`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/docs/presentacion/EcoLearn_Defensa_Final.pptx) y [PDF](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/docs/presentacion/EcoLearn_Defensa_Final.pdf). La versión breve de 11 diapositivas se conserva como resumen.
 - Repo: <https://github.com/WiChanillao/Capstone_007>
 - Respuesta a la retroalimentación: [`Fase 3/docs/entregables/README.md`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/docs/entregables/README.md)
 - Entregables con los nombres pedidos: [`Fase 3/entregables/`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/entregables/) (`.md` y `.docx`)
@@ -72,6 +72,9 @@ Los nombres están en la diapositiva 1 de
 [`EcoScan_Proyecto_Capstone_Ampliado.pptx`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%201/EcoScan_Proyecto_Capstone_Ampliado.pptx).
 Los roles se tomaron de las tareas que aparecen en el tablero
 [`INVENTARIO_REC.csv`](https://github.com/WiChanillao/Capstone_007/blob/main/Fase%203/docs/jira/INVENTARIO_REC.csv):
+
+Estos roles describen áreas con mayor evidencia en el inventario; no sustituyen la
+explicación individual de aportes ni acreditan por sí solos una distribución equitativa.
 
 | Integrante | Área con mayor evidencia en el tablero `REC` |
 |---|---|

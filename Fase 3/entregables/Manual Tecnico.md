@@ -1,6 +1,6 @@
 # Manual técnico — EcoLearn Chile / EcoScan
 
-**Estado:** manual operativo completo. Complementa, no reemplaza, la
+**Estado:** manual técnico operativo del prototipo académico. Complementa, no reemplaza, la
 [fuente única de alcance](../docs/DOCUMENTACION_GENERAL.md).
 
 ## 1. Stack y mapa de código
@@ -109,3 +109,80 @@ Ver [`PRUEBAS.md`](../docs/entregables/PRUEBAS.md). La CI ejecuta pytest + cober
 
 No están implementados login, panel B2B, PostGIS, Redis, colas, umbrales por clase ni
 despliegue automático. No se presenten como parte del manual de uso.
+
+## 10. Operación, registros y respaldos
+
+### Operación diaria del entorno local
+
+Ejecutar desde `Fase 3/`:
+
+```powershell
+docker compose up -d
+docker compose ps
+Invoke-RestMethod http://127.0.0.1:8000/health
+```
+
+Antes de una demostración, verificar que MySQL, backend y frontend estén saludables,
+`mysql_conectado` sea `true`, el modelo activo sea `best.pt` y la interfaz cargue en
+`http://127.0.0.1:5173/`. Si algo falla, revisar los registros:
+
+```powershell
+docker compose logs --tail 100 backend
+docker compose logs --tail 100 frontend
+docker compose logs --tail 100 mysql
+```
+
+Para detener los servicios sin borrar la base de datos:
+
+```powershell
+docker compose down
+```
+
+No usar `docker compose down -v` para una detención normal: elimina el volumen de MySQL.
+
+### Respaldo manual de MySQL
+
+El script [`respaldar_mysql.py`](../ecoscan-backend/respaldar_mysql.py) ejecuta
+`mysqldump` y comprime el resultado. **No programa respaldos automáticos**. En PowerShell,
+desde `Fase 3/`, configurar credenciales localmente (no copiarlas a documentación ni Git):
+
+```powershell
+$env:MYSQL_HOST = "127.0.0.1"
+$env:MYSQL_PORT = "3307"
+$env:MYSQL_USER = "root"
+$env:MYSQL_PASSWORD = "<contraseña local>"
+$env:MYSQL_DB = "ecoscan"
+python .\ecoscan-backend\respaldar_mysql.py
+```
+
+El resultado esperado comienza con `RESPALDO_OK`; por defecto queda en
+`ecoscan-backend/backups/`. Comprobar que el archivo `.sql.gz` existe y tiene tamaño
+mayor que cero. Guardar una copia fuera del equipo de desarrollo. La programación diaria,
+la retención y la recuperación automatizada no están configuradas en esta entrega.
+
+### Restauración controlada
+
+La restauración puede sobrescribir información. Hacerla únicamente con autorización y
+sobre un entorno de prueba aislado; no probarla sobre datos que se deban conservar. Con
+`gzip` y el cliente `mysql` disponibles (por ejemplo, Git Bash/WSL), cargar el volcado
+usando el puerto publicado:
+
+```bash
+gzip -dc ecoscan_YYYY-MM-DD.sql.gz | mysql -h 127.0.0.1 -P 3307 -u root -p ecoscan
+```
+
+Ingresar la contraseña cuando el cliente la solicite. Después, revisar las tablas y
+ejecutar `GET /health`. La restauración no se declara probada en producción; documentar
+fecha, entorno, archivo restaurado y resultado de cada ejercicio de recuperación.
+
+### Diagnóstico de API y límites operativos
+
+- `GET /health`: confirma estado del proceso, conexión MySQL y modelo activo.
+- `GET /docs`: documentación interactiva disponible en el entorno local.
+- `POST /predict`: acepta una imagen y un `id_sesion` opcional; aplicar los límites de
+  formato y tamaño descritos en la sección 4.
+- `400 IMAGEN_BORROSA`: probar con una imagen más nítida; no indica por sí solo caída del
+  servicio.
+- `429`: respetar el límite por IP y esperar antes de reintentar.
+- El proyecto no dispone de dominio de producción, SLA ni respaldos programados. No
+  exponer las credenciales locales ni habilitar acceso público basándose solo en esta guía.

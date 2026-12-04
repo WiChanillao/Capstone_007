@@ -45,7 +45,7 @@ para que el desglose de lenguajes muestre el código del proyecto.
 - Entrega para evaluación: [`Fase 3/docs/ENTREGA.md`](Fase%203/docs/ENTREGA.md)
 - Guía completa: [`Fase 3/README.md`](Fase%203/README.md)
 - Arranque rápido: [`Fase 3/INICIO_RAPIDO.md`](Fase%203/INICIO_RAPIDO.md)
-- Presentación final: [`Fase 3/docs/presentacion/EcoLearn_Defensa_Final.pptx`](Fase%203/docs/presentacion/EcoLearn_Defensa_Final.pptx) (21 diapositivas, con video del prototipo) y su [`PDF`](Fase%203/docs/presentacion/EcoLearn_Defensa_Final.pdf)
+- Presentación final: [`Fase 3/docs/presentacion/EcoLearn_Defensa_Final.pptx`](Fase%203/docs/presentacion/EcoLearn_Defensa_Final.pptx) (41 diapositivas: 26 principales y 15 anexos, con video del prototipo) y su [`PDF`](Fase%203/docs/presentacion/EcoLearn_Defensa_Final.pdf)
 - Repo: <https://github.com/WiChanillao/Capstone_007>
 - Respuesta a la retroalimentación: [`Fase 3/docs/entregables/README.md`](Fase%203/docs/entregables/README.md)
 - Entregables con los nombres pedidos: [`Fase 3/entregables/`](Fase%203/entregables/) (`.md` y `.docx`)
@@ -106,7 +106,7 @@ Pruebas: `pytest` en `ecoscan-backend`, `npm run test:unit` y `npm run test:e2e`
 
 Un solo archivo canónico por contenido. Los nombres de la pauta se conservan como
 referencia, pero no se mantienen copias duplicadas. La presentación final en español
-es la de 21 diapositivas.
+tiene 41 diapositivas: 26 principales y 15 anexos.
 
 | Nombre en la pauta | Archivo canónico en el repositorio |
 |---|---|
@@ -114,7 +114,7 @@ es la de 21 diapositivas.
 | Fase 1 — 1.5 Guía de definición (Español) | [`Fase 1/1.5_GuiaEstudiante_Fase 1_Definicion Proyecto APT.docx`](Fase%201/1.5_GuiaEstudiante_Fase%201_Definicion%20Proyecto%20APT.docx) |
 | Fase 2 — 2.4 Guía de desarrollo (Español) | [`Fase 2/2.4_GuiaEstudiante_Fase 2_DesarrolloProyecto APT.docx`](Fase%202/2.4_GuiaEstudiante_Fase%202_DesarrolloProyecto%20APT.docx) |
 | Fase 2 — 2.6 Guía del informe final (Español) | [`Fase 2/2.6_GuiaEstudiante_Fase 2_Informe Final Proyecto APT.docx`](Fase%202/2.6_GuiaEstudiante_Fase%202_Informe%20Final%20Proyecto%20APT.docx) |
-| Fase 3 — Presentación Final del proyecto (Español) | [`Fase 3/docs/presentacion/EcoLearn_Defensa_Final.pptx`](Fase%203/docs/presentacion/EcoLearn_Defensa_Final.pptx) |
+| Fase 3 — Presentación Final del proyecto (Español) | [`Fase 3/docs/presentacion/EcoLearn_Defensa_Final.pptx`](Fase%203/docs/presentacion/EcoLearn_Defensa_Final.pptx) (41 diapositivas) |
 
 **Planillas de evaluación académica:** no están publicadas aquí las de Fase 1, avance y final de Fase 2, ni Fase 3. GitHub no acredita su envío por correo. La matriz de pruebas de EcoLearn evalúa el software y no sustituye estas planillas.
 

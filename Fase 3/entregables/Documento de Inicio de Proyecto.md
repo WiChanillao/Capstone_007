@@ -1,8 +1,10 @@
 # Documento de Inicio de Proyecto — EcoLearn / EcoScan
 
-El documento original de Fase 1 tiene cinco de los seis elementos revisados y está en
+El documento original de Fase 1 está en
 [`Fase 1/1.5_GuiaEstudiante_Fase 1_Definicion Proyecto APT.docx`](../../Fase%201/1.5_GuiaEstudiante_Fase%201_Definicion%20Proyecto%20APT.docx)
-La retroalimentación pidió explicitar el **alcance MVP**; se detalla en el apartado 6 de este documento. La guía publicada incluye evidencias, plan de trabajo y carta Gantt en sus secciones 6–8.
+La retroalimentación observó que faltaba explicitar el **alcance MVP** en esa guía. Se agregó
+una sección de aclaración en la guía revisada y se detalla además en el apartado 6 de este
+documento. Las secciones 6–8 de la guía registran evidencias, plan de trabajo y carta Gantt.
 
 ## Elementos identificados en el documento original
 

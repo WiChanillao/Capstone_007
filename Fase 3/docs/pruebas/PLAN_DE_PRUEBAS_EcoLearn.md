@@ -46,7 +46,7 @@ Sirve para tres cosas concretas:
 
 ### Excluido o declarado pendiente
 
-- UAT y SUS con usuarios reales: no ejecutada y cerrada por alcance el 01-12-2026 (REC-18, REC-70).
+- UAT y SUS con usuarios reales: no ejecutada; diferida a la próxima entrega (REC-18, REC-70).
 - Validación oficial en terreno de direcciones, horarios y materiales de los 25 puntos externos (REC-65, REC-93, REC-155, REC-156). CORS de producción es otra deuda (`REC-105`).
 - Despliegue en dominio de producción y CORS definitivo (REC-105).
 - Rotación de la clave de Roboflow y purga de copias antiguas (responsable del dueño de la credencial).

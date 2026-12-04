@@ -28,7 +28,7 @@ el 20-11-2026. Los casos de prueba asociados son `CP-29`…`CP-39` en
 |---|---|
 | RNF-36 | Cobertura no reportada en algunas ejecuciones históricas; la cifra vigente documentada es 74 % en el backend |
 | RNF-07 / `REC-105` | CORS de producción pendiente: no hay dominio real definido, por eso no se usa `*` |
-| RNF-27 / RNF-28 / `REC-18`, `REC-70` | No hay entorno productivo ni UAT/SUS con participantes externos; se cerró por alcance con evidencia funcional |
+| RNF-27 / RNF-28 / `REC-18`, `REC-70` | No hay entorno productivo ni UAT/SUS con participantes externos; UAT/SUS queda diferida a la próxima entrega |
 | `REC-63` | Meta `mAP@50 ≥ 0,65` no alcanzada (`0,562` en validación) |
 
 La deuda completa está en [`BACKLOG_PROPUESTO.md`](../jira/BACKLOG_PROPUESTO.md) §5 y

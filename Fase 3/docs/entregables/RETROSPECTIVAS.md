@@ -27,7 +27,7 @@ presentación final.
 |---|---|---|
 | La adopción de Scrum fue parcial: faltan WIP, tiempo de ciclo y reglas de "pull" | Diapositiva 9 del PPT final; `REVISION_PAUTA_APT.md` | Se reporta como **Scrumban parcial**, no como Scrum completo |
 | El modelo no alcanzó la meta `≥ 0,65` | [`DOCUMENTACION_GENERAL.md`](../DOCUMENTACION_GENERAL.md) §1 | Se mantiene `mAP@50 = 0,562` como cifra oficial y `REC-63` abierto |
-| UAT y SUS quedaron como protocolo, no como ejecución | [`PROTOCOLO_UAT_SUS.md`](../pruebas/PROTOCOLO_UAT_SUS.md) y [`CIERRE_UAT_SUS.md`](../pruebas/CIERRE_UAT_SUS.md) | Se cerró por alcance; `REC-18`/`REC-70` quedan como deuda de validación y ningún CSV de diagnóstico se presenta como SUS |
+| UAT y SUS quedaron como protocolo, no como ejecución | [`PROTOCOLO_UAT_SUS.md`](../pruebas/PROTOCOLO_UAT_SUS.md) y [`CIERRE_UAT_SUS.md`](../pruebas/CIERRE_UAT_SUS.md) | Se difiere a la próxima entrega; `REC-18`/`REC-70` quedan pendientes y ningún CSV de diagnóstico se presenta como SUS |
 | El diseño inicial describía más funcionalidad de la que entró en `main` | [`DOCUMENTACION_GENERAL.md`](../DOCUMENTACION_GENERAL.md) §2.2 | Se reclasificaron tickets y se documentaron decisiones fuera de alcance |
 | La documentación histórica tenía nombres y conteos distintos | [`AUDITORIA_JIRA.md`](../AUDITORIA_JIRA.md), [`TRAZABILIDAD_DATOS.md`](../TRAZABILIDAD_DATOS.md) | Se creó una fuente única de alcance y se conservó el historial |
 | Puntos limpios externos y CORS de producción necesitan validación | [`BACKLOG_PROPUESTO.md`](../jira/BACKLOG_PROPUESTO.md) §5 | `REC-105`, `REC-155` y `REC-156` permanecen abiertos |

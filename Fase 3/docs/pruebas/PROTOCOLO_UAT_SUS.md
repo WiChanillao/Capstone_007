@@ -1,6 +1,6 @@
 # Prueba de aceptación y usabilidad de EcoLearn
 
-> **Estado (01-12-2026):** no ejecutada con participantes externos. Se cerró por alcance
+> **Estado (03-12-2026):** no ejecutada con participantes externos. Diferida a la próxima entrega
 > con la evidencia funcional disponible; ver [`CIERRE_UAT_SUS.md`](CIERRE_UAT_SUS.md).
 > Este documento queda como protocolo listo para reabrir si se consiguen participantes.
 >

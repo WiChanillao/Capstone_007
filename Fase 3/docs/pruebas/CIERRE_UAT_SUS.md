@@ -57,18 +57,18 @@ sobre hábitos, barreras y preferencias de reciclaje. No registra uso del produc
 - No hay validación en terreno de los 25 puntos limpios externos.
 - No hay un piloto de cuatro semanas ni una medición de pureza en operación.
 
-## 5. Decisión de cierre
+## 5. Estado y decisión para esta entrega
 
-La UAT/SUS se cierra como **fuera del alcance de esta entrega**, con la evidencia funcional
-disponible y sin atribuirle resultados que no existen. Los tickets `REC-18` y `REC-70`
-quedan documentados como deuda de validación, no como pruebas ejecutadas.
+La UAT/SUS queda **diferida a la próxima entrega**. En esta entrega no se ejecuta ni se
+declara cerrada: no hay participantes externos ni resultados SUS. Los tickets `REC-18` y
+`REC-70` permanecen como trabajo pendiente de validación, no como pruebas ejecutadas.
 
-Si el docente o la evaluación exigen UAT/SUS, el protocolo se reabre y se ejecuta con
-participantes reales. En ese caso se deben registrar fecha, commit, entorno, versión del
-modelo, participantes anónimos, tiempos, dificultades y respuestas SUS.
+En la próxima entrega, ejecutar el protocolo con participantes reales. Registrar fecha,
+commit, entorno, versión del modelo, participantes anónimos, tareas, tiempos, dificultades
+y respuestas SUS. No completar ni inferir datos antes de realizar esas sesiones.
 
 ## 6. Consecuencia para la defensa
 
-La presentación declara la brecha: hay validación funcional y técnica, pero no UAT/SUS con
-usuarios externos. Esa es una limitación real del proyecto, no un dato que se pueda completar
-con documentación.
+La presentación debe declarar la brecha: hay validación funcional y técnica, pero UAT/SUS
+con usuarios externos queda pendiente para la próxima entrega. Es una limitación real, no
+un dato que se pueda completar con documentación.

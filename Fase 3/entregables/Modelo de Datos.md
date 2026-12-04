@@ -1,16 +1,17 @@
 # Modelo de datos vigente — base `ecoscan`
 
-El modelo se armó con el esquema real de `main`. El DOCX y el PNG históricos quedan como
-referencia de un diseño anterior.
+El modelo se armó con el esquema real de `main`. El diagrama ER vigente representa las
+15 tablas y distingue claves foráneas declaradas de asociaciones lógicas usadas por la app.
 
 Fuente autoritativa: [`01_schema.sql`](../docker/mysql/init/01_schema.sql) y
-[`02_seed.sql`](../docker/mysql/init/02_seed.sql). Documento histórico:
-[`EcoScan_Modelo_de_Datos_Logico_y_Relacional.docx`](../docs/modelo-datos/EcoScan_Modelo_de_Datos_Logico_y_Relacional.docx)
-e [`diagrama_relacional.png`](../docs/modelo-datos/diagrama_relacional.png).
+[`02_seed.sql`](../docker/mysql/init/02_seed.sql). Diagrama vigente:
+[`diagrama_relacional.png`](../docs/modelo-datos/diagrama_relacional.png). El diagrama de
+diseño anterior se conserva como
+[`diagrama_relacional_historico_14_tablas.png`](../docs/modelo-datos/diagrama_relacional_historico_14_tablas.png).
+El DOCX de diseño de Fase 2 también se conserva como referencia histórica.
 
-> El documento/PNG histórico conserva el modelo de diseño (14 tablas). El esquema real
-> desplegado por Docker tiene **15 tablas**. El conteo vigente es 15; el histórico no se
-> borra.
+> El modelo histórico de diseño tenía 14 tablas; el esquema actual desplegado por Docker
+> tiene **15 tablas**. Se conservan ambos para distinguir diseño original de implementación.
 
 ## 1. Entidades del esquema real
 
@@ -65,7 +66,9 @@ Ver [`DOCUMENTACION_GENERAL.md`](../docs/DOCUMENTACION_GENERAL.md) §6.
 - 35 puntos limpios: 10 propios y 25 externos con coordenada aproximada y procedencia
   visible. Los 25 externos siguen pendientes de validación (`REC-155`, `REC-156`).
 
-## 4. Diagrama ER (Mermaid)
+## 4. Diagrama ER del esquema desplegado
+
+![Diagrama entidad-relación vigente de EcoLearn, 15 tablas](../docs/modelo-datos/diagrama_relacional.png)
 
 ```mermaid
 erDiagram
@@ -81,8 +84,13 @@ erDiagram
     INSTRUCCION ||--o{ RECURSO_EXTERNO : "id_instruccion"
     COMUNA ||--o{ PUNTO_LIMPIO : "id_comuna"
     PUNTO_LIMPIO ||--o{ PUNTO_MATERIAL : "id_punto"
-    ITEM_SIMULADOR }o--o{ ESCANEOS : "factores de impacto"
 ```
 
 > Las mayúsculas en el diagrama son una convención de notación; los nombres reales de las
-> tablas están en minúsculas en la sección 1.
+> tablas están en minúsculas en la sección 1. `item_simulador` y `banner_impacto` son
+> tablas independientes. El simulador aplica factores a los conteos desde la lógica de la
+> API; no existe una relación ni una FK entre `item_simulador` y `escaneos`.
+
+Las relaciones dibujadas con línea continua corresponden a claves foráneas declaradas en
+SQL. La relación `sesion`–`escaneos` se dibuja discontinua porque `escaneos.id_sesion` se
+usa como vínculo lógico de la aplicación, pero no declara una FK en el esquema.
