@@ -27,7 +27,7 @@ El tema aparecía en el diario de Fase 1 y en el PPT; aquí queda en un document
 - Dashboard B2B, reportería RETC y tablero de pureza: no están en `main`
   ([`DOCUMENTACION_GENERAL.md`](../DOCUMENTACION_GENERAL.md) §2.2).
 - Piloto en punto limpio, pureza ≥ 90 % y reducción real de contaminación cruzada: no hay
-  medición en terreno; UAT/SUS cerradas por alcance, sin participantes externos
+  medición en terreno; UAT/SUS no ejecutadas y diferidas a la próxima entrega
   ([`PROTOCOLO_UAT_SUS.md`](../pruebas/PROTOCOLO_UAT_SUS.md)).
 - Integración con Sistemas Colectivos (GRANSIC) y despliegue escalable: aparecen en los
   próximos pasos de la diapositiva 18, no como funcionalidad implementada.
